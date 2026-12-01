@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Menu, Phone, ShieldCheck, X } from 'lucide-react';
+import { Menu, Phone, ShieldCheck, ShoppingCart, X } from 'lucide-react';
 import { useCatalog } from '../context/CatalogContext';
 import { SPRING_SNAPPY } from '../lib/motion';
 
@@ -16,7 +16,7 @@ const NAV_LINKS = [
 ];
 
 export function Header() {
-  const { catalog, openOrderModal } = useCatalog();
+  const { catalog, openOrderModal, cartCount, openCartDrawer } = useCatalog();
   const [mobileOpen, setMobileOpen] = useState(false);
   const reduceMotion = useReducedMotion();
 
@@ -42,7 +42,7 @@ export function Header() {
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
               Бесплатная доставка по Беларуси
             </span>
-            <span className="hidden sm:inline text-[#6C7B70]">
+            <span className="hidden text-[#6C7B70] sm:inline">
               Могилев, ул. Островского, 64 · с 9:00 до 21:00 ежедневно
             </span>
           </div>
@@ -55,7 +55,7 @@ export function Header() {
             </a>
             <Link
               to="/admin"
-              className="hidden md:inline text-[#6C7B70] transition-colors hover:text-[#1F6E3D]"
+              className="hidden text-[#6C7B70] transition-colors hover:text-[#1F6E3D] md:inline"
             >
               Редактор цен
             </Link>
@@ -63,14 +63,14 @@ export function Header() {
         </div>
       </div>
 
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6">
         <Link
           to="/"
-          className="flex shrink-0 items-center gap-2.5 text-[#111813] transition-opacity hover:opacity-85"
+          className="flex min-w-0 shrink items-center gap-2 text-[#111813] transition-opacity hover:opacity-85"
           aria-label="На главную поликарбонат.бел"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1F6E3D] text-white shadow-sm">
-            <svg viewBox="0 0 32 32" className="h-5 w-5" fill="none" aria-hidden="true">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#1F6E3D] text-white shadow-sm sm:h-9 sm:w-9">
+            <svg viewBox="0 0 32 32" className="h-4 w-4 sm:h-5 sm:w-5" fill="none" aria-hidden="true">
               <path
                 d="M5 24V15C5 8.92487 9.92487 4 16 4C22.0751 4 27 8.92487 27 15V24"
                 stroke="currentColor"
@@ -86,20 +86,20 @@ export function Header() {
               <path d="M3 24H29" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
             </svg>
           </span>
-          <span className="font-display text-lg font-extrabold tracking-tight">
+          <span className="font-display truncate text-base font-extrabold tracking-tight sm:text-lg">
             поликарбонат<span className="text-[#1F6E3D]">.бел</span>
           </span>
         </Link>
 
-        <nav className="hidden xl:flex items-center gap-1" aria-label="Основная навигация">
+        <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Основная навигация">
           {NAV_LINKS.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
-                `rounded-lg px-2.5 py-1.5 text-sm font-medium whitespace-nowrap transition-colors ${
+                `rounded-lg px-2.5 py-1.5 text-[13px] font-medium whitespace-nowrap transition-colors ${
                   isActive
-                    ? 'bg-[#EAF5E1] text-[#1F6E3D] font-semibold'
+                    ? 'bg-[#EAF5E1] font-semibold text-[#1F6E3D]'
                     : 'text-[#435247] hover:bg-[#F3F6EF] hover:text-[#111813]'
                 }`
               }
@@ -109,28 +109,34 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2.5">
-          <a
-            href={primaryTel}
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-[#D8E0D1] bg-white px-3 py-2 text-sm font-semibold text-[#111813] transition-colors hover:border-[#1F6E3D] hover:text-[#1F6E3D] xl:hidden"
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            onClick={openCartDrawer}
+            aria-label={`Открыть список заказа (${cartCount})`}
+            className="relative inline-flex cursor-pointer items-center gap-1 rounded-xl border border-[#D8E0D1] bg-white px-2.5 py-2 text-xs font-semibold text-[#111813] transition-colors hover:border-[#1F6E3D] hover:text-[#1F6E3D] sm:gap-1.5 sm:px-3 sm:text-sm"
           >
-            <Phone className="h-4 w-4 text-[#1F6E3D]" aria-hidden="true" />
-            <span>Позвонить</span>
-          </a>
+            <ShoppingCart className="h-4 w-4 text-[#1F6E3D]" aria-hidden="true" />
+            <span className="hidden sm:inline">Заказ</span>
+            <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#1F6E3D] px-1.5 text-[11px] font-bold text-white tabular-nums">
+              {cartCount}
+            </span>
+          </button>
 
           <button
             type="button"
             onClick={handleOpenCall}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#D95B16] px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#B9480C] active:scale-[0.98]"
+            aria-label="Заказать звонок"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#D95B16] px-2.5 py-2 text-xs font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#B9480C] active:scale-[0.98] sm:px-3.5 sm:text-sm"
           >
             <Phone className="h-4 w-4" aria-hidden="true" />
-            <span>Заказать звонок</span>
+            <span className="hidden sm:inline">Заказать звонок</span>
           </button>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-[#D8E0D1] bg-white text-[#111813] transition-colors hover:bg-[#F3F6EF] xl:hidden"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-[#D8E0D1] bg-white text-[#111813] transition-colors hover:bg-[#F3F6EF] sm:h-10 sm:w-10 xl:hidden"
             aria-label={mobileOpen ? 'Закрыть меню' : 'Открыть меню'}
             aria-expanded={mobileOpen}
           >
@@ -142,11 +148,11 @@ export function Header() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
-            animate={reduceMotion ? { opacity: 1 } : { opacity: 1, height: 'auto' }}
-            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
             transition={SPRING_SNAPPY}
-            className="overflow-hidden border-t border-[#E3E8DE] bg-white xl:hidden"
+            className="border-t border-[#E3E8DE] bg-white xl:hidden"
           >
             <nav className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-3 sm:px-6" aria-label="Мобильное меню">
               {NAV_LINKS.map((item) => (
@@ -157,7 +163,7 @@ export function Header() {
                   className={({ isActive }) =>
                     `rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                       isActive
-                        ? 'bg-[#EAF5E1] text-[#1F6E3D] font-semibold'
+                        ? 'bg-[#EAF5E1] font-semibold text-[#1F6E3D]'
                         : 'text-[#111813] hover:bg-[#F3F6EF]'
                     }`
                   }

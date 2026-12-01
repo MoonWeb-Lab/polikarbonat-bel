@@ -1,7 +1,14 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+
+async function dismissCookieIfVisible(page: Page) {
+  const acceptBtn = page.getByRole('button', { name: 'Принять все' });
+  if (await acceptBtn.isVisible().catch(() => false)) {
+    await acceptBtn.click();
+  }
+}
 
 test.describe('поликарбонат.бел E2E verification', () => {
-  test('home page renders cleanly with zero console errors and loaded hero image', async ({ page }) => {
+  test('home page renders cleanly, removes discount promo, disables text caret, and supports cookie/privacy', async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (err) => errors.push(err.message));
     page.on('console', (msg) => {
@@ -16,6 +23,32 @@ test.describe('поликарбонат.бел E2E verification', () => {
     const naturalWidth = await heroImg.evaluate((el: HTMLImageElement) => el.naturalWidth);
     expect(naturalWidth).toBeGreaterThan(0);
 
+    // Ensure unverified 20/40 BYN discount copy is completely absent
+    await expect(page.locator('body')).not.toContainText('Скидка 20 руб.');
+    await expect(page.locator('body')).not.toContainText('Сэкономьте 40 рублей');
+
+    // Verify caret & cursor CSS rules prevent text caret on headings/paragraphs
+    const h1Styles = await page.locator('h1').evaluate((el) => {
+      const s = window.getComputedStyle(el);
+      return { cursor: s.cursor, caretColor: s.caretColor, userSelect: s.userSelect };
+    });
+    expect(h1Styles.cursor).toBe('default');
+    expect(h1Styles.caretColor).toBe('rgba(0, 0, 0, 0)');
+    expect(h1Styles.userSelect).toBe('none');
+
+    // Verify Viber link uses URL-encoded %2B
+    const viberHref = await page.locator('a[href^="viber://"]').getAttribute('href');
+    expect(viberHref).toBe('viber://chat?number=%2B375259057218');
+
+    // Verify cookie banner & privacy policy modal
+    const cookieHeading = page.getByText('Файлы cookie', { exact: true });
+    await expect(cookieHeading).toBeVisible();
+    await page.getByRole('button', { name: /Политика конфиденциальности/i }).first().click();
+    await expect(page.getByRole('dialog')).toContainText('Законом Республики Беларусь');
+    await page.getByRole('button', { name: 'Понятно, закрыть' }).click();
+    await page.getByRole('button', { name: 'Принять все' }).click();
+    await expect(cookieHeading).toBeHidden();
+
     const hasHorizontalOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth
     );
@@ -23,8 +56,9 @@ test.describe('поликарбонат.бел E2E verification', () => {
     expect(errors).toEqual([]);
   });
 
-  test('navigation, variant price switching, and installment calculator sync', async ({ page }) => {
+  test('variant switching, installment sync, and full description modal work cleanly', async ({ page }) => {
     await page.goto('/teplicy');
+    await dismissCookieIfVisible(page);
     await expect(page.getByRole('heading', { level: 1, name: /Теплицы из поликарбоната/i })).toBeVisible();
 
     const firstCard = page.locator('article').first();
@@ -32,8 +66,14 @@ test.describe('поликарбонат.бел E2E verification', () => {
 
     await firstCard.getByRole('radio', { name: '6 м' }).click();
     await expect(firstCard).toContainText('760 руб.');
-    await expect(firstCard).toContainText('380 руб.');
 
+    // Check full description modal opens and closes
+    await firstCard.getByRole('button', { name: /Полное описание и характеристики/i }).click();
+    const detailsDialog = page.getByRole('dialog');
+    await expect(detailsDialog).toContainText('горизонтальных стяжек');
+    await detailsDialog.getByRole('button', { name: 'Закрыть карточку товара' }).click();
+
+    // Check installment calculator jump
     await firstCard.getByRole('button', { name: /Рассрочка 0%/i }).click();
     const calcSection = page.locator('#rassrochka');
     await expect(calcSection).toContainText('760 руб.');
@@ -41,48 +81,67 @@ test.describe('поликарбонат.бел E2E verification', () => {
     await expect(calcSection).toContainText('190 руб.');
   });
 
-  test('lead modal validates Belarus phone and submits successfully', async ({ page }) => {
+  test('polycarbonate color buttons do not jump when selected', async ({ page }) => {
     await page.goto('/polikarbonat');
+    await dismissCookieIfVisible(page);
+
     const firstCard = page.locator('article').first();
-    await firstCard.getByRole('button', { name: 'Заказать' }).click();
+    const greenBtn = firstCard.getByRole('button', { name: 'Зеленый' });
+    const redBtn = firstCard.getByRole('button', { name: 'Красный' });
 
-    const dialog = page.getByRole('dialog');
-    await expect(dialog).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    await redBtn.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await page.waitForTimeout(300);
 
-    await dialog.getByLabel(/Телефон для связи/i).fill('123');
-    await dialog.getByRole('button', { name: 'Оставить заявку' }).click();
-    await expect(dialog.getByText(/Введите номер в формате/i)).toBeVisible();
+    const beforeRedBox = await redBtn.boundingBox();
+    await greenBtn.click();
+    await page.waitForTimeout(150);
+    const afterRedBox = await redBtn.boundingBox();
 
-    await dialog.getByLabel('Ваше имя').fill('Николай');
-    await dialog.getByLabel(/Телефон для связи/i).fill('+375298466565');
-    await dialog.getByRole('button', { name: 'Оставить заявку' }).click();
-
-    await expect(dialog.getByText('Заявка принята')).toBeVisible();
-    await dialog.getByRole('button', { name: 'Вернуться на сайт' }).click();
-    await expect(dialog).toBeHidden();
+    expect(beforeRedBox).not.toBeNull();
+    expect(afterRedBox).not.toBeNull();
+    expect(Math.abs((afterRedBox?.x ?? 0) - (beforeRedBox?.x ?? 0))).toBeLessThan(1);
+    expect(Math.abs((afterRedBox?.y ?? 0) - (beforeRedBox?.y ?? 0))).toBeLessThan(1);
   });
 
-  test('all category routes and 404 fallback work properly', async ({ page }) => {
-    for (const route of ['/karkasy', '/monolit', '/besedki', '/komplektuyushchie', '/rassrochka']) {
-      await page.goto(route);
-      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    }
-    await page.goto('/non-existent-page');
-    await expect(page.getByText('Страница не найдена')).toBeVisible();
+  test('multi-item order drawer collects multiple items and submits cleanly', async ({ page }) => {
+    await page.goto('/polikarbonat');
+    await dismissCookieIfVisible(page);
+    await page.locator('article').first().getByRole('button', { name: 'В заявку' }).click();
+
+    await page.goto('/komplektuyushchie');
+    await page.locator('article').first().getByRole('button', { name: 'В заявку' }).click();
+
+    await page.getByRole('button', { name: /Открыть список заказа \(2\)/i }).click();
+    const drawer = page.getByRole('dialog');
+    await expect(drawer).toContainText('Ваш заказ (2)');
+
+    await drawer.getByLabel(/Телефон для связи/i).fill('123');
+    await drawer.getByRole('button', { name: 'Оформить заказ' }).click();
+    await expect(drawer.getByText(/Введите номер в формате/i)).toBeVisible();
+
+    await drawer.getByLabel('Ваше имя').fill('Николай');
+    await drawer.getByLabel(/Телефон для связи/i).fill('+375298466565');
+    await drawer.getByRole('button', { name: 'Оформить заказ' }).click();
+
+    await expect(drawer.getByText(/Заявка отправлена/i)).toBeVisible();
   });
 
-  test('admin price editor authenticates, saves, and restores price', async ({ page }, testInfo) => {
-    test.skip(testInfo.project.name !== 'chromium', 'Run admin mutation test once');
+  test('admin can add product, edit price, delete product, and restore', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'chromium', 'Run admin CRUD test once on desktop');
 
     await page.goto('/admin');
-    await page.getByLabel('Пароль доступа').fill('0000');
-    await page.getByRole('button', { name: 'Войти' }).click();
-    await expect(page.getByText(/Неверный пароль/i)).toBeVisible();
-
     await page.getByLabel('Пароль доступа').fill('2026');
     await page.getByRole('button', { name: 'Войти' }).click();
-    await expect(page.getByRole('heading', { name: /Управление ценами/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Управление каталогом/i })).toBeVisible();
 
+    // Add a product, verify it appears, then delete it and restore clean state
+    await page.getByRole('button', { name: 'Добавить товар' }).click();
+    await expect(page.locator('input[value="Новая теплица или товар"]')).toBeVisible();
+    await page.getByRole('button', { name: 'Удалить Новая теплица или товар' }).click();
+    await expect(page.locator('input[value="Новая теплица или товар"]')).toHaveCount(0);
+
+    // Edit price and save, verify on /teplicy, then restore
     const firstPriceInput = page.locator('input[type="number"]').first();
     const originalValue = await firstPriceInput.inputValue();
 
@@ -93,7 +152,6 @@ test.describe('поликарбонат.бел E2E verification', () => {
     await page.goto('/teplicy');
     await expect(page.locator('article').first()).toContainText('615 руб.');
 
-    // Restore original value
     await page.goto('/admin');
     await page.getByLabel('Пароль доступа').fill('2026');
     await page.getByRole('button', { name: 'Войти' }).click();

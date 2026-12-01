@@ -1,21 +1,22 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { CheckCircle2, PhoneCall, X } from 'lucide-react';
+import { CheckCircle2, Mail, MessageCircle, PhoneCall, X } from 'lucide-react';
 import { useCatalog } from '../context/CatalogContext';
 import { SPRING_SNAPPY } from '../lib/motion';
 import { formatBelarusPhoneInput, isValidBelarusPhone } from '../utils/phoneValidation';
-import { submitLeadRequest } from '../utils/sendLead';
+import { submitLeadRequest, type LeadSubmitResult } from '../utils/sendLead';
 
 export function LeadModal() {
-  const { orderModalDraft, closeOrderModal, catalog } = useCatalog();
+  const { orderModalDraft, closeOrderModal, catalog, openPrivacy } = useCatalog();
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [comment, setComment] = useState('');
   const [paymentMode, setPaymentMode] = useState<'full' | 'installment'>('full');
+  const [consent, setConsent] = useState(true);
   const [phoneError, setPhoneError] = useState('');
   const [submitError, setSubmitError] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const [resultState, setResultState] = useState<LeadSubmitResult | null>(null);
   const phoneInputRef = useRef<HTMLInputElement>(null);
   const reduceMotion = useReducedMotion();
 
@@ -24,7 +25,8 @@ export function LeadModal() {
       setPaymentMode(orderModalDraft.isInstallment ? 'installment' : 'full');
       setPhoneError('');
       setSubmitError('');
-      setSubmitted(false);
+      setResultState(null);
+      setConsent(true);
       setTimeout(() => phoneInputRef.current?.focus(), 60);
     }
   }, [orderModalDraft]);
@@ -41,7 +43,7 @@ export function LeadModal() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!orderModalDraft) return;
+    if (!orderModalDraft || !consent) return;
 
     if (!isValidBelarusPhone(phone)) {
       setPhoneError('Введите номер в формате +375 (29) 846-65-65');
@@ -58,16 +60,21 @@ export function LeadModal() {
     const details = `${orderModalDraft.variantLabel}${colorPart}, ${priceText}${comment.trim() ? ` | Комментарий: ${comment.trim()}` : ''}`;
 
     try {
-      await submitLeadRequest({
+      const res = await submitLeadRequest({
         name: name.trim(),
         phone: phone.trim(),
         product: orderModalDraft.productTitle,
         details,
-        paymentType: paymentMode === 'installment' ? 'Рассрочка 0% (50% / 25% / 25%)' : 'Оплата при получении',
+        paymentType:
+          paymentMode === 'installment'
+            ? 'Рассрочка 0% (50% / 25% / 25%)'
+            : 'Оплата при получении',
         pageUrl: window.location.href,
+        targetEmail: catalog?.leadSettings?.email,
+        web3formsKey: catalog?.leadSettings?.web3formsKey,
       });
 
-      setSubmitted(true);
+      setResultState(res);
       setName('');
       setPhone('');
       setComment('');
@@ -119,24 +126,54 @@ export function LeadModal() {
               <X className="h-5 w-5" />
             </button>
 
-            {submitted ? (
+            {resultState ? (
               <div className="py-4 text-center">
                 <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#EAF5E1] text-[#1F6E3D]">
                   <CheckCircle2 className="h-7 w-7" />
                 </div>
                 <h3 id="lead-modal-title" className="font-display text-xl font-bold text-[#111813]">
-                  Заявка принята
+                  {resultState.delivered === 'manual_fallback'
+                    ? 'Заявка готова к отправке'
+                    : 'Заявка принята'}
                 </h3>
-                <p className="mt-2 text-sm text-[#435247]">
-                  Мы перезвоним в ближайшее время, чтобы уточнить адрес доставки и удобный день.
-                </p>
+
+                {resultState.delivered === 'manual_fallback' ? (
+                  <div className="mt-3 space-y-2.5">
+                    <p className="text-sm text-[#435247]">
+                      Нажмите на кнопку ниже, чтобы отправить заполненную заявку на почту{' '}
+                      <span className="font-semibold text-[#111813]">{resultState.targetEmail}</span>{' '}
+                      или в Telegram:
+                    </p>
+                    <a
+                      href={resultState.mailtoUrl}
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#D95B16] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#B9480C]"
+                    >
+                      <Mail className="h-4 w-4" />
+                      Отправить на почту
+                    </a>
+                    <a
+                      href={resultState.telegramUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1F6E3D] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#16532D]"
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                      Отправить в Telegram
+                    </a>
+                  </div>
+                ) : (
+                  <p className="mt-2 text-sm text-[#435247]">
+                    Мы перезвоним в ближайшее время, чтобы уточнить адрес доставки и удобный день.
+                  </p>
+                )}
+
                 <p className="mt-3 text-xs text-[#6C7B70]">
                   Если вопрос срочный: {catalog?.company.phones[0] ?? '+375 (29) 846-65-65'}
                 </p>
                 <button
                   type="button"
                   onClick={closeOrderModal}
-                  className="mt-5 w-full cursor-pointer rounded-xl bg-[#1F6E3D] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#16532D]"
+                  className="mt-4 w-full cursor-pointer rounded-xl border border-[#D4DDD0] px-4 py-2.5 text-sm font-semibold text-[#111813] hover:bg-[#F3F6EF]"
                 >
                   Вернуться на сайт
                 </button>
@@ -201,7 +238,7 @@ export function LeadModal() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Например, Николай"
-                      className="w-full rounded-xl border border-[#D4DDD0] bg-white px-3.5 py-2.5 text-sm text-[#111813] placeholder:text-[#8E9B92] focus:border-[#1F6E3D] focus:outline-none"
+                      className="w-full rounded-xl border border-[#D4DDD0] bg-white px-3.5 py-2.5 text-sm text-[#111813] placeholder:text-[#8E9B92] focus:border-[#1F6E3D]"
                     />
                   </div>
 
@@ -221,7 +258,7 @@ export function LeadModal() {
                       }}
                       placeholder="+375 (29) 846-65-65"
                       aria-invalid={Boolean(phoneError)}
-                      className={`w-full rounded-xl border px-3.5 py-2.5 text-sm text-[#111813] tabular-nums placeholder:text-[#8E9B92] focus:outline-none ${
+                      className={`w-full rounded-xl border px-3.5 py-2.5 text-sm text-[#111813] tabular-nums placeholder:text-[#8E9B92] ${
                         phoneError ? 'border-red-500 bg-red-50/40' : 'border-[#D4DDD0] bg-white focus:border-[#1F6E3D]'
                       }`}
                     />
@@ -238,9 +275,28 @@ export function LeadModal() {
                       value={comment}
                       onChange={(e) => setComment(e.target.value)}
                       placeholder="Например, доставка в Бобруйск + монтаж"
-                      className="w-full rounded-xl border border-[#D4DDD0] bg-white px-3.5 py-2.5 text-sm text-[#111813] placeholder:text-[#8E9B92] focus:border-[#1F6E3D] focus:outline-none"
+                      className="w-full rounded-xl border border-[#D4DDD0] bg-white px-3.5 py-2.5 text-sm text-[#111813] placeholder:text-[#8E9B92] focus:border-[#1F6E3D]"
                     />
                   </div>
+
+                  <label className="flex cursor-pointer items-start gap-2 text-xs text-[#435247]">
+                    <input
+                      type="checkbox"
+                      checked={consent}
+                      onChange={(e) => setConsent(e.target.checked)}
+                      className="mt-0.5 h-4 w-4 rounded border-[#D4DDD0] accent-[#1F6E3D]"
+                    />
+                    <span>
+                      Согласен с{' '}
+                      <button
+                        type="button"
+                        onClick={openPrivacy}
+                        className="cursor-pointer font-semibold text-[#1F6E3D] underline"
+                      >
+                        Политикой конфиденциальности
+                      </button>
+                    </span>
+                  </label>
 
                   {submitError && (
                     <p className="rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700">{submitError}</p>
@@ -248,16 +304,12 @@ export function LeadModal() {
 
                   <button
                     type="submit"
-                    disabled={submitting}
+                    disabled={submitting || !consent}
                     className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#D95B16] px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#B9480C] disabled:opacity-60"
                   >
                     <PhoneCall className="h-4 w-4" aria-hidden="true" />
                     <span>{submitting ? 'Отправляем...' : 'Оставить заявку'}</span>
                   </button>
-
-                  <p className="text-center text-[11px] text-[#6C7B70]">
-                    Оплата только после доставки и проверки комплектности.
-                  </p>
                 </form>
               </div>
             )}

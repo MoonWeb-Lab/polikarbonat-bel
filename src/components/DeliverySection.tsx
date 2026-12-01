@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { MapPin, Percent, ShieldCheck, Truck } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { CalendarClock, MapPin, ShieldCheck, Truck } from 'lucide-react';
+import { REVEAL_VIEWPORT, SPRING_SNAPPY } from '../lib/motion';
 
 const REGIONS = [
   {
@@ -36,6 +38,7 @@ const REGIONS = [
 
 export function DeliverySection() {
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
+  const reduceMotion = useReducedMotion();
 
   return (
     <section id="delivery" className="scroll-mt-24 border-t border-[#E3E8DE] bg-[#EFF2EB] py-16 sm:py-20">
@@ -50,33 +53,45 @@ export function DeliverySection() {
               Бесплатно доставим по всей Беларуси
             </h2>
             <p className="mt-3 text-base text-[#435247]">
-              Привозим теплицы, каркасы и беседки прямо к вам на участок. Монолитный поликарбонат доставляем бесплатно от 5 листов.
+              Привозим теплицы, каркасы и беседки прямо к вам на участок. Монолитный профилированный поликарбонат доставляем бесплатно при заказе от 5 листов.
             </p>
 
             <div className="mt-6 space-y-4">
-              <div className="flex items-start gap-3.5 rounded-2xl border border-[#DCE4D5] bg-white p-4">
+              <motion.div
+                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={REVEAL_VIEWPORT}
+                transition={SPRING_SNAPPY}
+                className="flex items-start gap-3.5 rounded-2xl border border-[#DCE4D5] bg-white p-4"
+              >
                 <ShieldCheck className="mt-0.5 h-6 w-6 shrink-0 text-[#1F6E3D]" aria-hidden="true" />
                 <div>
                   <h3 className="font-display text-base font-bold text-[#111813]">
                     Оплата при получении после проверки
                   </h3>
                   <p className="mt-1 text-sm text-[#435247]">
-                    Сначала осматриваете каркас, поликарбонат и комплектацию фурнитуры, и только потом рассчитываетесь наличными.
+                    Сначала осматриваете каркас, поликарбонат и комплектацию фурнитуры, и только потом рассчитываетесь на месте.
                   </p>
                 </div>
-              </div>
+              </motion.div>
 
-              <div className="flex items-start gap-3.5 rounded-2xl border border-[#DCE4D5] bg-white p-4">
-                <Percent className="mt-0.5 h-6 w-6 shrink-0 text-[#D95B16]" aria-hidden="true" />
+              <motion.div
+                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={REVEAL_VIEWPORT}
+                transition={{ ...SPRING_SNAPPY, delay: reduceMotion ? 0 : 0.06 }}
+                className="flex items-start gap-3.5 rounded-2xl border border-[#DCE4D5] bg-white p-4"
+              >
+                <CalendarClock className="mt-0.5 h-6 w-6 shrink-0 text-[#D95B16]" aria-hidden="true" />
                 <div>
                   <h3 className="font-display text-base font-bold text-[#111813]">
-                    Скидка 20 руб. с каждой при покупке двух теплиц
+                    Рассрочка 0% на 3 месяца без банка
                   </h3>
                   <p className="mt-1 text-sm text-[#435247]">
-                    Закажите сразу две теплицы или объединитесь с соседом, чтобы сэкономить 40 рублей на одном адресе доставки.
+                    50% при получении на участке, еще 25% во второй месяц и оставшиеся 25% в третий месяц без справок о доходах.
                   </p>
                 </div>
-              </div>
+              </motion.div>
             </div>
           </div>
 
@@ -86,7 +101,7 @@ export function DeliverySection() {
               return (
                 <div
                   key={region.name}
-                  className="rounded-2xl border border-[#DCE4D5] bg-white p-4 shadow-2xs"
+                  className="rounded-2xl border border-[#DCE4D5] bg-white p-4 shadow-2xs transition-shadow hover:shadow-xs"
                 >
                   <div className="flex items-center gap-2">
                     <MapPin className="h-4 w-4 shrink-0 text-[#1F6E3D]" aria-hidden="true" />

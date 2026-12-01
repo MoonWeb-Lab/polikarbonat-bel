@@ -1,10 +1,25 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Clock, MapPin, Phone } from 'lucide-react';
+import { Clock, Copy, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { useCatalog } from '../context/CatalogContext';
 
 export function Footer() {
-  const { catalog, openOrderModal } = useCatalog();
+  const { catalog, openOrderModal, openPrivacy } = useCatalog();
+  const [viberCopied, setViberCopied] = useState(false);
   const company = catalog?.company;
+
+  const viberPhone = company?.viberPhone ?? '+375 (25) 905-72-18';
+  const viberHref = company?.viberUrl ?? 'viber://chat?number=%2B375259057218';
+
+  const handleViberClick = () => {
+    try {
+      navigator.clipboard?.writeText(viberPhone);
+      setViberCopied(true);
+      window.setTimeout(() => setViberCopied(false), 3500);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
 
   return (
     <footer id="contacts" className="border-t border-[#223528] bg-[#132018] text-[#E5ECE6]">
@@ -50,13 +65,13 @@ export function Footer() {
               Каталог
             </h3>
             <ul className="space-y-2 text-sm text-[#B7C6BA]">
-              <li><Link to="/teplicy" className="hover:text-white transition-colors">Теплицы из поликарбоната</Link></li>
-              <li><Link to="/karkasy" className="hover:text-white transition-colors">Каркасы и дуги</Link></li>
-              <li><Link to="/polikarbonat" className="hover:text-white transition-colors">Сотовый поликарбонат</Link></li>
-              <li><Link to="/monolit" className="hover:text-white transition-colors">Монолитный поликарбонат</Link></li>
-              <li><Link to="/besedki" className="hover:text-white transition-colors">Беседки садовые</Link></li>
-              <li><Link to="/komplektuyushchie" className="hover:text-white transition-colors">Комплектующие</Link></li>
-              <li><Link to="/rassrochka" className="hover:text-white transition-colors">Рассрочка 0% на 3 месяца</Link></li>
+              <li><Link to="/teplicy" className="transition-colors hover:text-white">Теплицы из поликарбоната</Link></li>
+              <li><Link to="/karkasy" className="transition-colors hover:text-white">Каркасы и дуги</Link></li>
+              <li><Link to="/polikarbonat" className="transition-colors hover:text-white">Сотовый поликарбонат</Link></li>
+              <li><Link to="/monolit" className="transition-colors hover:text-white">Монолитный поликарбонат</Link></li>
+              <li><Link to="/besedki" className="transition-colors hover:text-white">Беседки садовые</Link></li>
+              <li><Link to="/komplektuyushchie" className="transition-colors hover:text-white">Комплектующие</Link></li>
+              <li><Link to="/rassrochka" className="transition-colors hover:text-white">Рассрочка 0% на 3 месяца</Link></li>
             </ul>
           </div>
 
@@ -89,10 +104,12 @@ export function Footer() {
             </ul>
             <div className="flex flex-wrap gap-2 pt-1">
               <a
-                href={company?.viberUrl ?? 'viber://chat?number=+375259057218'}
-                className="rounded-lg border border-[#2D4435] px-3 py-1.5 text-xs font-medium text-[#D6E4D8] transition-colors hover:border-[#5BA329] hover:text-white"
+                href={viberHref}
+                onClick={handleViberClick}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#7360F2]/50 bg-[#7360F2]/20 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#7360F2]/35"
               >
-                Viber
+                <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Viber: {viberPhone}</span>
               </a>
               <a
                 href={company?.instagramUrl ?? 'https://www.instagram.com/borikov.nikolay'}
@@ -111,11 +128,17 @@ export function Footer() {
                 TikTok
               </a>
             </div>
+            {viberCopied && (
+              <p className="inline-flex items-center gap-1 text-[11px] text-[#A7E07B]">
+                <Copy className="h-3 w-3" aria-hidden="true" />
+                Номер {viberPhone} скопирован (если на компьютере не установлен Viber)
+              </p>
+            )}
           </div>
 
           <div className="space-y-3">
             <h3 className="font-display text-sm font-bold uppercase tracking-wider text-white">
-              Реквизиты
+              Реквизиты и документы
             </h3>
             <div className="space-y-1.5 rounded-xl border border-[#253B2C] bg-[#18291E] p-4 text-xs leading-relaxed text-[#B7C6BA]">
               <p>УНП: {company?.unp ?? '791383026'}</p>
@@ -123,12 +146,21 @@ export function Footer() {
               <p>{company?.bankName ?? 'ЗАО «Альфа-Банк»'}, BIC {company?.bic ?? 'ALFABY2X'}</p>
               <p className="pt-1 text-[#8EA293]">Самовывоз: {company?.address ?? 'г. Могилев, ул. Островского, 64'}</p>
             </div>
-            <Link
-              to="/admin"
-              className="inline-block text-xs text-[#8EA293] underline decoration-[#3A5442] underline-offset-4 hover:text-white"
-            >
-              Управление ценами и описаниями
-            </Link>
+            <div className="flex flex-col items-start gap-1.5">
+              <button
+                type="button"
+                onClick={openPrivacy}
+                className="cursor-pointer text-xs text-[#A7E07B] underline decoration-[#3A5442] underline-offset-4 hover:text-white"
+              >
+                Политика конфиденциальности и cookie
+              </button>
+              <Link
+                to="/admin"
+                className="text-xs text-[#8EA293] underline decoration-[#3A5442] underline-offset-4 hover:text-white"
+              >
+                Управление товарами и ценами
+              </Link>
+            </div>
           </div>
         </div>
 

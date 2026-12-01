@@ -1,8 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
-import type { CatalogData, OrderDraft } from '../types/catalog';
+import type { CatalogData, OrderCartItem, OrderDraft, ProductItem } from '../types/catalog';
 import { assetUrl } from '../utils/assetUrl';
 
-const STORAGE_KEY = 'polikarbonat_bel_catalog_v1';
+const STORAGE_KEY = 'polikarbonat_bel_catalog_v2';
+const CART_KEY = 'polikarbonat_bel_order_cart_v1';
 
 interface CatalogContextValue {
   catalog: CatalogData | null;
@@ -13,6 +14,24 @@ interface CatalogContextValue {
   orderModalDraft: OrderDraft | null;
   openOrderModal: (draft: OrderDraft) => void;
   closeOrderModal: () => void;
+  detailsProduct: ProductItem | null;
+  openDetailsModal: (product: ProductItem) => void;
+  closeDetailsModal: () => void;
+  privacyOpen: boolean;
+  openPrivacy: () => void;
+  closePrivacy: () => void;
+  cart: OrderCartItem[];
+  cartCount: number;
+  cartTotal: number;
+  cartDrawerOpen: boolean;
+  openCartDrawer: () => void;
+  closeCartDrawer: () => void;
+  addToCart: (item: Omit<OrderCartItem, 'key' | 'quantity'>) => void;
+  updateCartQty: (key: string, delta: number) => void;
+  removeFromCart: (key: string) => void;
+  clearCart: () => void;
+  toastText: string | null;
+  dismissToast: () => void;
   saveCatalog: (nextCatalog: CatalogData, pin: string) => Promise<{ ok: boolean; error?: string; localOnly?: boolean }>;
   resetLocalCatalog: () => Promise<void>;
 }
@@ -25,6 +44,32 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
   const [error, setError] = useState<string | null>(null);
   const [selectedInstallment, setSelectedInstallment] = useState<OrderDraft | null>(null);
   const [orderModalDraft, setOrderModalDraft] = useState<OrderDraft | null>(null);
+  const [detailsProduct, setDetailsProduct] = useState<ProductItem | null>(null);
+  const [privacyOpen, setPrivacyOpen] = useState(false);
+  const [cartDrawerOpen, setCartDrawerOpen] = useState(false);
+  const [toastText, setToastText] = useState<string | null>(null);
+  const [cart, setCart] = useState<OrderCartItem[]>(() => {
+    try {
+      const saved = localStorage.getItem(CART_KEY);
+      return saved ? (JSON.parse(saved) as OrderCartItem[]) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [cart]);
+
+  useEffect(() => {
+    if (!toastText) return;
+    const timer = window.setTimeout(() => setToastText(null), 3500);
+    return () => window.clearTimeout(timer);
+  }, [toastText]);
 
   const loadInitialCatalog = useCallback(async () => {
     setLoading(true);
@@ -54,13 +99,46 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
     void loadInitialCatalog();
   }, [loadInitialCatalog]);
 
-  const openOrderModal = useCallback((draft: OrderDraft) => {
-    setOrderModalDraft(draft);
+  const openOrderModal = useCallback((draft: OrderDraft) => setOrderModalDraft(draft), []);
+  const closeOrderModal = useCallback(() => setOrderModalDraft(null), []);
+  const openDetailsModal = useCallback((product: ProductItem) => setDetailsProduct(product), []);
+  const closeDetailsModal = useCallback(() => setDetailsProduct(null), []);
+  const openPrivacy = useCallback(() => setPrivacyOpen(true), []);
+  const closePrivacy = useCallback(() => setPrivacyOpen(false), []);
+  const openCartDrawer = useCallback(() => setCartDrawerOpen(true), []);
+  const closeCartDrawer = useCallback(() => setCartDrawerOpen(false), []);
+  const dismissToast = useCallback(() => setToastText(null), []);
+
+  const addToCart = useCallback((item: Omit<OrderCartItem, 'key' | 'quantity'>) => {
+    const key = `${item.productId}::${item.variantLabel}::${item.color ?? ''}`;
+    setCart((prev) => {
+      const existing = prev.find((x) => x.key === key);
+      if (existing) {
+        return prev.map((x) => (x.key === key ? { ...x, quantity: x.quantity + 1 } : x));
+      }
+      return [...prev, { ...item, key, quantity: 1 }];
+    });
+    setToastText(`Добавлено в заказ: ${item.productTitle}`);
   }, []);
 
-  const closeOrderModal = useCallback(() => {
-    setOrderModalDraft(null);
+  const updateCartQty = useCallback((key: string, delta: number) => {
+    setCart((prev) =>
+      prev
+        .map((x) => (x.key === key ? { ...x, quantity: x.quantity + delta } : x))
+        .filter((x) => x.quantity > 0)
+    );
   }, []);
+
+  const removeFromCart = useCallback((key: string) => {
+    setCart((prev) => prev.filter((x) => x.key !== key));
+  }, []);
+
+  const clearCart = useCallback(() => {
+    setCart([]);
+  }, []);
+
+  const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const cartTotal = cart.reduce((sum, item) => sum + (item.price ?? 0) * item.quantity, 0);
 
   const saveCatalog = useCallback(async (nextCatalog: CatalogData, pin: string) => {
     const stamped: CatalogData = {
@@ -79,7 +157,8 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
         return { ok: false, error: 'Неверный пароль администратора' };
       }
 
-      if (res.ok) {
+      const ct = res.headers.get('content-type') || '';
+      if (res.ok && ct.includes('application/json')) {
         const json = (await res.json()) as { ok?: boolean; error?: string };
         if (json.ok) {
           localStorage.removeItem(STORAGE_KEY);
@@ -116,6 +195,24 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
         orderModalDraft,
         openOrderModal,
         closeOrderModal,
+        detailsProduct,
+        openDetailsModal,
+        closeDetailsModal,
+        privacyOpen,
+        openPrivacy,
+        closePrivacy,
+        cart,
+        cartCount,
+        cartTotal,
+        cartDrawerOpen,
+        openCartDrawer,
+        closeCartDrawer,
+        addToCart,
+        updateCartQty,
+        removeFromCart,
+        clearCart,
+        toastText,
+        dismissToast,
         saveCatalog,
         resetLocalCatalog,
       }}

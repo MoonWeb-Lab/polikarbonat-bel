@@ -20,6 +20,7 @@ export interface ProductItem {
   badge?: string;
   image: string;
   description: string;
+  fullDescription: string;
   specs: Array<{ label: string; value: string }>;
   variants: ProductVariant[];
   optionLabel: string;
@@ -37,6 +38,10 @@ export interface AccessoryItem {
 
 export interface CatalogData {
   updatedAt: string;
+  leadSettings?: {
+    email: string;
+    web3formsKey?: string;
+  };
   company: {
     brandName: string;
     phones: string[];
@@ -47,6 +52,7 @@ export interface CatalogData {
     bankName: string;
     bic: string;
     viberUrl: string;
+    viberPhone: string;
     instagramUrl: string;
     tiktokUrl: string;
     legalNameHint: string;
@@ -61,4 +67,15 @@ export interface OrderDraft {
   price: number | null;
   color?: string;
   isInstallment: boolean;
+}
+
+export interface OrderCartItem {
+  key: string;
+  productId: string;
+  productTitle: string;
+  variantLabel: string;
+  color?: string;
+  price: number | null;
+  image: string;
+  quantity: number;
 }

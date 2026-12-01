@@ -18,22 +18,86 @@
   --color-ink-muted: #6C7B70;
 }
 
-html {
-  scroll-behavior: smooth;
-  font-family: var(--font-sans);
-  color: var(--color-ink-primary);
-  background-color: var(--color-surface-canvas);
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-ink-primary);
+    background-color: var(--color-surface-canvas);
+  }
 
-h1, h2, h3, h4, .font-display {
-  font-family: var(--font-display);
+  * {
+    caret-color: transparent;
+  }
+
+  body,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  span,
+  li,
+  dt,
+  dd,
+  label,
+  td,
+  th,
+  div,
+  article,
+  section {
+    cursor: default;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  a,
+  a *,
+  button,
+  button *,
+  select,
+  [role="button"],
+  [role="button"] *,
+  [role="radio"],
+  [role="radio"] *,
+  input[type="checkbox"],
+  input[type="radio"] {
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  input[type="text"],
+  input[type="tel"],
+  input[type="email"],
+  input[type="number"],
+  input[type="password"],
+  input[type="search"],
+  input[type="url"],
+  textarea,
+  [contenteditable="true"] {
+    cursor: text !important;
+    caret-color: #1F6E3D !important;
+    user-select: text !important;
+    -webkit-user-select: text !important;
+  }
+
+  *:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1F6E3D;
+    outline-offset: 2px;
+  }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-:focus-visible {
-  outline: 2px solid #1F6E3D;
-  outline-offset: 2px;
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
 }
