@@ -106,6 +106,7 @@ export async function submitLeadRequest(payload: LeadPayload): Promise<LeadSubmi
       body: JSON.stringify({
         _subject: `Новая заявка с сайта поликарбонат.бел — ${payload.product}`,
         _captcha: 'false',
+        _template: 'table',
         Имя: payload.name || 'Не указано',
         Телефон: payload.phone,
         Товар: payload.product,
@@ -123,12 +124,15 @@ export async function submitLeadRequest(payload: LeadPayload): Promise<LeadSubmi
       if (fsJson.success === true || fsJson.success === 'true') {
         return { delivered: 'formsubmit', mailtoUrl, telegramUrl, targetEmail: email };
       }
+      const needsActivation = /activation/i.test(fsJson.message || '');
       return {
         delivered: 'manual_fallback',
         mailtoUrl,
         telegramUrl,
         targetEmail: email,
-        message: fsJson.message,
+        message: needsActivation
+          ? `Письмо для активации автоотправки уже отправлено на ${email}. Подтвердите ссылку «Activate Form» один раз в почте — после этого все заявки начнут приходить автоматически сразу после нажатия кнопки.`
+          : fsJson.message,
       };
     }
   } catch {

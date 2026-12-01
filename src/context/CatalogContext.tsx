@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import type { CatalogData, OrderCartItem, OrderDraft, ProductItem } from '../types/catalog';
+import { verifyAdminPin } from '../utils/adminAuth';
 import { assetUrl } from '../utils/assetUrl';
 
 const STORAGE_KEY = 'polikarbonat_bel_catalog_v4';
@@ -222,7 +223,8 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
       // Static preview fallback when PHP/Vite middleware is unavailable
     }
 
-    if (pin !== '2026') {
+    const isPinValid = await verifyAdminPin(pin);
+    if (!isPinValid) {
       return { ok: false, error: 'Неверный пароль администратора' };
     }
     localStorage.setItem(STORAGE_KEY, JSON.stringify(stamped));

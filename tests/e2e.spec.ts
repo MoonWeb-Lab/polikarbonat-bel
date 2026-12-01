@@ -38,9 +38,12 @@ test.describe('поликарбонат.бел E2E verification', () => {
       expect((promoBox?.y ?? 0) >= (heroBox?.y ?? 0) + (heroBox?.height ?? 0) - 2).toBe(true);
     }
 
-    // Ensure unverified 20/40 BYN discount copy is completely absent
+    // Ensure unverified 20/40 BYN discount & removed passport promo are absent, and admin links are hidden
     await expect(page.locator('body')).not.toContainText('Скидка 20 руб.');
     await expect(page.locator('body')).not.toContainText('Сэкономьте 40 рублей');
+    await expect(page.locator('body')).not.toContainText('Нужен только паспорт для оформления на месте');
+    await expect(page.locator('header')).not.toContainText('Редактор цен');
+    await expect(page.locator('footer')).not.toContainText('Управление товарами и ценами');
 
     // Verify caret & cursor CSS rules prevent text caret on headings/paragraphs
     const h1Styles = await page.locator('h1').evaluate((el) => {
@@ -206,18 +209,33 @@ test.describe('поликарбонат.бел E2E verification', () => {
     expect(unlockedOverflow).toBe('');
   });
 
-  test('admin can add product, edit price, delete product, and restore', async ({ page }, testInfo) => {
-    test.skip(testInfo.project.name !== 'chromium', 'Run admin CRUD test once on desktop');
-
+  test('admin uses hashed auth without hint and works cleanly on desktop and mobile', async ({ page }, testInfo) => {
     await page.goto('/admin');
+    await dismissCookieIfVisible(page);
+    await expect(page.locator('main')).not.toContainText('2026');
+
     await page.getByLabel('Пароль доступа').fill('2026');
     await page.getByRole('button', { name: 'Войти' }).click();
     await expect(page.getByRole('heading', { name: /Управление каталогом/i })).toBeVisible();
 
+    if (testInfo.project.name === 'mobile') {
+      // Mobile has category filter pills, no horizontal overflow, and can add & expand a product
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+      );
+      expect(overflow).toBe(false);
+      await page.getByRole('button', { name: 'Теплицы', exact: true }).click();
+      await page.getByRole('button', { name: 'Добавить товар' }).click();
+      await expect(page.locator('input[value="Новая теплица или товар"]')).toBeVisible();
+      await page.getByRole('button', { name: 'Удалить Новая теплица или товар' }).first().click();
+      await expect(page.locator('input[value="Новая теплица или товар"]')).toHaveCount(0);
+      return;
+    }
+
     // Add a product, verify it appears, then delete it and restore clean state
     await page.getByRole('button', { name: 'Добавить товар' }).click();
     await expect(page.locator('input[value="Новая теплица или товар"]')).toBeVisible();
-    await page.getByRole('button', { name: 'Удалить Новая теплица или товар' }).click();
+    await page.getByRole('button', { name: 'Удалить Новая теплица или товар' }).first().click();
     await expect(page.locator('input[value="Новая теплица или товар"]')).toHaveCount(0);
 
     // Edit price and save, verify on /teplicy, then restore
@@ -226,7 +244,7 @@ test.describe('поликарбонат.бел E2E verification', () => {
 
     await firstPriceInput.fill('615');
     await page.getByRole('button', { name: 'Сохранить все' }).click();
-    await expect(page.getByText(/Изменения сохранены/i)).toBeVisible();
+    await expect(page.getByText(/Сохранено в текущем браузере|Изменения сохранены на сервере/i)).toBeVisible();
 
     await page.goto('/teplicy');
     await expect(page.locator('article').first()).toContainText('615 руб.');
@@ -236,6 +254,6 @@ test.describe('поликарбонат.бел E2E verification', () => {
     await page.getByRole('button', { name: 'Войти' }).click();
     await page.locator('input[type="number"]').first().fill(originalValue);
     await page.getByRole('button', { name: 'Сохранить все' }).click();
-    await expect(page.getByText(/Изменения сохранены/i)).toBeVisible();
+    await expect(page.getByText(/Сохранено в текущем браузере|Изменения сохранены на сервере/i)).toBeVisible();
   });
 });

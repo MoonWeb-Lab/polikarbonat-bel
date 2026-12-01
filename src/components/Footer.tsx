@@ -154,12 +154,6 @@ export function Footer() {
               >
                 Политика конфиденциальности и cookie
               </button>
-              <Link
-                to="/admin"
-                className="text-xs text-[#8EA293] underline decoration-[#3A5442] underline-offset-4 hover:text-white"
-              >
-                Управление товарами и ценами
-              </Link>
             </div>
           </div>
         </div>

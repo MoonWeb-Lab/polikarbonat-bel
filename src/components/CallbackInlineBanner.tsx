@@ -61,7 +61,8 @@ export function CallbackInlineBanner() {
                   <CheckCircle2 className="h-6 w-6 shrink-0 text-[#A7E07B]" aria-hidden="true" />
                   <p className="text-sm font-medium">
                     {result.delivered === 'manual_fallback'
-                      ? `Заявка сформирована. Нажмите кнопку для отправки на ${result.targetEmail} или в Telegram:`
+                      ? result.message ||
+                        `Заявка сформирована. Нажмите кнопку для отправки на ${result.targetEmail} или в Telegram:`
                       : 'Заявка отправлена. Перезвоним вам в рабочее время (с 9:00 до 21:00).'}
                   </p>
                 </div>

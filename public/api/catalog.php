@@ -18,7 +18,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $raw = file_get_contents('php://input');
     $body = json_decode($raw, true);
 
-    if (!is_array($body) || ($body['pin'] ?? '') !== $config['admin_pin']) {
+    $pin = trim((string)($body['pin'] ?? ''));
+    $computedHash = hash('sha256', ($config['admin_pin_salt'] ?? '') . $pin);
+    if (!is_array($body) || !hash_equals((string)($config['admin_pin_hash'] ?? ''), $computedHash)) {
         http_response_code(401);
         echo json_encode(['ok' => false, 'error' => 'Неверный пароль администратора']);
         exit;

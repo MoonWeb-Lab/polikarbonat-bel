@@ -8,8 +8,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 $config = require __DIR__ . '/config.php';
-$pin = (string)($_POST['pin'] ?? '');
-if ($pin !== $config['admin_pin']) {
+$pin = trim((string)($_POST['pin'] ?? ''));
+$computedHash = hash('sha256', ($config['admin_pin_salt'] ?? '') . $pin);
+if (!hash_equals((string)($config['admin_pin_hash'] ?? ''), $computedHash)) {
     http_response_code(401);
     echo json_encode(['ok' => false, 'error' => 'Неверный пароль администратора']);
     exit;

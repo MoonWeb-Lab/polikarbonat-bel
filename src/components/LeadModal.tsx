@@ -140,9 +140,13 @@ export function LeadModal() {
                 {resultState.delivered === 'manual_fallback' ? (
                   <div className="mt-3 space-y-2.5">
                     <p className="text-sm text-[#435247]">
-                      Нажмите на кнопку ниже, чтобы отправить заполненную заявку на почту{' '}
-                      <span className="font-semibold text-[#111813]">{resultState.targetEmail}</span>{' '}
-                      или в Telegram:
+                      {resultState.message || (
+                        <>
+                          Нажмите на кнопку ниже, чтобы отправить заполненную заявку на почту{' '}
+                          <span className="font-semibold text-[#111813]">{resultState.targetEmail}</span>{' '}
+                          или в Telegram:
+                        </>
+                      )}
                     </p>
                     <a
                       href={resultState.mailtoUrl}

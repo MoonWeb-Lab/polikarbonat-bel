@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Calculator, CheckCircle2, FileCheck2 } from 'lucide-react';
+import { Calculator, FileCheck2 } from 'lucide-react';
 import { useCatalog } from '../context/CatalogContext';
 
 export function InstallmentCalculator() {
-  const { catalog, selectedInstallment, openOrderModal } = useCatalog();
+  const { catalog, selectedInstallment } = useCatalog();
 
   const eligibleProducts =
     catalog?.products.filter((p) => p.installmentAvailable && p.variants.length > 0) ?? [];
@@ -59,17 +59,6 @@ export function InstallmentCalculator() {
       text: 'Последний платеж через 60 дней. Переплата за весь срок составляет ровно 0 рублей.',
     },
   ];
-
-  const handleApplyInstallment = () => {
-    if (!activeProduct || !activeVariant) return;
-    openOrderModal({
-      productTitle: activeProduct.title,
-      variantLabel: activeVariant.label,
-      price: activeVariant.price,
-      color: selectedInstallment?.color,
-      isInstallment: true,
-    });
-  };
 
   return (
     <section
@@ -171,22 +160,6 @@ export function InstallmentCalculator() {
               <p className="mt-2 text-sm leading-relaxed text-[#435247] sm:mt-3">{step.text}</p>
             </div>
           ))}
-        </div>
-
-        <div className="mt-5 flex flex-col items-center justify-between gap-3 rounded-2xl bg-[#132018] px-4 py-4 text-white sm:mt-8 sm:flex-row sm:gap-4 sm:px-6 sm:py-5">
-          <div className="flex items-start gap-3">
-            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#A7E07B]" aria-hidden="true" />
-            <p className="text-sm text-[#DCE7DE]">
-              Нужен только паспорт для оформления на месте. Доставляем бесплатно по всей Беларуси.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={handleApplyInstallment}
-            className="shrink-0 cursor-pointer rounded-xl bg-[#D95B16] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#B9480C]"
-          >
-            Оформить в рассрочку
-          </button>
         </div>
       </div>
     </section>

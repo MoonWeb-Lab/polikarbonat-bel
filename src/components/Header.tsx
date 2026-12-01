@@ -53,12 +53,6 @@ export function Header() {
             >
               {primaryPhone}
             </a>
-            <Link
-              to="/admin"
-              className="hidden text-[#6C7B70] transition-colors hover:text-[#1F6E3D] md:inline"
-            >
-              Редактор цен
-            </Link>
           </div>
         </div>
       </div>
@@ -171,13 +165,6 @@ export function Header() {
                   {item.label}
                 </NavLink>
               ))}
-              <Link
-                to="/admin"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#6C7B70] hover:bg-[#F3F6EF]"
-              >
-                Редактор цен (для владельца)
-              </Link>
             </nav>
           </motion.div>
         )}

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, CalendarClock, CheckCircle2, Layers, ShieldCheck, Sparkles, Truck } from 'lucide-react';
@@ -99,8 +100,15 @@ const HERO_ITEM = {
   visible: { opacity: 1, y: 0, transition: SPRING_SNAPPY },
 };
 
+const HERO_IMAGES = [
+  '/images/products/691672157322-teplitsa-iz-polikarbonata-dachnaya-.jpg',
+  '/images/products/156454431752-teplitsa-iz-polikarbonata-prestizh-.jpg',
+  '/images/products/325619210962-teplitsa-iz-polikarbonata-dachnaya-.jpg',
+];
+
 export function HomePage() {
   const { catalog, openOrderModal } = useCatalog();
+  const [heroImgIdx, setHeroImgIdx] = useState(0);
   const reduceMotion = useReducedMotion();
 
   const greenhouses = catalog?.products.filter((p) => p.category === 'greenhouses') ?? [];
@@ -184,19 +192,18 @@ export function HomePage() {
               </motion.div>
             </motion.div>
 
-            <motion.div
-              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={SPRING_SNAPPY}
-              className="lg:col-span-6"
-            >
+            <div className="lg:col-span-6">
               <div className="relative overflow-hidden rounded-2xl border border-[#DCE4D5] bg-white shadow-md sm:rounded-3xl sm:shadow-lg">
                 <img
-                  src={assetUrl('/images/products/691672157322-teplitsa-iz-polikarbonata-dachnaya-.jpg')}
+                  src={assetUrl(HERO_IMAGES[heroImgIdx])}
                   alt="Арочная теплица из сотового поликарбоната на участке"
                   width={1200}
                   height={900}
-                  fetchPriority="high"
+                  loading="eager"
+                  decoding="async"
+                  onError={() =>
+                    setHeroImgIdx((idx) => (idx < HERO_IMAGES.length - 1 ? idx + 1 : idx))
+                  }
                   className="aspect-[4/3] w-full bg-[#EEF2EA] object-cover"
                 />
                 <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-[#E3E8DE] bg-white px-3.5 py-3 md:absolute md:inset-x-4 md:bottom-4 md:rounded-2xl md:border md:border-[#DCE4D5] md:px-4 md:py-3 md:shadow-md">
@@ -225,7 +232,7 @@ export function HomePage() {
                   </button>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>

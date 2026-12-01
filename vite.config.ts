@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import path from 'node:path';
@@ -60,8 +61,14 @@ function createApiMiddleware(dataRoot: string): Connect.NextHandleFunction {
         const raw = await readBody();
         try {
           const body = JSON.parse(raw || '{}');
-          const expectedPin = process.env.ADMIN_PIN || '2026';
-          if (body.pin !== expectedPin) {
+          const expectedHash =
+            process.env.ADMIN_PIN_HASH ||
+            '20495f28ee31f986a64af23518c818679a918f1982c566f7a261f831175657ca';
+          const incomingHash = crypto
+            .createHash('sha256')
+            .update(`polikarbonat-bel-admin-salt-v1::${String(body.pin ?? '').trim()}`)
+            .digest('hex');
+          if (incomingHash !== expectedHash) {
             res.statusCode = 401;
             res.end(JSON.stringify({ ok: false, error: 'Неверный пароль' }));
             return;
