@@ -11,7 +11,8 @@ const ROOT_DIR = path.dirname(fileURLToPath(import.meta.url));
 
 function createApiMiddleware(dataRoot: string): Connect.NextHandleFunction {
   return async (req: IncomingMessage, res: ServerResponse, next: Connect.NextFunction) => {
-    if (!req.url?.startsWith('/api/')) return next();
+    const cleanUrl = (req.url || '').split('?')[0];
+    if (!cleanUrl.endsWith('.php') && !cleanUrl.includes('/api/')) return next();
 
     const readBody = (): Promise<string> =>
       new Promise((resolve) => {
@@ -22,7 +23,7 @@ function createApiMiddleware(dataRoot: string): Connect.NextHandleFunction {
         req.on('end', () => resolve(data));
       });
 
-    if (req.url === '/api/send-lead.php' && req.method === 'POST') {
+    if ((cleanUrl.endsWith('/send.php') || cleanUrl.endsWith('/api/send-lead.php')) && req.method === 'POST') {
       const raw = await readBody();
       res.setHeader('Content-Type', 'application/json; charset=utf-8');
       try {
@@ -34,7 +35,7 @@ function createApiMiddleware(dataRoot: string): Connect.NextHandleFunction {
           JSON.stringify({ ...payload, receivedAt: new Date().toISOString() }) + '\n',
           'utf8'
         );
-        res.end(JSON.stringify({ ok: true, target: 'vladgaluhin260@gmail.com' }));
+        res.end(JSON.stringify({ ok: true }));
       } catch {
         res.statusCode = 400;
         res.end(JSON.stringify({ ok: false, error: 'Некорректные данные заявки' }));
@@ -42,7 +43,7 @@ function createApiMiddleware(dataRoot: string): Connect.NextHandleFunction {
       return;
     }
 
-    if (req.url === '/api/catalog.php') {
+    if (cleanUrl.endsWith('/config.php') || cleanUrl.endsWith('/api/catalog.php')) {
       const catalogPath = path.resolve(dataRoot, 'data/catalog.json');
       res.setHeader('Content-Type', 'application/json; charset=utf-8');
 
@@ -58,6 +59,12 @@ function createApiMiddleware(dataRoot: string): Connect.NextHandleFunction {
       }
 
       if (req.method === 'POST') {
+        const contentType = String(req.headers['content-type'] || '');
+        if (contentType.includes('multipart/form-data')) {
+          res.statusCode = 404;
+          res.end(JSON.stringify({ ok: false, error: 'Local dev inline image fallback' }));
+          return;
+        }
         const raw = await readBody();
         try {
           const body = JSON.parse(raw || '{}');

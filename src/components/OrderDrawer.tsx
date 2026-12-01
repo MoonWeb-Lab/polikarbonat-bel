@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { CheckCircle2, ImageOff, Mail, MessageCircle, Minus, Plus, ShoppingCart, Trash2, X } from 'lucide-react';
+import { CheckCircle2, ImageOff, Minus, Plus, ShoppingCart, Trash2, X } from 'lucide-react';
 import { useCatalog } from '../context/CatalogContext';
 import { SPRING_SNAPPY } from '../lib/motion';
 import { assetUrl } from '../utils/assetUrl';
 import { formatBelarusPhoneInput, isValidBelarusPhone } from '../utils/phoneValidation';
-import { submitLeadRequest, type LeadSubmitResult } from '../utils/sendLead';
+import { submitLeadRequest } from '../utils/sendLead';
 
 export function OrderDrawer() {
   const {
@@ -28,7 +28,7 @@ export function OrderDrawer() {
   const [phoneError, setPhoneError] = useState('');
   const [submitError, setSubmitError] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [resultState, setResultState] = useState<LeadSubmitResult | null>(null);
+  const [sentSuccess, setSentSuccess] = useState(false);
   const phoneRef = useRef<HTMLInputElement>(null);
   const reduceMotion = useReducedMotion();
 
@@ -67,22 +67,26 @@ export function OrderDrawer() {
       })
       .join('\n');
 
+    const totalLabel = hasPricedItems
+      ? `${cartTotal} руб.${hasUnpricedItems ? ' (+ по запросу)' : ''}`
+      : 'По запросу';
+
     try {
-      const res = await submitLeadRequest({
+      await submitLeadRequest({
         name: name.trim(),
         phone: phone.trim(),
-        product: `Заказ из ${cart.length} поз. (${cartTotal} руб.)`,
+        product: `Заказ из ${cart.length} поз.`,
+        variant: cart.map((c) => `${c.productTitle} (${c.variantLabel}) x${c.quantity}`).join('; '),
         details: `${itemsSummary}${comment.trim() ? `\nКомментарий: ${comment.trim()}` : ''}`,
         paymentType:
           paymentMode === 'installment'
             ? 'Рассрочка 0% (50% / 25% / 25%)'
             : 'Оплата при получении',
+        totalPrice: totalLabel,
         pageUrl: window.location.href,
-        targetEmail: catalog?.leadSettings?.email,
-        web3formsKey: catalog?.leadSettings?.web3formsKey,
       });
 
-      setResultState(res);
+      setSentSuccess(true);
       clearCart();
       setName('');
       setPhone('+375');
@@ -99,7 +103,8 @@ export function OrderDrawer() {
   };
 
   const resetAndClose = () => {
-    setResultState(null);
+    setSentSuccess(false);
+    setSubmitError('');
     closeCartDrawer();
   };
 
@@ -145,55 +150,19 @@ export function OrderDrawer() {
             </div>
 
             <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5">
-              {resultState ? (
-                <div className="py-6 text-center">
+              {sentSuccess ? (
+                <div className="py-8 text-center">
                   <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#EAF5E1] text-[#1F6E3D]">
                     <CheckCircle2 className="h-7 w-7" />
                   </div>
-                  <h3 className="font-display text-xl font-bold text-[#111813]">
-                    {resultState.delivered === 'manual_fallback'
-                      ? 'Заказ сформирован'
-                      : 'Заявка отправлена'}
+                  <h3 className="font-display text-lg font-bold text-[#111813] sm:text-xl">
+                    Заявка принята! Мы скоро свяжемся с вами
                   </h3>
-
-                  {resultState.delivered === 'manual_fallback' ? (
-                    <div className="mt-3 space-y-3">
-                      <p className="text-sm text-[#435247]">
-                        {resultState.message || (
-                          <>
-                            Нажмите кнопку ниже, чтобы отправить готовую заявку на почту{' '}
-                            <span className="font-semibold text-[#111813]">{resultState.targetEmail}</span>{' '}
-                            или в Telegram:
-                          </>
-                        )}
-                      </p>
-                      <a
-                        href={resultState.mailtoUrl}
-                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#D95B16] px-4 py-3 text-sm font-semibold text-white hover:bg-[#B9480C]"
-                      >
-                        <Mail className="h-4 w-4" />
-                        Отправить на почту
-                      </a>
-                      <a
-                        href={resultState.telegramUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1F6E3D] px-4 py-3 text-sm font-semibold text-white hover:bg-[#16532D]"
-                      >
-                        <MessageCircle className="h-4 w-4" />
-                        Отправить в Telegram
-                      </a>
-                    </div>
-                  ) : (
-                    <p className="mt-2 text-sm text-[#435247]">
-                      Мы получили список выбранных позиций и скоро перезвоним для уточнения доставки.
-                    </p>
-                  )}
 
                   <button
                     type="button"
                     onClick={resetAndClose}
-                    className="mt-5 w-full cursor-pointer rounded-xl border border-[#D4DDD0] px-4 py-2.5 text-sm font-semibold text-[#111813] hover:bg-[#F3F6EF]"
+                    className="mt-6 w-full cursor-pointer rounded-xl bg-[#1F6E3D] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#16532D]"
                   >
                     Закрыть
                   </button>
@@ -390,9 +359,15 @@ export function OrderDrawer() {
                     </label>
 
                     {submitError && (
-                      <p className="rounded-xl bg-red-50 px-3 py-2 text-xs text-red-700">
-                        {submitError}
-                      </p>
+                      <div className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
+                        <p>{submitError}</p>
+                        <a
+                          href={`tel:${(catalog?.company.phones[0] ?? '+375298466565').replace(/[^+\d]/g, '')}`}
+                          className="mt-1 inline-block font-semibold underline"
+                        >
+                          Позвонить: {catalog?.company.phones[0] ?? '+375 (29) 846-65-65'}
+                        </a>
+                      </div>
                     )}
 
                     <button
@@ -400,7 +375,7 @@ export function OrderDrawer() {
                       disabled={submitting || !consent}
                       className="w-full cursor-pointer rounded-xl bg-[#D95B16] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#B9480C] disabled:opacity-50"
                     >
-                      {submitting ? 'Отправляем заказ...' : 'Оформить заказ'}
+                      {submitting ? 'Отправка...' : 'Оформить заказ'}
                     </button>
                   </form>
                 </div>

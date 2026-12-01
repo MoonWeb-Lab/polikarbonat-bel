@@ -200,7 +200,7 @@ test.describe('поликарбонат.бел E2E verification', () => {
     await expect(phoneInput).toHaveValue('+375 (29) 846-65-65');
     await drawer.getByRole('button', { name: 'Оформить заказ' }).click();
 
-    await expect(drawer.getByText(/Заявка отправлена/i)).toBeVisible();
+    await expect(drawer.getByText(/Заявка принята! Мы скоро свяжемся с вами/i)).toBeVisible();
     await drawer.getByRole('button', { name: 'Закрыть', exact: true }).click();
     await expect(drawer).toBeHidden();
 
@@ -219,18 +219,39 @@ test.describe('поликарбонат.бел E2E verification', () => {
     await expect(page.getByRole('heading', { name: /Управление каталогом/i })).toBeVisible();
 
     if (testInfo.project.name === 'mobile') {
-      // Mobile has category filter pills, no horizontal overflow, and can add & expand a product
-      const overflow = await page.evaluate(
-        () => document.documentElement.scrollWidth > document.documentElement.clientWidth
-      );
-      expect(overflow).toBe(false);
+      // Mobile has category filter pills, all 4 main tabs without horizontal overflow, and can add & delete a product
+      for (const tabName of ['Блоки и тексты', 'Контакты и заявки', 'Настройки SEO', 'Каталог и товары']) {
+        await page.getByRole('button', { name: tabName }).click();
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+        );
+        expect(overflow).toBe(false);
+      }
+
       await page.getByRole('button', { name: 'Теплицы', exact: true }).click();
       await page.getByRole('button', { name: 'Добавить товар' }).click();
       await expect(page.locator('input[value="Новая теплица или товар"]')).toBeVisible();
       await page.getByRole('button', { name: 'Удалить Новая теплица или товар' }).first().click();
       await expect(page.locator('input[value="Новая теплица или товар"]')).toHaveCount(0);
+
+      // Mobile bottom quick-save bar is visible and works
+      await page.getByRole('button', { name: 'Сохранить все' }).click();
+      await expect(page.getByText(/Сохранено в текущем браузере|Изменения сохранены на сервере/i)).toBeVisible();
       return;
     }
+
+    // Verify all 4 Stage 2 admin tabs work cleanly
+    await page.getByRole('button', { name: 'Блоки и тексты' }).click();
+    await expect(page.getByRole('heading', { name: 'Главный экран (Hero)' })).toBeVisible();
+
+    await page.getByRole('button', { name: 'Контакты и заявки' }).click();
+    await expect(page.getByRole('heading', { name: /Прием заявок на почту/i })).toBeVisible();
+    await expect(page.locator('input[type="email"]')).toHaveValue('vladgaluhin260@gmail.com');
+
+    await page.getByRole('button', { name: 'Настройки SEO' }).click();
+    await expect(page.getByRole('heading', { name: /Поисковая оптимизация/i })).toBeVisible();
+
+    await page.getByRole('button', { name: 'Каталог и товары' }).click();
 
     // Add a product, verify it appears, then delete it and restore clean state
     await page.getByRole('button', { name: 'Добавить товар' }).click();

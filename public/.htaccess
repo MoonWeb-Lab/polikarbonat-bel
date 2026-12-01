@@ -1,8 +1,14 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
-  RewriteRule ^api/ - [L]
+
+  # Прямой доступ к PHP-скриптам, загруженным фото и JSON-данным без редиректа на SPA
+  RewriteRule ^config\.php$ - [L]
+  RewriteRule ^send\.php$ - [L]
+  RewriteRule ^uploads/ - [L]
   RewriteRule ^data/ - [L]
+  RewriteRule ^api/ - [L]
+
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule . /index.html [L]

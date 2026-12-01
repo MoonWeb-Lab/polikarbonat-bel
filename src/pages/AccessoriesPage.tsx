@@ -9,7 +9,7 @@ import { assetUrl } from '../utils/assetUrl';
 
 export function AccessoriesPage() {
   const { catalog, openOrderModal, addToCart, cart, openCartDrawer } = useCatalog();
-  const accessories = catalog?.accessories ?? [];
+  const accessories = (catalog?.accessories ?? []).filter((a) => a.visible !== false);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });

@@ -3,22 +3,21 @@ import { Link, NavLink } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Menu, Phone, ShieldCheck, ShoppingCart, X } from 'lucide-react';
 import { useCatalog } from '../context/CatalogContext';
+import { DEFAULT_HEADER } from '../data/defaultSiteConfig';
 import { SPRING_SNAPPY } from '../lib/motion';
-
-const NAV_LINKS = [
-  { to: '/teplicy', label: 'Теплицы' },
-  { to: '/karkasy', label: 'Каркасы и дуги' },
-  { to: '/polikarbonat', label: 'Сотовый поликарбонат' },
-  { to: '/monolit', label: 'Монолитный' },
-  { to: '/besedki', label: 'Беседки' },
-  { to: '/komplektuyushchie', label: 'Комплектующие' },
-  { to: '/rassrochka', label: 'Рассрочка 0%' },
-];
 
 export function Header() {
   const { catalog, openOrderModal, cartCount, openCartDrawer } = useCatalog();
   const [mobileOpen, setMobileOpen] = useState(false);
   const reduceMotion = useReducedMotion();
+
+  const headerCfg = catalog?.header ?? DEFAULT_HEADER;
+  const hiddenCategoryPaths = new Set(
+    (catalog?.categories ?? []).filter((c) => c.visible === false).map((c) => c.path)
+  );
+  const navLinks = headerCfg.navLinks.filter(
+    (item) => item.visible !== false && !hiddenCategoryPaths.has(item.to)
+  );
 
   const primaryPhone = catalog?.company.phones[0] ?? '+375 (29) 846-65-65';
   const primaryTel = 'tel:' + primaryPhone.replace(/[^+\d]/g, '');
@@ -40,10 +39,10 @@ export function Header() {
           <div className="flex items-center gap-3 sm:gap-4">
             <span className="inline-flex items-center gap-1 font-medium text-[#1F6E3D]">
               <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>Бесплатная доставка по РБ</span>
+              <span>{headerCfg.topBadgeText}</span>
             </span>
             <span className="hidden text-[#6C7B70] sm:inline">
-              Могилев, ул. Островского, 64 · с 9:00 до 21:00 ежедневно
+              {headerCfg.topScheduleText}
             </span>
           </div>
           <div className="flex items-center gap-3">
@@ -86,7 +85,7 @@ export function Header() {
         </Link>
 
         <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Основная навигация">
-          {NAV_LINKS.map((item) => (
+          {navLinks.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
@@ -149,7 +148,7 @@ export function Header() {
             className="border-t border-[#E3E8DE] bg-white xl:hidden"
           >
             <nav className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-3 sm:px-6" aria-label="Мобильное меню">
-              {NAV_LINKS.map((item) => (
+              {navLinks.map((item) => (
                 <NavLink
                   key={item.to}
                   to={item.to}

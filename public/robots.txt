@@ -1,6 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /config.php
+Disallow: /send.php
 Disallow: /api/
 
-Sitemap: https://xn--80aac0akescfdq2a.xn--90ais/sitemap.xml
+Sitemap: https://поликарбонат.бел/sitemap.xml

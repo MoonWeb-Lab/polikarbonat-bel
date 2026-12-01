@@ -66,6 +66,7 @@ function AnimatedRoutes() {
         <Route path="/polikarbonat" element={<CategoryPage category="polycarbonate" />} />
         <Route path="/monolit" element={<CategoryPage category="monolit" />} />
         <Route path="/besedki" element={<CategoryPage category="besedki" />} />
+        <Route path="/katalog/:slug" element={<CategoryPage />} />
         <Route path="/komplektuyushchie" element={<AccessoriesPage />} />
         <Route path="/rassrochka" element={<InstallmentPage />} />
         <Route path="/admin" element={<AdminPage />} />

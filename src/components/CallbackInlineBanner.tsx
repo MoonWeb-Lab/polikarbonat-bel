@@ -1,15 +1,15 @@
 import { useState, type FormEvent } from 'react';
-import { CheckCircle2, Mail, MessageCircle, Send } from 'lucide-react';
+import { CheckCircle2, Send } from 'lucide-react';
 import { useCatalog } from '../context/CatalogContext';
 import { formatBelarusPhoneInput, isValidBelarusPhone } from '../utils/phoneValidation';
-import { submitLeadRequest, type LeadSubmitResult } from '../utils/sendLead';
+import { submitLeadRequest } from '../utils/sendLead';
 
 export function CallbackInlineBanner() {
   const { catalog, openPrivacy } = useCatalog();
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('+375');
   const [error, setError] = useState('');
-  const [result, setResult] = useState<LeadSubmitResult | null>(null);
+  const [sentSuccess, setSentSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e: FormEvent) => {
@@ -21,21 +21,24 @@ export function CallbackInlineBanner() {
     setError('');
     setLoading(true);
     try {
-      const res = await submitLeadRequest({
+      await submitLeadRequest({
         name: name.trim(),
         phone: phone.trim(),
         product: 'Подбор теплицы или поликарбоната',
+        variant: 'Обратный звонок',
         details: 'Быстрая заявка со страницы каталога',
         paymentType: 'Консультация',
         pageUrl: window.location.href,
-        targetEmail: catalog?.leadSettings?.email,
-        web3formsKey: catalog?.leadSettings?.web3formsKey,
       });
-      setResult(res);
+      setSentSuccess(true);
       setName('');
       setPhone('+375');
-    } catch {
-      setError('Не удалось отправить заявку. Позвоните на +375 (29) 846-65-65.');
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : `Не удалось отправить заявку. Позвоните на ${catalog?.company.phones[0] ?? '+375 (29) 846-65-65'}.`
+      );
     } finally {
       setLoading(false);
     }
@@ -55,37 +58,21 @@ export function CallbackInlineBanner() {
               </p>
             </div>
 
-            {result ? (
+            {sentSuccess ? (
               <div className="space-y-3 rounded-2xl bg-white/12 p-5 text-white">
                 <div className="flex items-center gap-3">
                   <CheckCircle2 className="h-6 w-6 shrink-0 text-[#A7E07B]" aria-hidden="true" />
                   <p className="text-sm font-medium">
-                    {result.delivered === 'manual_fallback'
-                      ? result.message ||
-                        `Заявка сформирована. Нажмите кнопку для отправки на ${result.targetEmail} или в Telegram:`
-                      : 'Заявка отправлена. Перезвоним вам в рабочее время (с 9:00 до 21:00).'}
+                    Заявка принята! Мы скоро свяжемся с вами
                   </p>
                 </div>
-                {result.delivered === 'manual_fallback' && (
-                  <div className="flex flex-wrap gap-2">
-                    <a
-                      href={result.mailtoUrl}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#D95B16] px-4 py-2 text-xs font-semibold text-white hover:bg-[#B9480C]"
-                    >
-                      <Mail className="h-3.5 w-3.5" />
-                      Отправить на почту
-                    </a>
-                    <a
-                      href={result.telegramUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-white/15 px-4 py-2 text-xs font-semibold text-white hover:bg-white/25"
-                    >
-                      <MessageCircle className="h-3.5 w-3.5" />
-                      Telegram
-                    </a>
-                  </div>
-                )}
+                <button
+                  type="button"
+                  onClick={() => setSentSuccess(false)}
+                  className="cursor-pointer rounded-xl bg-white/15 px-4 py-2 text-xs font-semibold text-white hover:bg-white/25"
+                >
+                  Закрыть
+                </button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="space-y-2.5">

@@ -1,9 +1,10 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
+import { mergeCatalogWithDefaults } from '../data/defaultSiteConfig';
 import type { CatalogData, OrderCartItem, OrderDraft, ProductItem } from '../types/catalog';
 import { verifyAdminPin } from '../utils/adminAuth';
 import { assetUrl } from '../utils/assetUrl';
 
-const STORAGE_KEY = 'polikarbonat_bel_catalog_v4';
+const STORAGE_KEY = 'polikarbonat_bel_catalog_v5';
 const CART_KEY = 'polikarbonat_bel_order_cart_v1';
 
 export interface DetailsSelection {
@@ -125,17 +126,33 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
     try {
       const localDraft = localStorage.getItem(STORAGE_KEY);
       if (localDraft) {
-        const parsed = JSON.parse(localDraft) as CatalogData;
+        const parsed = JSON.parse(localDraft) as Partial<CatalogData>;
         if (parsed?.products?.length) {
-          setCatalog(parsed);
+          setCatalog(mergeCatalogWithDefaults(parsed));
           setLoading(false);
           return;
         }
       }
+
+      try {
+        const cfgRes = await fetch(assetUrl('/config.php'), { cache: 'no-store' });
+        const ct = cfgRes.headers.get('content-type') || '';
+        if (cfgRes.ok && ct.includes('application/json')) {
+          const cfgData = (await cfgRes.json()) as Partial<CatalogData>;
+          if (cfgData?.products?.length) {
+            setCatalog(mergeCatalogWithDefaults(cfgData));
+            setLoading(false);
+            return;
+          }
+        }
+      } catch {
+        // Fallback to static catalog.json
+      }
+
       const res = await fetch(assetUrl('/data/catalog.json'), { cache: 'no-store' });
       if (!res.ok) throw new Error('Не удалось загрузить каталог');
-      const data = (await res.json()) as CatalogData;
-      setCatalog(data);
+      const data = (await res.json()) as Partial<CatalogData>;
+      setCatalog(mergeCatalogWithDefaults(data));
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Ошибка загрузки данных');
     } finally {
@@ -193,13 +210,13 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
   const cartTotal = cart.reduce((sum, item) => sum + (item.price ?? 0) * item.quantity, 0);
 
   const saveCatalog = useCallback(async (nextCatalog: CatalogData, pin: string) => {
-    const stamped: CatalogData = {
+    const stamped = mergeCatalogWithDefaults({
       ...nextCatalog,
       updatedAt: new Date().toISOString().slice(0, 10),
-    };
+    });
 
     try {
-      const res = await fetch(assetUrl('/api/catalog.php'), {
+      const res = await fetch(assetUrl('/config.php'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ pin, catalog: stamped }),

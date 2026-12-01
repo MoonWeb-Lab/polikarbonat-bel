@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { CalendarClock, MapPin, ShieldCheck, Truck } from 'lucide-react';
+import { useCatalog } from '../context/CatalogContext';
+import { DEFAULT_DELIVERY } from '../data/defaultSiteConfig';
 
 const REGIONS = [
   {
@@ -35,7 +37,9 @@ const REGIONS = [
 ];
 
 export function DeliverySection() {
+  const { catalog } = useCatalog();
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
+  const deliveryCfg = catalog?.delivery ?? DEFAULT_DELIVERY;
 
   return (
     <section id="delivery" className="scroll-mt-24 border-t border-[#E3E8DE] bg-[#EFF2EB] py-8 sm:py-16 lg:py-20">
@@ -44,13 +48,13 @@ export function DeliverySection() {
           <div>
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1F6E3D]">
               <Truck className="h-4 w-4" aria-hidden="true" />
-              Доставка и оплата
+              {deliveryCfg.badgeText}
             </span>
             <h2 className="font-display mt-2 text-2xl font-extrabold text-[#111813] sm:text-4xl">
-              Бесплатно доставим по всей Беларуси
+              {deliveryCfg.title}
             </h2>
             <p className="mt-2.5 text-sm text-[#435247] sm:mt-3 sm:text-base">
-              Привозим теплицы, каркасы и беседки прямо к вам на участок. Монолитный профилированный поликарбонат доставляем бесплатно при заказе от 5 листов.
+              {deliveryCfg.subtitle}
             </p>
 
             <div className="mt-5 space-y-3 sm:mt-6 sm:space-y-4">
@@ -58,10 +62,10 @@ export function DeliverySection() {
                 <ShieldCheck className="mt-0.5 h-6 w-6 shrink-0 text-[#1F6E3D]" aria-hidden="true" />
                 <div>
                   <h3 className="font-display text-base font-bold text-[#111813]">
-                    Оплата при получении после проверки
+                    {deliveryCfg.card1Title}
                   </h3>
                   <p className="mt-1 text-sm text-[#435247]">
-                    Сначала осматриваете каркас, поликарбонат и комплектацию фурнитуры, и только потом рассчитываетесь на месте.
+                    {deliveryCfg.card1Text}
                   </p>
                 </div>
               </div>
@@ -70,10 +74,10 @@ export function DeliverySection() {
                 <CalendarClock className="mt-0.5 h-6 w-6 shrink-0 text-[#D95B16]" aria-hidden="true" />
                 <div>
                   <h3 className="font-display text-base font-bold text-[#111813]">
-                    Рассрочка 0% на 3 месяца без банка
+                    {deliveryCfg.card2Title}
                   </h3>
                   <p className="mt-1 text-sm text-[#435247]">
-                    50% при получении на участке, еще 25% во второй месяц и оставшиеся 25% в третий месяц без справок о доходах.
+                    {deliveryCfg.card2Text}
                   </p>
                 </div>
               </div>

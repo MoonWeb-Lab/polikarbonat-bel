@@ -1,12 +1,16 @@
 import { useEffect, useState } from 'react';
 import { Calculator, FileCheck2 } from 'lucide-react';
 import { useCatalog } from '../context/CatalogContext';
+import { DEFAULT_INSTALLMENT } from '../data/defaultSiteConfig';
 
 export function InstallmentCalculator() {
   const { catalog, selectedInstallment } = useCatalog();
+  const instCfg = catalog?.installment ?? DEFAULT_INSTALLMENT;
 
   const eligibleProducts =
-    catalog?.products.filter((p) => p.installmentAvailable && p.variants.length > 0) ?? [];
+    catalog?.products.filter(
+      (p) => p.visible !== false && p.installmentAvailable && p.variants.length > 0
+    ) ?? [];
 
   const [selectedProdId, setSelectedProdId] = useState<string>('');
   const [selectedVarId, setSelectedVarId] = useState<string>('');
@@ -42,21 +46,21 @@ export function InstallmentCalculator() {
   const steps = [
     {
       num: '01',
-      title: '1-й месяц: 50%',
+      title: instCfg.step1Title,
       amount: firstMonth,
-      text: 'Оплачиваете половину стоимости при получении теплицы и проверке комплектности на участке.',
+      text: instCfg.step1Text,
     },
     {
       num: '02',
-      title: '2-й месяц: 25%',
+      title: instCfg.step2Title,
       amount: secondMonth,
-      text: 'Через 30 дней вносите вторую часть без визита в банк, справок о доходах и скрытых комиссий.',
+      text: instCfg.step2Text,
     },
     {
       num: '03',
-      title: '3-й месяц: 25%',
+      title: instCfg.step3Title,
       amount: thirdMonth,
-      text: 'Последний платеж через 60 дней. Переплата за весь срок составляет ровно 0 рублей.',
+      text: instCfg.step3Text,
     },
   ];
 
@@ -69,13 +73,13 @@ export function InstallmentCalculator() {
         <div className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF5E1] px-3 py-1 text-xs font-semibold text-[#1F6E3D]">
             <FileCheck2 className="h-3.5 w-3.5" aria-hidden="true" />
-            Без банка и переплат
+            {instCfg.badgeText}
           </span>
           <h2 className="font-display mt-2.5 text-2xl font-extrabold tracking-tight text-[#111813] sm:mt-3 sm:text-4xl">
-            Рассрочка 0% на 3 месяца от продавца
+            {instCfg.title}
           </h2>
           <p className="mt-2 text-sm text-[#435247] sm:mt-3 sm:text-base">
-            Выберите модель ниже и сразу посмотрите точный график платежей в белорусских рублях.
+            {instCfg.subtitle}
           </p>
         </div>
 

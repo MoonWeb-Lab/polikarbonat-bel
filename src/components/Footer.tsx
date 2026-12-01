@@ -2,11 +2,20 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Clock, Copy, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { useCatalog } from '../context/CatalogContext';
+import { DEFAULT_FOOTER, DEFAULT_HEADER } from '../data/defaultSiteConfig';
 
 export function Footer() {
   const { catalog, openOrderModal, openPrivacy } = useCatalog();
   const [viberCopied, setViberCopied] = useState(false);
   const company = catalog?.company;
+  const footerCfg = catalog?.footer ?? DEFAULT_FOOTER;
+  const headerCfg = catalog?.header ?? DEFAULT_HEADER;
+  const hiddenCategoryPaths = new Set(
+    (catalog?.categories ?? []).filter((c) => c.visible === false).map((c) => c.path)
+  );
+  const footerLinks = headerCfg.navLinks.filter(
+    (item) => item.visible !== false && !hiddenCategoryPaths.has(item.to)
+  );
 
   const viberPhone = company?.viberPhone ?? '+375 (25) 905-72-18';
   const viberHref = company?.viberUrl ?? 'viber://chat?number=%2B375259057218';
@@ -38,10 +47,10 @@ export function Footer() {
                   <path d="M3 24H29" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
                 </svg>
               </span>
-              <span className="font-display text-lg font-extrabold">поликарбонат.бел</span>
+              <span className="font-display text-lg font-extrabold">{company?.brandName ?? 'поликарбонат.бел'}</span>
             </Link>
             <p className="text-sm leading-relaxed text-[#A8B8AC]">
-              Теплицы из поликарбоната, сотовый и монолитный поликарбонат, каркасы и садовые беседки с доставкой по всей Беларуси.
+              {footerCfg.aboutText}
             </p>
             <button
               type="button"
@@ -65,13 +74,13 @@ export function Footer() {
               Каталог
             </h3>
             <ul className="space-y-2 text-sm text-[#B7C6BA]">
-              <li><Link to="/teplicy" className="transition-colors hover:text-white">Теплицы из поликарбоната</Link></li>
-              <li><Link to="/karkasy" className="transition-colors hover:text-white">Каркасы и дуги</Link></li>
-              <li><Link to="/polikarbonat" className="transition-colors hover:text-white">Сотовый поликарбонат</Link></li>
-              <li><Link to="/monolit" className="transition-colors hover:text-white">Монолитный поликарбонат</Link></li>
-              <li><Link to="/besedki" className="transition-colors hover:text-white">Беседки садовые</Link></li>
-              <li><Link to="/komplektuyushchie" className="transition-colors hover:text-white">Комплектующие</Link></li>
-              <li><Link to="/rassrochka" className="transition-colors hover:text-white">Рассрочка 0% на 3 месяца</Link></li>
+              {footerLinks.map((item) => (
+                <li key={item.to}>
+                  <Link to={item.to} className="transition-colors hover:text-white">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -159,8 +168,8 @@ export function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-[#223528] pt-6 text-xs text-[#8EA293] sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} поликарбонат.бел. Оплата при получении и проверке товара.</p>
-          <p>Бесплатная доставка по всем областям Республики Беларусь.</p>
+          <p>© {new Date().getFullYear()} {footerCfg.copyrightText}</p>
+          <p>{footerCfg.deliveryNote}</p>
         </div>
       </div>
     </footer>

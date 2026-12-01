@@ -3,6 +3,12 @@ import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, CalendarClock, CheckCircle2, Layers, ShieldCheck, Sparkles, Truck } from 'lucide-react';
 import { useCatalog } from '../context/CatalogContext';
+import {
+  DEFAULT_BENEFITS,
+  DEFAULT_CATEGORIES,
+  DEFAULT_HERO,
+  DEFAULT_SEO,
+} from '../data/defaultSiteConfig';
 import { SPRING_SNAPPY } from '../lib/motion';
 import { CallbackInlineBanner } from '../components/CallbackInlineBanner';
 import { DeliverySection } from '../components/DeliverySection';
@@ -13,79 +19,7 @@ import { ProductCard } from '../components/ProductCard';
 import { SeoHead } from '../components/SeoHead';
 import { assetUrl } from '../utils/assetUrl';
 
-const CATEGORY_CARDS = [
-  {
-    to: '/teplicy',
-    title: 'Теплицы из поликарбоната',
-    desc: '6 моделей с шагом дуг 1 м и 0,67 м, ширина от 3 до 4 м.',
-    price: 'от 600 руб.',
-    image: '/images/products/691672157322-teplitsa-iz-polikarbonata-dachnaya-.jpg',
-    span: 'lg:col-span-2',
-  },
-  {
-    to: '/polikarbonat',
-    title: 'Сотовый поликарбонат',
-    desc: 'Белорусский лист от 4 до 10 мм в 12 цветах с УФ-защитой.',
-    price: 'от 90 руб.',
-    image: '/images/products/201020113612-polikarbonat-sotovii-master-4-6-8-1.png',
-    span: '',
-  },
-  {
-    to: '/karkasy',
-    title: 'Каркасы и дуги',
-    desc: 'Оцинкованная труба 20x20 и 40x20 мм, цельногнутые дуги и перемычки.',
-    price: 'от 10 руб.',
-    image: '/images/products/718168362722-karkas-teplitsi-34m-4020mm-shag-067.jpg',
-    span: '',
-  },
-  {
-    to: '/monolit',
-    title: 'Монолитный поликарбонат',
-    desc: 'Профилированные листы Greca, Sinus, МП-20 и Сэлмакс для кровли и навесов.',
-    price: 'от 55 руб.',
-    image: '/images/products/815013954832-profilirovannii-monolitnii-polikarb.jpg',
-    span: '',
-  },
-  {
-    to: '/besedki',
-    title: 'Садовые беседки',
-    desc: '13 моделей на оцинкованном каркасе со скамейками и крышей из поликарбоната.',
-    price: 'от 570 руб.',
-    image: '/images/products/434847825412-besedka-pion-prostor.jpg',
-    span: 'lg:col-span-2',
-  },
-  {
-    to: '/komplektuyushchie',
-    title: 'Комплектующие для монтажа',
-    desc: 'Соединительные и торцевые профили, термошайбы, ленты и саморезы.',
-    price: '15 позиций',
-    image: '/images/accessories/acc-1.jpg',
-    span: '',
-  },
-];
-
-const BENEFITS = [
-  {
-    icon: Truck,
-    title: 'Бесплатная доставка по РБ',
-    text: 'Привозим теплицы, каркасы и беседки прямо на ваш участок в любой регион страны.',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Оплата после проверки',
-    text: 'Осматриваете трубы, поликарбонат и фурнитуру на месте и только потом оплачиваете.',
-  },
-  {
-    icon: CalendarClock,
-    title: 'Рассрочка 0% на 3 месяца',
-    text: '50% при получении и по 25% в следующие два месяца без банков, справок и переплат.',
-  },
-  {
-    icon: Layers,
-    title: 'Двойная оцинковка каркаса',
-    text: 'Цельногнутые дуги из трубы 20x20 и 40x20 мм защищены от коррозии снаружи и внутри.',
-  },
-];
+const BENEFIT_ICONS = [Truck, ShieldCheck, CalendarClock, Layers];
 
 const HERO_CONTAINER = {
   hidden: { opacity: 0 },
@@ -100,7 +34,7 @@ const HERO_ITEM = {
   visible: { opacity: 1, y: 0, transition: SPRING_SNAPPY },
 };
 
-const HERO_IMAGES = [
+const FALLBACK_HERO_IMAGES = [
   '/images/products/691672157322-teplitsa-iz-polikarbonata-dachnaya-.jpg',
   '/images/products/156454431752-teplitsa-iz-polikarbonata-prestizh-.jpg',
   '/images/products/325619210962-teplitsa-iz-polikarbonata-dachnaya-.jpg',
@@ -108,16 +42,56 @@ const HERO_IMAGES = [
 
 export function HomePage() {
   const { catalog, openOrderModal } = useCatalog();
-  const [heroImgIdx, setHeroImgIdx] = useState(0);
+  const [fallbackIdx, setFallbackIdx] = useState(0);
+  const [useFallbackHero, setUseFallbackHero] = useState(false);
   const reduceMotion = useReducedMotion();
 
-  const greenhouses = catalog?.products.filter((p) => p.category === 'greenhouses') ?? [];
+  const hero = catalog?.hero ?? DEFAULT_HERO;
+  const benefits = catalog?.benefits ?? DEFAULT_BENEFITS;
+  const seo = catalog?.seo ?? DEFAULT_SEO;
+  const rawCategories = (catalog?.categories ?? DEFAULT_CATEGORIES).filter(
+    (c) => c.visible !== false
+  );
+
+  const visibleAccessoriesCount = (catalog?.accessories ?? []).filter(
+    (a) => a.visible !== false
+  ).length;
+
+  const categoryCards = [
+    ...rawCategories.map((c) => ({
+      to: c.path || `/katalog/${c.id}`,
+      title: c.title,
+      desc: c.cardDesc,
+      price: c.priceLabel,
+      image: c.image,
+      span: c.spanWide ? 'lg:col-span-2' : '',
+    })),
+    {
+      to: '/komplektuyushchie',
+      title: 'Комплектующие для монтажа',
+      desc: 'Соединительные и торцевые профили, термошайбы, ленты и саморезы.',
+      price: visibleAccessoriesCount ? `${visibleAccessoriesCount} позиций` : '15 позиций',
+      image: '/images/accessories/acc-1.jpg',
+      span: '',
+    },
+  ];
+
+  const greenhouses =
+    catalog?.products.filter((p) => p.category === 'greenhouses' && p.visible !== false) ?? [];
+
+  const activeHeroSrc = useFallbackHero
+    ? FALLBACK_HERO_IMAGES[fallbackIdx]
+    : hero.heroImage || FALLBACK_HERO_IMAGES[0];
 
   return (
     <>
       <SeoHead
-        title="Теплицы из поликарбоната, сотовый и монолитный поликарбонат, беседки — поликарбонат.бел"
-        description="Купить теплицы с двойной оцинковкой от 600 руб., сотовый и монолитный поликарбонат, каркасы, беседки и комплектующие. Бесплатная доставка по Беларуси и рассрочка 0% на 3 месяца."
+        title={seo.homeTitle}
+        description={seo.homeDescription}
+        keywords={seo.keywords}
+        ogTitle={seo.ogTitle}
+        ogDescription={seo.ogDescription}
+        ogImage={seo.ogImage}
         canonicalPath="/"
       />
 
@@ -135,19 +109,19 @@ export function HomePage() {
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF5E1] px-2.5 py-1 text-[11px] font-semibold text-[#1F6E3D] sm:px-3 sm:text-xs"
               >
                 <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                Прямые поставки по РБ · Могилев, ул. Островского, 64
+                {hero.badgeText}
               </motion.span>
               <motion.h1
                 variants={reduceMotion ? undefined : HERO_ITEM}
                 className="font-display mt-3 text-2xl font-extrabold leading-[1.12] tracking-tight text-[#111813] sm:mt-4 sm:text-5xl"
               >
-                Теплицы и поликарбонат с доставкой на участок
+                {hero.title}
               </motion.h1>
               <motion.p
                 variants={reduceMotion ? undefined : HERO_ITEM}
                 className="mt-3 max-w-xl text-sm leading-relaxed text-[#435247] sm:mt-4 sm:text-lg"
               >
-                Оцинкованные теплицы от 600 руб., белорусский поликарбонат с УФ-защитой, беседки и комплектующие. Привозим бесплатно, оплата при получении или в рассрочку 0% на 3 месяца.
+                {hero.subtitle}
               </motion.p>
 
               <motion.div
@@ -158,14 +132,14 @@ export function HomePage() {
                   href="#featured-greenhouses"
                   className="inline-flex items-center gap-2 rounded-xl bg-[#D95B16] px-5 py-3 text-sm font-semibold text-white shadow-xs transition-transform duration-150 hover:bg-[#B9480C] active:scale-[0.98] sm:px-6 sm:py-3.5"
                 >
-                  <span>Выбрать теплицу</span>
+                  <span>{hero.primaryCtaText}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a
                   href="#rassrochka"
                   className="inline-flex items-center gap-2 rounded-xl border border-[#1F6E3D] bg-[#EAF5E1] px-4 py-3 text-sm font-semibold text-[#1F6E3D] transition-colors duration-150 hover:bg-[#1F6E3D] hover:text-white active:scale-[0.98] sm:px-5 sm:py-3.5"
                 >
-                  <span>Рассрочка 0% (50/25/25)</span>
+                  <span>{hero.secondaryCtaText}</span>
                 </a>
               </motion.div>
 
@@ -173,37 +147,37 @@ export function HomePage() {
                 variants={reduceMotion ? undefined : HERO_ITEM}
                 className="mt-5 grid grid-cols-2 gap-3 border-t border-[#EEF2EA] pt-4 sm:mt-7 sm:grid-cols-3 sm:gap-4 sm:pt-5"
               >
-                <div>
-                  <p className="font-display text-lg font-extrabold text-[#111813] tabular-nums sm:text-xl">
-                    от 600 руб.
-                  </p>
-                  <p className="text-xs text-[#6C7B70]">Теплицы 4–10 метров</p>
-                </div>
-                <div>
-                  <p className="font-display text-lg font-extrabold text-[#111813] tabular-nums sm:text-xl">
-                    0% / 3 мес.
-                  </p>
-                  <p className="text-xs text-[#6C7B70]">Рассрочка без банка</p>
-                </div>
-                <div className="col-span-2 sm:col-span-1">
-                  <p className="font-display text-lg font-extrabold text-[#1F6E3D] sm:text-xl">Бесплатно</p>
-                  <p className="text-xs text-[#6C7B70]">Доставка по всей РБ</p>
-                </div>
+                {(hero.stats ?? DEFAULT_HERO.stats).map((stat, idx) => (
+                  <div key={stat.label} className={idx === 2 ? 'col-span-2 sm:col-span-1' : ''}>
+                    <p
+                      className={`font-display text-lg font-extrabold tabular-nums sm:text-xl ${
+                        idx === 2 ? 'text-[#1F6E3D]' : 'text-[#111813]'
+                      }`}
+                    >
+                      {stat.value}
+                    </p>
+                    <p className="text-xs text-[#6C7B70]">{stat.label}</p>
+                  </div>
+                ))}
               </motion.div>
             </motion.div>
 
             <div className="lg:col-span-6">
               <div className="relative overflow-hidden rounded-2xl border border-[#DCE4D5] bg-white shadow-md sm:rounded-3xl sm:shadow-lg">
                 <img
-                  src={assetUrl(HERO_IMAGES[heroImgIdx])}
-                  alt="Арочная теплица из сотового поликарбоната на участке"
+                  src={assetUrl(activeHeroSrc)}
+                  alt={hero.title}
                   width={1200}
                   height={900}
                   loading="eager"
                   decoding="async"
-                  onError={() =>
-                    setHeroImgIdx((idx) => (idx < HERO_IMAGES.length - 1 ? idx + 1 : idx))
-                  }
+                  onError={() => {
+                    if (!useFallbackHero) {
+                      setUseFallbackHero(true);
+                    } else {
+                      setFallbackIdx((i) => (i < FALLBACK_HERO_IMAGES.length - 1 ? i + 1 : i));
+                    }
+                  }}
                   className="aspect-[4/3] w-full bg-[#EEF2EA] object-cover"
                 />
                 <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-[#E3E8DE] bg-white px-3.5 py-3 md:absolute md:inset-x-4 md:bottom-4 md:rounded-2xl md:border md:border-[#DCE4D5] md:px-4 md:py-3 md:shadow-md">
@@ -211,9 +185,9 @@ export function HomePage() {
                     <CheckCircle2 className="h-5 w-5 shrink-0 text-[#1F6E3D]" aria-hidden="true" />
                     <div>
                       <p className="font-display text-sm font-bold leading-snug text-[#111813]">
-                        Оплата при получении или рассрочка 0%
+                        {hero.overlayTitle}
                       </p>
-                      <p className="text-xs text-[#435247]">50% при доставке, остаток за 2 месяца без банка</p>
+                      <p className="text-xs text-[#435247]">{hero.overlaySubtitle}</p>
                     </div>
                   </div>
                   <button
@@ -228,7 +202,7 @@ export function HomePage() {
                     }
                     className="w-full cursor-pointer rounded-xl bg-[#1F6E3D] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#16532D] sm:w-auto"
                   >
-                    Подобрать модель
+                    {hero.overlayButtonText}
                   </button>
                 </div>
               </div>
@@ -240,11 +214,11 @@ export function HomePage() {
       <section className="py-6 sm:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
-            {BENEFITS.map((b) => {
-              const Icon = b.icon;
+            {benefits.map((b, i) => {
+              const Icon = BENEFIT_ICONS[i % BENEFIT_ICONS.length];
               return (
                 <div
-                  key={b.title}
+                  key={`${b.title}-${i}`}
                   className="rounded-2xl border border-[#E0E6DA] bg-white p-4 shadow-2xs transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-sm sm:p-5"
                 >
                   <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EAF5E1] text-[#1F6E3D] sm:h-10 sm:w-10">
@@ -269,7 +243,7 @@ export function HomePage() {
                 Разделы каталога
               </h2>
               <p className="mt-1 text-sm text-[#435247]">
-                Все 6 направлений: от готовых теплиц и беседок до профилей и крепежа.
+                Направления каталога: от готовых теплиц и беседок до профилей и крепежа.
               </p>
             </div>
             <Link
@@ -282,7 +256,7 @@ export function HomePage() {
           </div>
 
           <div className="mt-5 grid gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-            {CATEGORY_CARDS.map((cat) => (
+            {categoryCards.map((cat) => (
               <div key={cat.to} className={cat.span}>
                 <Link
                   to={cat.to}
