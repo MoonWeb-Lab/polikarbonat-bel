@@ -1,16 +1,12 @@
 export const SPRING_SNAPPY = {
   type: 'spring',
-  stiffness: 380,
-  damping: 28,
+  stiffness: 460,
+  damping: 38,
+  mass: 0.85,
 } as const;
 
 export const SPRING_GENTLE = {
-  type: 'spring',
-  stiffness: 260,
-  damping: 26,
-} as const;
-
-export const REVEAL_VIEWPORT = {
-  once: true,
-  margin: '-60px',
+  type: 'tween',
+  duration: 0.22,
+  ease: [0.22, 1, 0.36, 1],
 } as const;

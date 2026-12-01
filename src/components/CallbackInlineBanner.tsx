@@ -7,7 +7,7 @@ import { submitLeadRequest, type LeadSubmitResult } from '../utils/sendLead';
 export function CallbackInlineBanner() {
   const { catalog, openPrivacy } = useCatalog();
   const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
+  const [phone, setPhone] = useState('+375');
   const [error, setError] = useState('');
   const [result, setResult] = useState<LeadSubmitResult | null>(null);
   const [loading, setLoading] = useState(false);
@@ -33,7 +33,7 @@ export function CallbackInlineBanner() {
       });
       setResult(res);
       setName('');
-      setPhone('');
+      setPhone('+375');
     } catch {
       setError('Не удалось отправить заявку. Позвоните на +375 (29) 846-65-65.');
     } finally {
@@ -42,10 +42,10 @@ export function CallbackInlineBanner() {
   };
 
   return (
-    <section className="py-12">
+    <section className="py-7 sm:py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="rounded-3xl bg-[#1F6E3D] px-6 py-8 text-white shadow-sm sm:px-10 sm:py-10">
-          <div className="grid gap-6 lg:grid-cols-2 lg:items-center">
+        <div className="rounded-2xl bg-[#1F6E3D] px-4 py-6 text-white shadow-sm sm:rounded-3xl sm:px-10 sm:py-10">
+          <div className="grid gap-5 sm:gap-6 lg:grid-cols-2 lg:items-center">
             <div>
               <h2 className="font-display text-2xl font-extrabold sm:text-3xl">
                 Затрудняетесь с выбором модели?
@@ -102,7 +102,7 @@ export function CallbackInlineBanner() {
                     required
                     value={phone}
                     onChange={(e) => {
-                      setPhone(formatBelarusPhoneInput(e.target.value));
+                      setPhone(formatBelarusPhoneInput(e.target.value, phone));
                       if (error) setError('');
                     }}
                     placeholder="+375 (29) 846-65-65"

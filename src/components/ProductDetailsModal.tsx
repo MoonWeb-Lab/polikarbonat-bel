@@ -68,26 +68,26 @@ export function ProductDetailsModal() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={closeDetailsModal}
-            className="fixed inset-0 bg-[#111813]/60 backdrop-blur-xs"
+            className="fixed inset-0 touch-none bg-[#111813]/60"
           />
 
           <motion.div
-            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 14 }}
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 14 }}
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 }}
             transition={SPRING_SNAPPY}
-            className="relative z-10 flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-[#DCE4D5] bg-white shadow-2xl"
+            className="relative z-10 flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#DCE4D5] bg-white shadow-2xl sm:rounded-3xl"
           >
             <button
               type="button"
               onClick={closeDetailsModal}
               aria-label="Закрыть карточку товара"
-              className="absolute right-4 top-4 z-20 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/90 text-[#111813] shadow-sm transition-colors hover:bg-[#EFF2EB]"
+              className="absolute right-3 top-3 z-20 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/95 text-[#111813] shadow-sm transition-colors hover:bg-[#EFF2EB] sm:right-4 sm:top-4"
             >
               <X className="h-5 w-5" />
             </button>
 
-            <div className="overflow-y-auto">
+            <div className="overflow-y-auto overscroll-contain">
               {product.image ? (
                 <div className="aspect-[16/9] w-full overflow-hidden bg-[#EEF2EA]">
                   <img
@@ -188,7 +188,7 @@ export function ProductDetailsModal() {
                 {product.colors && product.colors.length > 0 && (
                   <div>
                     <div className="mb-2 flex items-center justify-between text-sm">
-                      <span className="font-display font-bold text-[#111813]">Цвет листа:</span>
+                      <span className="font-display font-bold text-[#111813]">Цвет поликарбоната:</span>
                       <span className="text-xs font-medium text-[#435247]">{selectedColor}</span>
                     </div>
                     <div className="flex flex-wrap gap-1.5">

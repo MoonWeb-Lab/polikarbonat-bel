@@ -8,7 +8,7 @@ async function dismissCookieIfVisible(page: Page) {
 }
 
 test.describe('поликарбонат.бел E2E verification', () => {
-  test('home page renders cleanly, removes discount promo, disables text caret, and supports cookie/privacy', async ({ page }) => {
+  test('home page renders cleanly, removes discount promo, disables text caret, and supports cookie/privacy', async ({ page }, testInfo) => {
     const errors: string[] = [];
     page.on('pageerror', (err) => errors.push(err.message));
     page.on('console', (msg) => {
@@ -18,10 +18,25 @@ test.describe('поликарбонат.бел E2E verification', () => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 
+    // Brand name in header must never truncate even on narrow screens
+    const brandSpan = page.locator('header a[aria-label="На главную поликарбонат.бел"] .font-display');
+    await expect(brandSpan).toHaveText('поликарбонат.бел');
+    const brandNoTruncate = await brandSpan.evaluate((el) => el.scrollWidth <= el.clientWidth + 1);
+    expect(brandNoTruncate).toBe(true);
+
     const heroImg = page.locator('img').first();
     await expect(heroImg).toBeVisible();
     const naturalWidth = await heroImg.evaluate((el: HTMLImageElement) => el.naturalWidth);
     expect(naturalWidth).toBeGreaterThan(0);
+
+    // On mobile, the hero payment banner sits below the greenhouse image without covering it
+    if (testInfo.project.name === 'mobile') {
+      const heroBox = await heroImg.boundingBox();
+      const promoBox = await page.getByText('Оплата при получении или рассрочка 0%').first().boundingBox();
+      expect(heroBox).not.toBeNull();
+      expect(promoBox).not.toBeNull();
+      expect((promoBox?.y ?? 0) >= (heroBox?.y ?? 0) + (heroBox?.height ?? 0) - 2).toBe(true);
+    }
 
     // Ensure unverified 20/40 BYN discount copy is completely absent
     await expect(page.locator('body')).not.toContainText('Скидка 20 руб.');
@@ -118,18 +133,31 @@ test.describe('поликарбонат.бел E2E verification', () => {
     await expect(firstMonolit.getByRole('button', { name: 'Гранат' })).toBeVisible();
     await expect(firstMonolit).toContainText('Цветной поликарбонат под заказ от 2 дней.');
 
-    // Check /karkasy includes arcs without photos cleanly
+    // Check /karkasy includes real frame photo for 20x20 and arcs without photos cleanly
     await page.goto('/karkasy');
     await expect(page.getByRole('heading', { level: 3, name: /Дуга цельногнутая 20x20 мм/i })).toBeVisible();
     await expect(page.getByRole('heading', { level: 3, name: /Дуга цельногнутая 40x20 мм/i })).toBeVisible();
     await expect(page.getByText('Фото пока не добавлено').first()).toBeVisible();
+    const frame20Src = await page
+      .locator('article', { hasText: 'Каркас теплицы 20x20 мм' })
+      .locator('img')
+      .getAttribute('src');
+    expect(frame20Src).toContain('718168362722-karkas-teplitsi-34m-4020mm-shag-067.jpg');
+
     const brokenImages = await page.evaluate(() =>
       Array.from(document.querySelectorAll('img')).filter((img) => img.complete && img.naturalWidth === 0).length
     );
     expect(brokenImages).toBe(0);
+
+    // Check /besedki Тюльпан matches поликарбонат.бел specs
+    await page.goto('/besedki');
+    const tyulpanCard = page.locator('article').first();
+    await expect(tyulpanCard).toContainText('1,48 м');
+    await expect(tyulpanCard).toContainText('2,8 м');
+    await expect(tyulpanCard).toContainText(/шлифованная сухая обрезная доска/i);
   });
 
-  test('multi-item order drawer collects multiple items and submits cleanly', async ({ page }) => {
+  test('multi-item order drawer locks page scroll, prefills erasable +375, and submits cleanly', async ({ page }) => {
     await page.goto('/polikarbonat');
     await dismissCookieIfVisible(page);
     await page.locator('article').first().getByRole('button', { name: 'В заявку' }).click();
@@ -141,15 +169,41 @@ test.describe('поликарбонат.бел E2E verification', () => {
     const drawer = page.getByRole('dialog');
     await expect(drawer).toContainText('Ваш заказ (2)');
 
-    await drawer.getByLabel(/Телефон для связи/i).fill('123');
+    // Background page scroll must be locked while inside order drawer
+    const lockedOverflow = await page.evaluate(() => ({
+      html: document.documentElement.style.overflow,
+      body: document.body.style.overflow,
+    }));
+    expect(lockedOverflow.html).toBe('hidden');
+    expect(lockedOverflow.body).toBe('hidden');
+
+    // Phone field starts with +375 and allows erasing the prefix completely
+    const phoneInput = drawer.getByLabel(/Телефон для связи/i);
+    await expect(phoneInput).toHaveValue('+375');
+    await phoneInput.click();
+    await phoneInput.press('Backspace');
+    await expect(phoneInput).toHaveValue('+37');
+    await phoneInput.press('Backspace');
+    await phoneInput.press('Backspace');
+    await phoneInput.press('Backspace');
+    await expect(phoneInput).toHaveValue('');
+
+    await phoneInput.fill('123');
     await drawer.getByRole('button', { name: 'Оформить заказ' }).click();
     await expect(drawer.getByText(/Введите номер в формате/i)).toBeVisible();
 
     await drawer.getByLabel('Ваше имя').fill('Николай');
-    await drawer.getByLabel(/Телефон для связи/i).fill('+375298466565');
+    await phoneInput.fill('+375298466565');
+    await expect(phoneInput).toHaveValue('+375 (29) 846-65-65');
     await drawer.getByRole('button', { name: 'Оформить заказ' }).click();
 
     await expect(drawer.getByText(/Заявка отправлена/i)).toBeVisible();
+    await drawer.getByRole('button', { name: 'Закрыть', exact: true }).click();
+    await expect(drawer).toBeHidden();
+
+    // Background scroll unlocked after closing
+    const unlockedOverflow = await page.evaluate(() => document.body.style.overflow);
+    expect(unlockedOverflow).toBe('');
   });
 
   test('admin can add product, edit price, delete product, and restore', async ({ page }, testInfo) => {

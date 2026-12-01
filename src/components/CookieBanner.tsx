@@ -41,7 +41,7 @@ export function CookieBanner() {
           aria-label="Уведомление об использовании файлов cookie"
           className="fixed bottom-3 left-3 right-3 z-40 sm:bottom-4 sm:left-auto sm:right-6 sm:max-w-md"
         >
-          <div className="rounded-2xl border border-[#2D4435] bg-[#132018]/95 p-3.5 text-white shadow-2xl backdrop-blur-md sm:p-4">
+          <div className="rounded-2xl border border-[#2D4435] bg-[#132018] p-3.5 text-white shadow-2xl sm:p-4">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#1F6E3D] text-[#A7E07B]">

@@ -1,12 +1,9 @@
 import { useEffect, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
 import { Calculator, CheckCircle2, FileCheck2 } from 'lucide-react';
 import { useCatalog } from '../context/CatalogContext';
-import { REVEAL_VIEWPORT, SPRING_SNAPPY } from '../lib/motion';
 
 export function InstallmentCalculator() {
   const { catalog, selectedInstallment, openOrderModal } = useCatalog();
-  const reduceMotion = useReducedMotion();
 
   const eligibleProducts =
     catalog?.products.filter((p) => p.installmentAvailable && p.variants.length > 0) ?? [];
@@ -77,7 +74,7 @@ export function InstallmentCalculator() {
   return (
     <section
       id="rassrochka"
-      className="scroll-mt-24 border-y border-[#E3E8DE] bg-white py-16 sm:py-20"
+      className="scroll-mt-24 border-y border-[#E3E8DE] bg-white py-8 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">
@@ -85,16 +82,16 @@ export function InstallmentCalculator() {
             <FileCheck2 className="h-3.5 w-3.5" aria-hidden="true" />
             Без банка и переплат
           </span>
-          <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-[#111813] sm:text-4xl">
+          <h2 className="font-display mt-2.5 text-2xl font-extrabold tracking-tight text-[#111813] sm:mt-3 sm:text-4xl">
             Рассрочка 0% на 3 месяца от продавца
           </h2>
-          <p className="mt-3 text-base text-[#435247]">
+          <p className="mt-2 text-sm text-[#435247] sm:mt-3 sm:text-base">
             Выберите модель ниже и сразу посмотрите точный график платежей в белорусских рублях.
           </p>
         </div>
 
         {activeProduct && (
-          <div className="mt-8 rounded-2xl border border-[#D8E2D0] bg-[#F7F8F5] p-5 sm:p-6">
+          <div className="mt-5 rounded-2xl border border-[#D8E2D0] bg-[#F7F8F5] p-4 sm:mt-8 sm:p-6">
             <div className="grid gap-4 md:grid-cols-[1fr_auto_auto] md:items-end">
               <div>
                 <label
@@ -153,34 +150,30 @@ export function InstallmentCalculator() {
           </div>
         )}
 
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {steps.map((step, i) => (
-            <motion.div
+        <div className="mt-5 grid gap-3.5 sm:mt-8 sm:gap-6 md:grid-cols-3">
+          {steps.map((step) => (
+            <div
               key={step.num}
-              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={REVEAL_VIEWPORT}
-              transition={{ ...SPRING_SNAPPY, delay: reduceMotion ? 0 : i * 0.06 }}
-              className="relative overflow-hidden rounded-2xl border border-[#E0E6DA] bg-[#FBFDF9] p-6"
+              className="relative overflow-hidden rounded-2xl border border-[#E0E6DA] bg-[#FBFDF9] p-4 sm:p-6"
             >
               <span
                 aria-hidden="true"
-                className="font-display pointer-events-none absolute right-5 top-3 text-6xl font-extrabold text-[#1F6E3D]/12 tabular-nums"
+                className="font-display pointer-events-none absolute right-5 top-3 text-5xl font-extrabold text-[#1F6E3D]/12 tabular-nums sm:text-6xl"
               >
                 {step.num}
               </span>
               <p className="text-xs font-bold uppercase tracking-wider text-[#1F6E3D]">
                 {step.title}
               </p>
-              <p className="font-display mt-2 text-3xl font-extrabold text-[#111813] tabular-nums">
+              <p className="font-display mt-1.5 text-2xl font-extrabold text-[#111813] tabular-nums sm:mt-2 sm:text-3xl">
                 {step.amount} руб.
               </p>
-              <p className="mt-3 text-sm leading-relaxed text-[#435247]">{step.text}</p>
-            </motion.div>
+              <p className="mt-2 text-sm leading-relaxed text-[#435247] sm:mt-3">{step.text}</p>
+            </div>
           ))}
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-4 rounded-2xl bg-[#132018] px-6 py-5 text-white sm:flex-row">
+        <div className="mt-5 flex flex-col items-center justify-between gap-3 rounded-2xl bg-[#132018] px-4 py-4 text-white sm:mt-8 sm:flex-row sm:gap-4 sm:px-6 sm:py-5">
           <div className="flex items-start gap-3">
             <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#A7E07B]" aria-hidden="true" />
             <p className="text-sm text-[#DCE7DE]">

@@ -31,18 +31,18 @@ export function FaqSection() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section id="faq" className="scroll-mt-24 py-16 sm:py-20">
+    <section id="faq" className="scroll-mt-24 py-8 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
         <div className="text-center">
-          <h2 className="font-display text-3xl font-extrabold text-[#111813] sm:text-4xl">
+          <h2 className="font-display text-2xl font-extrabold text-[#111813] sm:text-4xl">
             Частые вопросы
           </h2>
-          <p className="mt-2.5 text-base text-[#435247]">
+          <p className="mt-2 text-sm text-[#435247] sm:mt-2.5 sm:text-base">
             Коротко о каркасах, рассрочке и доставке по Беларуси.
           </p>
         </div>
 
-        <div className="mt-8 space-y-3">
+        <div className="mt-5 space-y-2.5 sm:mt-8 sm:space-y-3">
           {FAQ_ITEMS.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (

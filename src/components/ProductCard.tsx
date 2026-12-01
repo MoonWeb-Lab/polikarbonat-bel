@@ -1,9 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, CalendarClock, ImageOff, Info, Plus, ShoppingBag, ShoppingCart } from 'lucide-react';
 import { useCatalog } from '../context/CatalogContext';
-import { REVEAL_VIEWPORT, SPRING_SNAPPY } from '../lib/motion';
 import type { ProductItem } from '../types/catalog';
 import { assetUrl } from '../utils/assetUrl';
 import { COLOR_SWATCHES } from '../utils/colorSwatches';
@@ -25,7 +23,6 @@ export function ProductCard({ product, onSelectInstallmentLocal }: ProductCardPr
   const [selectedVariantId, setSelectedVariantId] = useState(product.variants[0]?.id ?? '');
   const [selectedColor, setSelectedColor] = useState(product.colors?.[0] ?? '');
   const navigate = useNavigate();
-  const reduceMotion = useReducedMotion();
 
   const currentVariant =
     product.variants.find((v) => v.id === selectedVariantId) ?? product.variants[0];
@@ -87,13 +84,7 @@ export function ProductCard({ product, onSelectInstallmentLocal }: ProductCardPr
   };
 
   return (
-    <motion.article
-      initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={REVEAL_VIEWPORT}
-      transition={SPRING_SNAPPY}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-[#E0E6DA] bg-white shadow-xs transition-shadow duration-200 hover:border-[#B8CBB2] hover:shadow-md"
-    >
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-[#E0E6DA] bg-white shadow-xs transition-[border-color,box-shadow] duration-200 hover:border-[#B8CBB2] hover:shadow-md">
       <div
         onClick={() => openDetailsModal(product, currentVariant?.id, selectedColor || undefined)}
         role="button"
@@ -136,7 +127,7 @@ export function ProductCard({ product, onSelectInstallmentLocal }: ProductCardPr
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
         <h3 className="font-display text-lg font-bold leading-snug text-[#111813]">
           {product.title}
         </h3>
@@ -202,7 +193,7 @@ export function ProductCard({ product, onSelectInstallmentLocal }: ProductCardPr
         {product.colors && product.colors.length > 0 && (
           <div className="mt-3.5">
             <div className="mb-1.5 flex items-center justify-between text-xs">
-              <span className="font-semibold text-[#435247]">Цвет листа:</span>
+              <span className="font-semibold text-[#435247]">Цвет поликарбоната:</span>
               <span className="font-medium text-[#111813]">{selectedColor}</span>
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -273,29 +264,27 @@ export function ProductCard({ product, onSelectInstallmentLocal }: ProductCardPr
                 <span>В заказе ({inCartCount})</span>
               </button>
             ) : (
-              <motion.button
+              <button
                 type="button"
-                whileTap={reduceMotion ? undefined : { scale: 0.97 }}
                 onClick={handleAddToCart}
-                className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#1F6E3D] px-3 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#16532D]"
+                className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#1F6E3D] px-3 py-2.5 text-sm font-semibold text-white shadow-xs transition-[background-color,transform] duration-150 hover:bg-[#16532D] active:scale-[0.98]"
               >
                 <Plus className="h-4 w-4" aria-hidden="true" />
                 <span>В заявку</span>
-              </motion.button>
+              </button>
             )}
 
-            <motion.button
+            <button
               type="button"
-              whileTap={reduceMotion ? undefined : { scale: 0.97 }}
               onClick={() => handleOrder(false)}
-              className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#D95B16] px-3 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#B9480C]"
+              className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#D95B16] px-3 py-2.5 text-sm font-semibold text-white shadow-xs transition-[background-color,transform] duration-150 hover:bg-[#B9480C] active:scale-[0.98]"
             >
               <ShoppingBag className="h-4 w-4" aria-hidden="true" />
               <span>Быстрый заказ</span>
-            </motion.button>
+            </button>
           </div>
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 }

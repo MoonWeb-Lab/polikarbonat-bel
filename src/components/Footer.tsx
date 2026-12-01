@@ -23,8 +23,8 @@ export function Footer() {
 
   return (
     <footer id="contacts" className="border-t border-[#223528] bg-[#132018] text-[#E5ECE6]">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-14">
+        <div className="grid gap-6 sm:gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
             <Link to="/" className="inline-flex items-center gap-2.5 text-white">
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1F6E3D]">

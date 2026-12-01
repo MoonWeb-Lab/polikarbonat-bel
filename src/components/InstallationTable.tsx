@@ -42,9 +42,9 @@ export function InstallationTable() {
   const activeTab = INSTALL_TABS.find((t) => t.id === activeTabId) ?? INSTALL_TABS[0];
 
   return (
-    <section id="installation" className="scroll-mt-24 py-16 sm:py-20">
+    <section id="installation" className="scroll-mt-24 py-8 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        <div className="rounded-3xl border border-[#DCE4D5] bg-white p-6 shadow-xs sm:p-10">
+        <div className="rounded-2xl border border-[#DCE4D5] bg-white p-4 shadow-xs sm:rounded-3xl sm:p-8 lg:p-10">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
               <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1F6E3D]">

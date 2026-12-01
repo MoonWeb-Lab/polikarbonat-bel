@@ -31,7 +31,7 @@ export function PrivacyPolicyModal() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={closePrivacy}
-            className="fixed inset-0 bg-[#111813]/65 backdrop-blur-xs"
+            className="fixed inset-0 touch-none bg-[#111813]/65"
           />
 
           <motion.div
@@ -39,7 +39,7 @@ export function PrivacyPolicyModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 }}
             transition={SPRING_SNAPPY}
-            className="relative z-10 flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-[#DCE4D5] bg-white shadow-2xl"
+            className="relative z-10 flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#DCE4D5] bg-white shadow-2xl sm:rounded-3xl"
           >
             <div className="flex shrink-0 items-center justify-between bg-[#132018] px-6 py-4 text-white">
               <div className="flex items-center gap-3">
@@ -65,7 +65,7 @@ export function PrivacyPolicyModal() {
               </button>
             </div>
 
-            <div className="space-y-4 overflow-y-auto p-6 text-sm leading-relaxed text-[#435247]">
+            <div className="space-y-4 overflow-y-auto overscroll-contain p-4 text-sm leading-relaxed text-[#435247] sm:p-6">
               <div className="rounded-2xl border border-[#DCE4D5] bg-[#F7F8F5] p-4 text-xs leading-relaxed text-[#111813]">
                 <div className="mb-1 flex items-center gap-1.5 font-display font-bold text-[#1F6E3D]">
                   <FileText className="h-4 w-4" aria-hidden="true" />

@@ -21,7 +21,7 @@ export function OrderDrawer() {
   } = useCatalog();
 
   const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
+  const [phone, setPhone] = useState('+375');
   const [comment, setComment] = useState('');
   const [paymentMode, setPaymentMode] = useState<'full' | 'installment'>('full');
   const [consent, setConsent] = useState(true);
@@ -85,7 +85,7 @@ export function OrderDrawer() {
       setResultState(res);
       clearCart();
       setName('');
-      setPhone('');
+      setPhone('+375');
       setComment('');
     } catch (err) {
       setSubmitError(
@@ -117,7 +117,7 @@ export function OrderDrawer() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={resetAndClose}
-            className="fixed inset-0 bg-[#111813]/60 backdrop-blur-xs"
+            className="fixed inset-0 touch-none bg-[#111813]/60"
           />
 
           <motion.div
@@ -144,7 +144,7 @@ export function OrderDrawer() {
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-5">
+            <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5">
               {resultState ? (
                 <div className="py-6 text-center">
                   <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#EAF5E1] text-[#1F6E3D]">
@@ -341,7 +341,7 @@ export function OrderDrawer() {
                         required
                         value={phone}
                         onChange={(e) => {
-                          setPhone(formatBelarusPhoneInput(e.target.value));
+                          setPhone(formatBelarusPhoneInput(e.target.value, phone));
                           if (phoneError) setPhoneError('');
                         }}
                         placeholder="+375 (29) 846-65-65"

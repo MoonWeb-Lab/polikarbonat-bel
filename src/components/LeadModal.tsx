@@ -9,7 +9,7 @@ import { submitLeadRequest, type LeadSubmitResult } from '../utils/sendLead';
 export function LeadModal() {
   const { orderModalDraft, closeOrderModal, catalog, openPrivacy } = useCatalog();
   const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
+  const [phone, setPhone] = useState('+375');
   const [comment, setComment] = useState('');
   const [paymentMode, setPaymentMode] = useState<'full' | 'installment'>('full');
   const [consent, setConsent] = useState(true);
@@ -76,7 +76,7 @@ export function LeadModal() {
 
       setResultState(res);
       setName('');
-      setPhone('');
+      setPhone('+375');
       setComment('');
     } catch (err) {
       setSubmitError(
@@ -107,7 +107,7 @@ export function LeadModal() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={closeOrderModal}
-            className="fixed inset-0 bg-[#111813]/60 backdrop-blur-xs"
+            className="fixed inset-0 touch-none bg-[#111813]/60"
           />
 
           <motion.div
@@ -115,7 +115,7 @@ export function LeadModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 }}
             transition={SPRING_SNAPPY}
-            className="relative z-10 w-full max-w-md rounded-2xl border border-[#DCE3D5] bg-white p-6 shadow-2xl"
+            className="relative z-10 max-h-[90vh] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-[#DCE3D5] bg-white p-5 shadow-2xl sm:p-6"
           >
             <button
               type="button"
@@ -253,7 +253,7 @@ export function LeadModal() {
                       required
                       value={phone}
                       onChange={(e) => {
-                        setPhone(formatBelarusPhoneInput(e.target.value));
+                        setPhone(formatBelarusPhoneInput(e.target.value, phone));
                         if (phoneError) setPhoneError('');
                       }}
                       placeholder="+375 (29) 846-65-65"

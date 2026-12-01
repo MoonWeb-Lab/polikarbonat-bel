@@ -1,6 +1,6 @@
 import { Suspense, lazy } from 'react';
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
-import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'framer-motion';
+import { MotionConfig, motion, useReducedMotion } from 'framer-motion';
 import { CatalogProvider } from './context/CatalogContext';
 import { CookieBanner } from './components/CookieBanner';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -11,7 +11,6 @@ import { OrderDrawer } from './components/OrderDrawer';
 import { OrderToast } from './components/OrderToast';
 import { PrivacyPolicyModal } from './components/PrivacyPolicyModal';
 import { ProductDetailsModal } from './components/ProductDetailsModal';
-import { ScrollProgress } from './components/ScrollProgress';
 import { HomePage } from './pages/HomePage';
 
 const CategoryPage = lazy(() =>
@@ -54,28 +53,25 @@ function AnimatedRoutes() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <AnimatePresence mode="wait">
-      <motion.div
-        key={location.pathname}
-        initial={reduceMotion ? false : { opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={reduceMotion ? undefined : { opacity: 0 }}
-        transition={{ duration: 0.18, ease: 'easeOut' }}
-      >
-        <Routes location={location}>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/teplicy" element={<CategoryPage category="greenhouses" />} />
-          <Route path="/karkasy" element={<CategoryPage category="frames" />} />
-          <Route path="/polikarbonat" element={<CategoryPage category="polycarbonate" />} />
-          <Route path="/monolit" element={<CategoryPage category="monolit" />} />
-          <Route path="/besedki" element={<CategoryPage category="besedki" />} />
-          <Route path="/komplektuyushchie" element={<AccessoriesPage />} />
-          <Route path="/rassrochka" element={<InstallmentPage />} />
-          <Route path="/admin" element={<AdminPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </motion.div>
-    </AnimatePresence>
+    <motion.div
+      key={location.pathname}
+      initial={reduceMotion ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.14, ease: 'easeOut' }}
+    >
+      <Routes location={location}>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/teplicy" element={<CategoryPage category="greenhouses" />} />
+        <Route path="/karkasy" element={<CategoryPage category="frames" />} />
+        <Route path="/polikarbonat" element={<CategoryPage category="polycarbonate" />} />
+        <Route path="/monolit" element={<CategoryPage category="monolit" />} />
+        <Route path="/besedki" element={<CategoryPage category="besedki" />} />
+        <Route path="/komplektuyushchie" element={<AccessoriesPage />} />
+        <Route path="/rassrochka" element={<InstallmentPage />} />
+        <Route path="/admin" element={<AdminPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </motion.div>
   );
 }
 
@@ -85,7 +81,6 @@ export function App() {
       <MotionConfig reducedMotion="user">
         <CatalogProvider>
           <BrowserRouter basename={import.meta.env.BASE_URL}>
-            <ScrollProgress />
             <div className="flex min-h-screen flex-col">
               <Header />
               <main className="flex-1">

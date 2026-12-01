@@ -52,7 +52,7 @@ const CATEGORY_CONFIG: Record<CategoryId, CategoryMeta> = {
     title: 'Сотовый поликарбонат от 4 до 10 мм',
     seoTitle: 'Сотовый поликарбонат в Беларуси 4, 6, 8, 10 мм от 90 руб. — поликарбонат.бел',
     seoDescription:
-      'Белорусский сотовый поликарбонат ЭкоСот, Парничок, Master, Скарб и Скарб-про ЛЮКС размером 2,10х6 м и 2,10х12 м в 9 цветах.',
+      'Белорусский сотовый поликарбонат ЭкоСот, Парничок, Master, Скарб и Скарб-про ЛЮКС размером 2,10х6 м и 2,10х12 м в 12 цветах.',
     subtitle:
       'Стандартный лист 2,10 x 6 м (под заказ привозим 2,10 x 12 м). Выбирайте толщину и цвет листа прямо на карточке.',
   },
@@ -72,9 +72,9 @@ const CATEGORY_CONFIG: Record<CategoryId, CategoryMeta> = {
     title: 'Садовые беседки из поликарбоната',
     seoTitle: 'Купить садовую беседку из поликарбоната от 570 руб. — поликарбонат.бел',
     seoDescription:
-      '13 моделей беседок на оцинкованном каркасе 40x20x1,2 мм со столом и скамейками из сухой строганой доски. Доставка по Беларуси и рассрочка 0%.',
+      '13 моделей беседок на оцинкованном каркасе 40x20x1,2 мм со столешницей и скамьями из шлифованной сухой обрезной доски. Доставка по Беларуси и рассрочка 0%.',
     subtitle:
-      'Оцинкованная труба 40x20x1,2 мм, сухая строганая доска и крыша из поликарбоната на выбор. Вместимость от 8 до 12 человек.',
+      'Оцинкованная сварная труба 40x20x1,2 мм (болтовая сборка), шлифованная сухая обрезная доска и крыша из сотового поликарбоната 4–10 мм. Вместимость от 8 до 12 человек.',
     showInstallment: true,
     showInstallation: true,
   },
@@ -121,7 +121,7 @@ export function CategoryPage({ category }: { category: CategoryId }) {
         canonicalPath={meta.path}
       />
 
-      <section className="border-b border-[#E3E8DE] bg-white py-10 sm:py-14">
+      <section className="border-b border-[#E3E8DE] bg-white py-6 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex flex-wrap items-center gap-2 text-xs text-[#6C7B70]">
             <Link to="/" className="hover:text-[#1F6E3D]">Главная</Link>
@@ -129,12 +129,12 @@ export function CategoryPage({ category }: { category: CategoryId }) {
             <span className="font-medium text-[#111813]">{meta.title}</span>
           </div>
 
-          <div className="mt-4 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div className="mt-3 flex flex-col justify-between gap-3 sm:mt-4 sm:gap-4 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <h1 className="font-display text-3xl font-extrabold tracking-tight text-[#111813] sm:text-4xl">
+              <h1 className="font-display text-2xl font-extrabold tracking-tight text-[#111813] sm:text-4xl">
                 {meta.title}
               </h1>
-              <p className="mt-2.5 text-base leading-relaxed text-[#435247]">{meta.subtitle}</p>
+              <p className="mt-2 text-sm leading-relaxed text-[#435247] sm:mt-2.5 sm:text-base">{meta.subtitle}</p>
             </div>
 
             <div className="w-full md:w-72">
@@ -187,16 +187,16 @@ export function CategoryPage({ category }: { category: CategoryId }) {
         </div>
       </section>
 
-      <section id="catalog-grid" className="py-12">
+      <section id="catalog-grid" className="py-6 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           {loading ? (
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
               {[1, 2, 3].map((n) => (
-                <div key={n} className="h-[480px] animate-pulse rounded-2xl bg-[#E9EDE4]" />
+                <div key={n} className="h-[440px] animate-pulse rounded-2xl bg-[#E9EDE4]" />
               ))}
             </div>
           ) : items.length === 0 ? (
-            <div className="rounded-2xl border border-[#DCE4D5] bg-white p-10 text-center">
+            <div className="rounded-2xl border border-[#DCE4D5] bg-white p-8 text-center sm:p-10">
               <p className="text-base font-medium text-[#111813]">
                 По запросу «{search}» ничего не найдено.
               </p>
@@ -209,7 +209,7 @@ export function CategoryPage({ category }: { category: CategoryId }) {
               </button>
             </div>
           ) : (
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
               {items.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}

@@ -1,7 +1,5 @@
 import { useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
 import { CalendarClock, MapPin, ShieldCheck, Truck } from 'lucide-react';
-import { REVEAL_VIEWPORT, SPRING_SNAPPY } from '../lib/motion';
 
 const REGIONS = [
   {
@@ -38,32 +36,25 @@ const REGIONS = [
 
 export function DeliverySection() {
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
-  const reduceMotion = useReducedMotion();
 
   return (
-    <section id="delivery" className="scroll-mt-24 border-t border-[#E3E8DE] bg-[#EFF2EB] py-16 sm:py-20">
+    <section id="delivery" className="scroll-mt-24 border-t border-[#E3E8DE] bg-[#EFF2EB] py-8 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
+        <div className="grid gap-6 sm:gap-8 lg:grid-cols-2 lg:items-start">
           <div>
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1F6E3D]">
               <Truck className="h-4 w-4" aria-hidden="true" />
               Доставка и оплата
             </span>
-            <h2 className="font-display mt-2 text-3xl font-extrabold text-[#111813] sm:text-4xl">
+            <h2 className="font-display mt-2 text-2xl font-extrabold text-[#111813] sm:text-4xl">
               Бесплатно доставим по всей Беларуси
             </h2>
-            <p className="mt-3 text-base text-[#435247]">
+            <p className="mt-2.5 text-sm text-[#435247] sm:mt-3 sm:text-base">
               Привозим теплицы, каркасы и беседки прямо к вам на участок. Монолитный профилированный поликарбонат доставляем бесплатно при заказе от 5 листов.
             </p>
 
-            <div className="mt-6 space-y-4">
-              <motion.div
-                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={REVEAL_VIEWPORT}
-                transition={SPRING_SNAPPY}
-                className="flex items-start gap-3.5 rounded-2xl border border-[#DCE4D5] bg-white p-4"
-              >
+            <div className="mt-5 space-y-3 sm:mt-6 sm:space-y-4">
+              <div className="flex items-start gap-3.5 rounded-2xl border border-[#DCE4D5] bg-white p-4">
                 <ShieldCheck className="mt-0.5 h-6 w-6 shrink-0 text-[#1F6E3D]" aria-hidden="true" />
                 <div>
                   <h3 className="font-display text-base font-bold text-[#111813]">
@@ -73,15 +64,9 @@ export function DeliverySection() {
                     Сначала осматриваете каркас, поликарбонат и комплектацию фурнитуры, и только потом рассчитываетесь на месте.
                   </p>
                 </div>
-              </motion.div>
+              </div>
 
-              <motion.div
-                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={REVEAL_VIEWPORT}
-                transition={{ ...SPRING_SNAPPY, delay: reduceMotion ? 0 : 0.06 }}
-                className="flex items-start gap-3.5 rounded-2xl border border-[#DCE4D5] bg-white p-4"
-              >
+              <div className="flex items-start gap-3.5 rounded-2xl border border-[#DCE4D5] bg-white p-4">
                 <CalendarClock className="mt-0.5 h-6 w-6 shrink-0 text-[#D95B16]" aria-hidden="true" />
                 <div>
                   <h3 className="font-display text-base font-bold text-[#111813]">
@@ -91,7 +76,7 @@ export function DeliverySection() {
                     50% при получении на участке, еще 25% во второй месяц и оставшиеся 25% в третий месяц без справок о доходах.
                   </p>
                 </div>
-              </motion.div>
+              </div>
             </div>
           </div>
 

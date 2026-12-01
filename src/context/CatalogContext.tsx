@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 import type { CatalogData, OrderCartItem, OrderDraft, ProductItem } from '../types/catalog';
 import { assetUrl } from '../utils/assetUrl';
 
-const STORAGE_KEY = 'polikarbonat_bel_catalog_v3';
+const STORAGE_KEY = 'polikarbonat_bel_catalog_v4';
 const CART_KEY = 'polikarbonat_bel_order_cart_v1';
 
 export interface DetailsSelection {
@@ -76,6 +76,30 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
     const timer = window.setTimeout(() => setToastText(null), 3500);
     return () => window.clearTimeout(timer);
   }, [toastText]);
+
+  const anyOverlayOpen = Boolean(
+    cartDrawerOpen || orderModalDraft || detailsSelection || privacyOpen
+  );
+
+  useEffect(() => {
+    if (!anyOverlayOpen) return;
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevBodyPadding = document.body.style.paddingRight;
+
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
+    return () => {
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      document.body.style.paddingRight = prevBodyPadding;
+    };
+  }, [anyOverlayOpen]);
 
   const loadInitialCatalog = useCallback(async () => {
     setLoading(true);

@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, CalendarClock, CheckCircle2, Layers, ShieldCheck, Sparkles, Truck } from 'lucide-react';
 import { useCatalog } from '../context/CatalogContext';
-import { REVEAL_VIEWPORT, SPRING_SNAPPY } from '../lib/motion';
+import { SPRING_SNAPPY } from '../lib/motion';
 import { CallbackInlineBanner } from '../components/CallbackInlineBanner';
 import { DeliverySection } from '../components/DeliverySection';
 import { FaqSection } from '../components/FaqSection';
@@ -24,7 +24,7 @@ const CATEGORY_CARDS = [
   {
     to: '/polikarbonat',
     title: 'Сотовый поликарбонат',
-    desc: 'Белорусский лист от 4 до 10 мм в 9 цветах с УФ-защитой.',
+    desc: 'Белорусский лист от 4 до 10 мм в 12 цветах с УФ-защитой.',
     price: 'от 90 руб.',
     image: '/images/products/201020113612-polikarbonat-sotovii-master-4-6-8-1.png',
     span: '',
@@ -113,9 +113,9 @@ export function HomePage() {
         canonicalPath="/"
       />
 
-      <section className="relative overflow-hidden bg-white pb-14 pt-8 sm:pb-20 sm:pt-12">
+      <section className="relative overflow-hidden bg-white pb-7 pt-4 sm:pb-16 sm:pt-10 lg:pb-20 lg:pt-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
+          <div className="grid items-center gap-5 sm:gap-8 lg:grid-cols-12 lg:gap-10">
             <motion.div
               variants={reduceMotion ? undefined : HERO_CONTAINER}
               initial={reduceMotion ? false : 'hidden'}
@@ -124,90 +124,86 @@ export function HomePage() {
             >
               <motion.span
                 variants={reduceMotion ? undefined : HERO_ITEM}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF5E1] px-3 py-1 text-xs font-semibold text-[#1F6E3D]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF5E1] px-2.5 py-1 text-[11px] font-semibold text-[#1F6E3D] sm:px-3 sm:text-xs"
               >
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                Прямые поставки по Беларуси · Могилев, ул. Островского, 64
+                <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                Прямые поставки по РБ · Могилев, ул. Островского, 64
               </motion.span>
               <motion.h1
                 variants={reduceMotion ? undefined : HERO_ITEM}
-                className="font-display mt-4 text-3xl font-extrabold leading-[1.1] tracking-tight text-[#111813] sm:text-5xl"
+                className="font-display mt-3 text-2xl font-extrabold leading-[1.12] tracking-tight text-[#111813] sm:mt-4 sm:text-5xl"
               >
                 Теплицы и поликарбонат с доставкой на участок
               </motion.h1>
               <motion.p
                 variants={reduceMotion ? undefined : HERO_ITEM}
-                className="mt-4 max-w-xl text-base leading-relaxed text-[#435247] sm:text-lg"
+                className="mt-3 max-w-xl text-sm leading-relaxed text-[#435247] sm:mt-4 sm:text-lg"
               >
                 Оцинкованные теплицы от 600 руб., белорусский поликарбонат с УФ-защитой, беседки и комплектующие. Привозим бесплатно, оплата при получении или в рассрочку 0% на 3 месяца.
               </motion.p>
 
               <motion.div
                 variants={reduceMotion ? undefined : HERO_ITEM}
-                className="mt-6 flex flex-wrap gap-3"
+                className="mt-4 flex flex-wrap gap-2.5 sm:mt-6 sm:gap-3"
               >
-                <motion.a
-                  whileHover={reduceMotion ? undefined : { scale: 1.02 }}
-                  whileTap={reduceMotion ? undefined : { scale: 0.98 }}
+                <a
                   href="#featured-greenhouses"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#D95B16] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#B9480C]"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#D95B16] px-5 py-3 text-sm font-semibold text-white shadow-xs transition-transform duration-150 hover:bg-[#B9480C] active:scale-[0.98] sm:px-6 sm:py-3.5"
                 >
                   <span>Выбрать теплицу</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </motion.a>
-                <motion.a
-                  whileHover={reduceMotion ? undefined : { scale: 1.02 }}
-                  whileTap={reduceMotion ? undefined : { scale: 0.98 }}
+                </a>
+                <a
                   href="#rassrochka"
-                  className="inline-flex items-center gap-2 rounded-xl border border-[#1F6E3D] bg-[#EAF5E1] px-5 py-3.5 text-sm font-semibold text-[#1F6E3D] transition-colors hover:bg-[#1F6E3D] hover:text-white"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#1F6E3D] bg-[#EAF5E1] px-4 py-3 text-sm font-semibold text-[#1F6E3D] transition-colors duration-150 hover:bg-[#1F6E3D] hover:text-white active:scale-[0.98] sm:px-5 sm:py-3.5"
                 >
                   <span>Рассрочка 0% (50/25/25)</span>
-                </motion.a>
+                </a>
               </motion.div>
 
               <motion.div
                 variants={reduceMotion ? undefined : HERO_ITEM}
-                className="mt-7 grid grid-cols-2 gap-4 border-t border-[#EEF2EA] pt-5 sm:grid-cols-3"
+                className="mt-5 grid grid-cols-2 gap-3 border-t border-[#EEF2EA] pt-4 sm:mt-7 sm:grid-cols-3 sm:gap-4 sm:pt-5"
               >
                 <div>
-                  <p className="font-display text-xl font-extrabold text-[#111813] tabular-nums">
+                  <p className="font-display text-lg font-extrabold text-[#111813] tabular-nums sm:text-xl">
                     от 600 руб.
                   </p>
                   <p className="text-xs text-[#6C7B70]">Теплицы 4–10 метров</p>
                 </div>
                 <div>
-                  <p className="font-display text-xl font-extrabold text-[#111813] tabular-nums">
+                  <p className="font-display text-lg font-extrabold text-[#111813] tabular-nums sm:text-xl">
                     0% / 3 мес.
                   </p>
                   <p className="text-xs text-[#6C7B70]">Рассрочка без банка</p>
                 </div>
                 <div className="col-span-2 sm:col-span-1">
-                  <p className="font-display text-xl font-extrabold text-[#1F6E3D]">Бесплатно</p>
+                  <p className="font-display text-lg font-extrabold text-[#1F6E3D] sm:text-xl">Бесплатно</p>
                   <p className="text-xs text-[#6C7B70]">Доставка по всей РБ</p>
                 </div>
               </motion.div>
             </motion.div>
 
             <motion.div
-              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={SPRING_SNAPPY}
               className="lg:col-span-6"
             >
-              <div className="relative overflow-hidden rounded-3xl border border-[#DCE4D5] bg-[#EEF2EA] shadow-lg">
+              <div className="relative overflow-hidden rounded-2xl border border-[#DCE4D5] bg-white shadow-md sm:rounded-3xl sm:shadow-lg">
                 <img
                   src={assetUrl('/images/products/691672157322-teplitsa-iz-polikarbonata-dachnaya-.jpg')}
                   alt="Арочная теплица из сотового поликарбоната на участке"
                   width={1200}
                   height={900}
                   fetchPriority="high"
-                  className="aspect-[4/3] w-full object-cover"
+                  className="aspect-[4/3] w-full bg-[#EEF2EA] object-cover"
                 />
-                <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white/95 px-4 py-3 shadow-md backdrop-blur-sm">
+                <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-[#E3E8DE] bg-white px-3.5 py-3 md:absolute md:inset-x-4 md:bottom-4 md:rounded-2xl md:border md:border-[#DCE4D5] md:px-4 md:py-3 md:shadow-md">
                   <div className="flex items-center gap-2.5">
                     <CheckCircle2 className="h-5 w-5 shrink-0 text-[#1F6E3D]" aria-hidden="true" />
                     <div>
-                      <p className="font-display text-sm font-bold text-[#111813]">
+                      <p className="font-display text-sm font-bold leading-snug text-[#111813]">
                         Оплата при получении или рассрочка 0%
                       </p>
                       <p className="text-xs text-[#435247]">50% при доставке, остаток за 2 месяца без банка</p>
@@ -223,7 +219,7 @@ export function HomePage() {
                         isInstallment: false,
                       })
                     }
-                    className="cursor-pointer rounded-xl bg-[#1F6E3D] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#16532D]"
+                    className="w-full cursor-pointer rounded-xl bg-[#1F6E3D] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#16532D] sm:w-auto"
                   >
                     Подобрать модель
                   </button>
@@ -234,43 +230,38 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="py-10">
+      <section className="py-6 sm:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {BENEFITS.map((b, i) => {
+          <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+            {BENEFITS.map((b) => {
               const Icon = b.icon;
               return (
-                <motion.div
+                <div
                   key={b.title}
-                  initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={REVEAL_VIEWPORT}
-                  transition={{ ...SPRING_SNAPPY, delay: reduceMotion ? 0 : i * 0.05 }}
-                  whileHover={reduceMotion ? undefined : { y: -3 }}
-                  className="rounded-2xl border border-[#E0E6DA] bg-white p-5 shadow-2xs transition-shadow hover:shadow-sm"
+                  className="rounded-2xl border border-[#E0E6DA] bg-white p-4 shadow-2xs transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-sm sm:p-5"
                 >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF5E1] text-[#1F6E3D]">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EAF5E1] text-[#1F6E3D] sm:h-10 sm:w-10">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
-                  <h2 className="font-display mt-3.5 text-base font-bold text-[#111813]">
+                  <h2 className="font-display mt-3 text-base font-bold text-[#111813]">
                     {b.title}
                   </h2>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#435247]">{b.text}</p>
-                </motion.div>
+                  <p className="mt-1 text-sm leading-relaxed text-[#435247]">{b.text}</p>
+                </div>
               );
             })}
           </div>
         </div>
       </section>
 
-      <section className="py-12">
+      <section className="py-7 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end sm:gap-3">
             <div>
-              <h2 className="font-display text-3xl font-extrabold text-[#111813]">
+              <h2 className="font-display text-2xl font-extrabold text-[#111813] sm:text-3xl">
                 Разделы каталога
               </h2>
-              <p className="mt-1.5 text-sm text-[#435247]">
+              <p className="mt-1 text-sm text-[#435247]">
                 Все 6 направлений: от готовых теплиц и беседок до профилей и крепежа.
               </p>
             </div>
@@ -283,19 +274,12 @@ export function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {CATEGORY_CARDS.map((cat, i) => (
-              <motion.div
-                key={cat.to}
-                initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={REVEAL_VIEWPORT}
-                transition={{ ...SPRING_SNAPPY, delay: reduceMotion ? 0 : i * 0.04 }}
-                className={cat.span}
-              >
+          <div className="mt-5 grid gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+            {CATEGORY_CARDS.map((cat) => (
+              <div key={cat.to} className={cat.span}>
                 <Link
                   to={cat.to}
-                  className="group relative flex min-h-[210px] h-full flex-col justify-end overflow-hidden rounded-2xl border border-[#DCE4D5] bg-[#132018] p-6 text-white shadow-xs transition-transform duration-200 hover:-translate-y-1"
+                  className="group relative flex h-full min-h-[172px] flex-col justify-end overflow-hidden rounded-2xl border border-[#DCE4D5] bg-[#132018] p-4 text-white shadow-xs transition-transform duration-200 hover:-translate-y-0.5 sm:min-h-[210px] sm:p-6"
                 >
                   <img
                     src={assetUrl(cat.image)}
@@ -311,7 +295,7 @@ export function HomePage() {
                       <span className="inline-block rounded-lg bg-[#1F6E3D] px-2.5 py-0.5 text-xs font-semibold text-white tabular-nums">
                         {cat.price}
                       </span>
-                      <h3 className="font-display mt-2 text-xl font-bold">{cat.title}</h3>
+                      <h3 className="font-display mt-2 text-lg font-bold sm:text-xl">{cat.title}</h3>
                       <p className="mt-1 max-w-md text-xs leading-relaxed text-[#D8E2DA] sm:text-sm">
                         {cat.desc}
                       </p>
@@ -321,20 +305,20 @@ export function HomePage() {
                     </span>
                   </div>
                 </Link>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="featured-greenhouses" className="scroll-mt-24 py-12">
+      <section id="featured-greenhouses" className="scroll-mt-24 py-7 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end sm:gap-3">
             <div>
-              <h2 className="font-display text-3xl font-extrabold text-[#111813]">
+              <h2 className="font-display text-2xl font-extrabold text-[#111813] sm:text-3xl">
                 Популярные теплицы из поликарбоната
               </h2>
-              <p className="mt-1.5 text-sm text-[#435247]">
+              <p className="mt-1 text-sm text-[#435247]">
                 Выбирайте длину 4, 6, 8 или 10 м прямо на карточке, цена пересчитывается сразу.
               </p>
             </div>
@@ -347,7 +331,7 @@ export function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-5 grid gap-4 sm:mt-8 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
             {greenhouses.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
