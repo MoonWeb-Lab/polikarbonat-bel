@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { CheckCircle2, Mail, MessageCircle, Minus, Plus, ShoppingCart, Trash2, X } from 'lucide-react';
+import { CheckCircle2, ImageOff, Mail, MessageCircle, Minus, Plus, ShoppingCart, Trash2, X } from 'lucide-react';
 import { useCatalog } from '../context/CatalogContext';
 import { SPRING_SNAPPY } from '../lib/motion';
 import { assetUrl } from '../utils/assetUrl';
@@ -211,11 +211,17 @@ export function OrderDrawer() {
                         key={item.key}
                         className="flex gap-3 rounded-2xl border border-[#E3E8DE] bg-[#FAFBF8] p-3"
                       >
-                        <img
-                          src={assetUrl(item.image)}
-                          alt={item.productTitle}
-                          className="h-16 w-20 shrink-0 rounded-xl object-cover bg-[#EEF2EA]"
-                        />
+                        {item.image ? (
+                          <img
+                            src={assetUrl(item.image)}
+                            alt={item.productTitle}
+                            className="h-16 w-20 shrink-0 rounded-xl bg-[#EEF2EA] object-cover"
+                          />
+                        ) : (
+                          <div className="flex h-16 w-20 shrink-0 items-center justify-center rounded-xl bg-[#EEF2EA] text-[#92A395]">
+                            <ImageOff className="h-5 w-5" aria-hidden="true" />
+                          </div>
+                        )}
                         <div className="min-w-0 flex-1">
                           <p className="font-display text-sm font-bold leading-snug text-[#111813]">
                             {item.productTitle}

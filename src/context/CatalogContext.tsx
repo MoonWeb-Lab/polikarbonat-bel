@@ -2,8 +2,14 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 import type { CatalogData, OrderCartItem, OrderDraft, ProductItem } from '../types/catalog';
 import { assetUrl } from '../utils/assetUrl';
 
-const STORAGE_KEY = 'polikarbonat_bel_catalog_v2';
+const STORAGE_KEY = 'polikarbonat_bel_catalog_v3';
 const CART_KEY = 'polikarbonat_bel_order_cart_v1';
+
+export interface DetailsSelection {
+  product: ProductItem;
+  variantId?: string;
+  color?: string;
+}
 
 interface CatalogContextValue {
   catalog: CatalogData | null;
@@ -14,8 +20,8 @@ interface CatalogContextValue {
   orderModalDraft: OrderDraft | null;
   openOrderModal: (draft: OrderDraft) => void;
   closeOrderModal: () => void;
-  detailsProduct: ProductItem | null;
-  openDetailsModal: (product: ProductItem) => void;
+  detailsSelection: DetailsSelection | null;
+  openDetailsModal: (product: ProductItem, variantId?: string, color?: string) => void;
   closeDetailsModal: () => void;
   privacyOpen: boolean;
   openPrivacy: () => void;
@@ -44,7 +50,7 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
   const [error, setError] = useState<string | null>(null);
   const [selectedInstallment, setSelectedInstallment] = useState<OrderDraft | null>(null);
   const [orderModalDraft, setOrderModalDraft] = useState<OrderDraft | null>(null);
-  const [detailsProduct, setDetailsProduct] = useState<ProductItem | null>(null);
+  const [detailsSelection, setDetailsSelection] = useState<DetailsSelection | null>(null);
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [cartDrawerOpen, setCartDrawerOpen] = useState(false);
   const [toastText, setToastText] = useState<string | null>(null);
@@ -101,8 +107,12 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
 
   const openOrderModal = useCallback((draft: OrderDraft) => setOrderModalDraft(draft), []);
   const closeOrderModal = useCallback(() => setOrderModalDraft(null), []);
-  const openDetailsModal = useCallback((product: ProductItem) => setDetailsProduct(product), []);
-  const closeDetailsModal = useCallback(() => setDetailsProduct(null), []);
+  const openDetailsModal = useCallback(
+    (product: ProductItem, variantId?: string, color?: string) =>
+      setDetailsSelection({ product, variantId, color }),
+    []
+  );
+  const closeDetailsModal = useCallback(() => setDetailsSelection(null), []);
   const openPrivacy = useCallback(() => setPrivacyOpen(true), []);
   const closePrivacy = useCallback(() => setPrivacyOpen(false), []);
   const openCartDrawer = useCallback(() => setCartDrawerOpen(true), []);
@@ -195,7 +205,7 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
         orderModalDraft,
         openOrderModal,
         closeOrderModal,
-        detailsProduct,
+        detailsSelection,
         openDetailsModal,
         closeDetailsModal,
         privacyOpen,

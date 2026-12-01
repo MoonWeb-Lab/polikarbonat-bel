@@ -67,10 +67,14 @@ test.describe('поликарбонат.бел E2E verification', () => {
     await firstCard.getByRole('radio', { name: '6 м' }).click();
     await expect(firstCard).toContainText('760 руб.');
 
-    // Check full description modal opens and closes
+    // Check full description modal opens, allows choosing variant inside, adding to cart, and closes
     await firstCard.getByRole('button', { name: /Полное описание и характеристики/i }).click();
     const detailsDialog = page.getByRole('dialog');
     await expect(detailsDialog).toContainText('горизонтальных стяжек');
+    await detailsDialog.getByRole('radio', { name: /8 м/i }).click();
+    await expect(detailsDialog).toContainText('900 руб.');
+    await detailsDialog.getByRole('button', { name: /Добавить в заказ/i }).click();
+    await expect(detailsDialog.getByRole('button', { name: /В заказе \(1\)/i })).toBeVisible();
     await detailsDialog.getByRole('button', { name: 'Закрыть карточку товара' }).click();
 
     // Check installment calculator jump
@@ -81,11 +85,15 @@ test.describe('поликарбонат.бел E2E verification', () => {
     await expect(calcSection).toContainText('190 руб.');
   });
 
-  test('polycarbonate color buttons do not jump when selected', async ({ page }) => {
+  test('polycarbonate colors do not jump and include order note, and karkasy arcs render without photos', async ({ page }) => {
     await page.goto('/polikarbonat');
     await dismissCookieIfVisible(page);
 
     const firstCard = page.locator('article').first();
+    await expect(firstCard).toContainText('Цветной поликарбонат под заказ от 2 дней.');
+    await expect(firstCard.getByRole('button', { name: 'Терракот' })).toBeVisible();
+    await expect(firstCard.getByRole('button', { name: 'Гранат' })).toBeVisible();
+
     const greenBtn = firstCard.getByRole('button', { name: 'Зеленый' });
     const redBtn = firstCard.getByRole('button', { name: 'Красный' });
 
@@ -96,12 +104,29 @@ test.describe('поликарбонат.бел E2E verification', () => {
     const beforeRedBox = await redBtn.boundingBox();
     await greenBtn.click();
     await page.waitForTimeout(150);
-    const afterRedBox = await redBtn.boundingBox();
+    const afterRedBox = redBtn.boundingBox ? await redBtn.boundingBox() : null;
 
     expect(beforeRedBox).not.toBeNull();
     expect(afterRedBox).not.toBeNull();
     expect(Math.abs((afterRedBox?.x ?? 0) - (beforeRedBox?.x ?? 0))).toBeLessThan(1);
     expect(Math.abs((afterRedBox?.y ?? 0) - (beforeRedBox?.y ?? 0))).toBeLessThan(1);
+
+    // Check /monolit includes new colors and note
+    await page.goto('/monolit');
+    const firstMonolit = page.locator('article').first();
+    await expect(firstMonolit.getByRole('button', { name: 'Терракот' })).toBeVisible();
+    await expect(firstMonolit.getByRole('button', { name: 'Гранат' })).toBeVisible();
+    await expect(firstMonolit).toContainText('Цветной поликарбонат под заказ от 2 дней.');
+
+    // Check /karkasy includes arcs without photos cleanly
+    await page.goto('/karkasy');
+    await expect(page.getByRole('heading', { level: 3, name: /Дуга цельногнутая 20x20 мм/i })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 3, name: /Дуга цельногнутая 40x20 мм/i })).toBeVisible();
+    await expect(page.getByText('Фото пока не добавлено').first()).toBeVisible();
+    const brokenImages = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('img')).filter((img) => img.complete && img.naturalWidth === 0).length
+    );
+    expect(brokenImages).toBe(0);
   });
 
   test('multi-item order drawer collects multiple items and submits cleanly', async ({ page }) => {

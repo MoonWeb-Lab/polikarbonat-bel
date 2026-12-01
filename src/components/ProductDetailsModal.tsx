@@ -1,27 +1,62 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Check, Plus, ShoppingBag, X } from 'lucide-react';
+import { CalendarClock, Check, ImageOff, Plus, ShoppingBag, ShoppingCart, X } from 'lucide-react';
 import { useCatalog } from '../context/CatalogContext';
 import { SPRING_SNAPPY } from '../lib/motion';
 import { assetUrl } from '../utils/assetUrl';
+import { COLOR_SWATCHES } from '../utils/colorSwatches';
 
 export function ProductDetailsModal() {
-  const { detailsProduct, closeDetailsModal, addToCart, openOrderModal } = useCatalog();
+  const {
+    detailsSelection,
+    closeDetailsModal,
+    addToCart,
+    openOrderModal,
+    cart,
+    openCartDrawer,
+  } = useCatalog();
+  const [selectedVariantId, setSelectedVariantId] = useState('');
+  const [selectedColor, setSelectedColor] = useState('');
   const reduceMotion = useReducedMotion();
+
+  const product = detailsSelection?.product ?? null;
+
+  useEffect(() => {
+    if (detailsSelection) {
+      setSelectedVariantId(
+        detailsSelection.variantId || detailsSelection.product.variants[0]?.id || ''
+      );
+      setSelectedColor(
+        detailsSelection.color || detailsSelection.product.colors?.[0] || ''
+      );
+    }
+  }, [detailsSelection]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && detailsProduct) closeDetailsModal();
+      if (e.key === 'Escape' && product) closeDetailsModal();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [detailsProduct, closeDetailsModal]);
+  }, [product, closeDetailsModal]);
 
-  const firstVariant = detailsProduct?.variants[0];
+  const currentVariant =
+    product?.variants.find((v) => v.id === selectedVariantId) ?? product?.variants[0];
+
+  const discount =
+    currentVariant?.oldPrice && currentVariant.oldPrice > currentVariant.price
+      ? currentVariant.oldPrice - currentVariant.price
+      : 0;
+
+  const firstInstallment = currentVariant ? Math.round(currentVariant.price * 0.5) : 0;
+  const currentCartKey = product
+    ? `${product.id}::${currentVariant?.label ?? ''}::${selectedColor || ''}`
+    : '';
+  const inCartCount = cart.find((c) => c.key === currentCartKey)?.quantity ?? 0;
 
   return (
     <AnimatePresence>
-      {detailsProduct && (
+      {product && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
           role="dialog"
@@ -53,38 +88,45 @@ export function ProductDetailsModal() {
             </button>
 
             <div className="overflow-y-auto">
-              <div className="aspect-[16/9] w-full overflow-hidden bg-[#EEF2EA]">
-                <img
-                  src={assetUrl(detailsProduct.image)}
-                  alt={detailsProduct.title}
-                  className="h-full w-full object-cover"
-                />
-              </div>
+              {product.image ? (
+                <div className="aspect-[16/9] w-full overflow-hidden bg-[#EEF2EA]">
+                  <img
+                    src={assetUrl(product.image)}
+                    alt={product.title}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              ) : (
+                <div className="flex h-36 w-full flex-col items-center justify-center gap-1.5 bg-[#F2F5EE] text-[#6C7B70]">
+                  <ImageOff className="h-7 w-7 text-[#92A395]" aria-hidden="true" />
+                  <span className="text-xs font-medium">Фото пока не добавлено</span>
+                </div>
+              )}
 
-              <div className="space-y-4 p-6">
+              <div className="space-y-5 p-6">
                 <div>
-                  {detailsProduct.badge && (
+                  {product.badge && (
                     <span className="inline-block rounded-lg bg-[#EAF5E1] px-2.5 py-0.5 text-xs font-semibold text-[#1F6E3D]">
-                      {detailsProduct.badge}
+                      {product.badge}
                     </span>
                   )}
                   <h2 id="product-details-title" className="font-display mt-2 text-2xl font-extrabold text-[#111813]">
-                    {detailsProduct.title}
+                    {product.title}
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-[#435247]">
-                    {detailsProduct.fullDescription || detailsProduct.description}
+                    {product.fullDescription || product.description}
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#E3E8DE] bg-[#F7F8F5] p-4">
+                <div>
                   <h3 className="font-display text-sm font-bold text-[#111813]">
                     Технические характеристики
                   </h3>
-                  <dl className="mt-2.5 space-y-2 text-sm">
-                    {detailsProduct.specs.map((spec) => (
+                  <dl className="mt-2 divide-y divide-[#EEF2EA] border-y border-[#EEF2EA] text-sm">
+                    {product.specs.map((spec) => (
                       <div
                         key={spec.label}
-                        className="flex flex-col justify-between gap-1 border-b border-[#E7ECE2] pb-1.5 last:border-none last:pb-0 sm:flex-row sm:gap-4"
+                        className="flex flex-col justify-between gap-1 py-2.5 sm:flex-row sm:gap-4"
                       >
                         <dt className="text-[#6C7B70]">{spec.label}</dt>
                         <dd className="font-medium text-[#111813] sm:text-right">{spec.value}</dd>
@@ -93,68 +135,161 @@ export function ProductDetailsModal() {
                   </dl>
                 </div>
 
-                {detailsProduct.variants.length > 0 && (
+                {product.variants.length > 0 && (
                   <div>
-                    <h3 className="font-display text-sm font-bold text-[#111813]">
-                      Варианты и стоимость ({detailsProduct.optionLabel})
-                    </h3>
-                    <div className="mt-2 grid gap-2 sm:grid-cols-2">
-                      {detailsProduct.variants.map((v) => (
-                        <div
-                          key={v.id}
-                          className="flex items-center justify-between rounded-xl border border-[#DCE4D5] bg-white px-3.5 py-2.5 text-sm"
-                        >
-                          <span className="font-medium text-[#111813]">
-                            {v.label}
-                            {v.sublabel ? ` (${v.sublabel})` : ''}
-                          </span>
-                          <span className="font-display font-bold text-[#1F6E3D] tabular-nums">
-                            {v.price} руб.
-                          </span>
-                        </div>
-                      ))}
+                    <div className="mb-2 flex items-center justify-between text-sm">
+                      <span className="font-display font-bold text-[#111813]">
+                        Выберите {product.optionLabel.toLowerCase()}:
+                      </span>
+                      {currentVariant?.sublabel && (
+                        <span className="text-xs font-semibold text-[#1F6E3D] tabular-nums">
+                          {currentVariant.sublabel}
+                        </span>
+                      )}
+                    </div>
+                    <div
+                      className="grid gap-2 sm:grid-cols-2"
+                      role="radiogroup"
+                      aria-label={`${product.optionLabel} для ${product.title}`}
+                    >
+                      {product.variants.map((v) => {
+                        const active = v.id === currentVariant?.id;
+                        return (
+                          <button
+                            key={v.id}
+                            type="button"
+                            role="radio"
+                            aria-checked={active}
+                            onClick={() => setSelectedVariantId(v.id)}
+                            className={`flex cursor-pointer items-center justify-between rounded-xl border px-3.5 py-2.5 text-sm transition-colors ${
+                              active
+                                ? 'border-[#1F6E3D] bg-[#1F6E3D] text-white shadow-xs'
+                                : 'border-[#DCE4D5] bg-white text-[#111813] hover:border-[#1F6E3D]'
+                            }`}
+                          >
+                            <span className="font-medium">
+                              {v.label}
+                              {v.sublabel ? ` (${v.sublabel})` : ''}
+                            </span>
+                            <span
+                              className={`font-display font-bold tabular-nums ${
+                                active ? 'text-white' : 'text-[#1F6E3D]'
+                              }`}
+                            >
+                              {v.price} руб.
+                            </span>
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
                 )}
 
-                {detailsProduct.colors && detailsProduct.colors.length > 0 && (
-                  <p className="text-xs text-[#435247]">
-                    Доступные цвета: {detailsProduct.colors.join(', ')}.
-                  </p>
+                {product.colors && product.colors.length > 0 && (
+                  <div>
+                    <div className="mb-2 flex items-center justify-between text-sm">
+                      <span className="font-display font-bold text-[#111813]">Цвет листа:</span>
+                      <span className="text-xs font-medium text-[#435247]">{selectedColor}</span>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {product.colors.map((color) => {
+                        const active = color === selectedColor;
+                        const swatch = COLOR_SWATCHES[color] ?? '#D1D5DB';
+                        return (
+                          <button
+                            key={color}
+                            type="button"
+                            onClick={() => setSelectedColor(color)}
+                            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
+                              active
+                                ? 'border-[#1F6E3D] bg-[#1F6E3D] text-white'
+                                : 'border-[#E0E6DA] bg-white text-[#435247] hover:border-[#1F6E3D]'
+                            }`}
+                          >
+                            <span
+                              aria-hidden="true"
+                              style={{ backgroundColor: swatch }}
+                              className="h-2.5 w-2.5 shrink-0 rounded-full border border-black/15"
+                            />
+                            <span>{color}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <p className="mt-1.5 text-xs text-[#6C7B70]">
+                      Цветной поликарбонат под заказ от 2 дней.
+                    </p>
+                  </div>
                 )}
 
-                <div className="flex flex-wrap items-center gap-3 pt-2">
-                  {firstVariant && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        addToCart({
-                          productId: detailsProduct.id,
-                          productTitle: detailsProduct.title,
-                          variantLabel: firstVariant.label,
-                          color: detailsProduct.colors?.[0],
-                          price: firstVariant.price,
-                          image: detailsProduct.image,
-                        });
-                        closeDetailsModal();
-                      }}
-                      className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#1F6E3D] px-4 py-3 text-sm font-semibold text-white hover:bg-[#16532D]"
-                    >
-                      <Plus className="h-4 w-4" aria-hidden="true" />
-                      <span>Добавить в заказ</span>
-                    </button>
+                {currentVariant && (
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#EEF2EA] pt-4">
+                    <div>
+                      <div className="flex items-baseline gap-2">
+                        <span className="font-display text-2xl font-extrabold text-[#111813] tabular-nums">
+                          {currentVariant.price} руб.
+                        </span>
+                        {discount > 0 && currentVariant.oldPrice && (
+                          <span className="text-sm text-[#6C7B70] line-through tabular-nums">
+                            {currentVariant.oldPrice} руб.
+                          </span>
+                        )}
+                      </div>
+                      {product.installmentAvailable && (
+                        <p className="mt-0.5 flex items-center gap-1 text-xs font-semibold text-[#1F6E3D] tabular-nums">
+                          <CalendarClock className="h-3.5 w-3.5" aria-hidden="true" />
+                          Рассрочка 0%: первый взнос {firstInstallment} руб.
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                <div className="flex flex-wrap items-center gap-3">
+                  {currentVariant && (
+                    inCartCount > 0 ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          closeDetailsModal();
+                          openCartDrawer();
+                        }}
+                        className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#1F6E3D] bg-[#EAF5E1] px-4 py-3 text-sm font-semibold text-[#1F6E3D] hover:bg-[#1F6E3D] hover:text-white"
+                      >
+                        <ShoppingCart className="h-4 w-4" aria-hidden="true" />
+                        <span>В заказе ({inCartCount}) · Открыть</span>
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          addToCart({
+                            productId: product.id,
+                            productTitle: product.title,
+                            variantLabel: currentVariant.label,
+                            color: selectedColor || undefined,
+                            price: currentVariant.price,
+                            image: product.image,
+                          });
+                        }}
+                        className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#1F6E3D] px-4 py-3 text-sm font-semibold text-white hover:bg-[#16532D]"
+                      >
+                        <Plus className="h-4 w-4" aria-hidden="true" />
+                        <span>Добавить в заказ</span>
+                      </button>
+                    )
                   )}
 
-                  {firstVariant && (
+                  {currentVariant && (
                     <button
                       type="button"
                       onClick={() => {
                         closeDetailsModal();
                         openOrderModal({
-                          productTitle: detailsProduct.title,
-                          variantLabel: firstVariant.label,
-                          price: firstVariant.price,
-                          color: detailsProduct.colors?.[0],
+                          productTitle: product.title,
+                          variantLabel: currentVariant.label,
+                          price: currentVariant.price,
+                          color: selectedColor || undefined,
                           isInstallment: false,
                         });
                       }}

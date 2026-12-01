@@ -2,6 +2,7 @@ import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
 import {
   CheckCircle2,
   Download,
+  ImageOff,
   ImagePlus,
   Lock,
   Mail,
@@ -452,21 +453,44 @@ export function AdminPage() {
                 >
                   <div className="flex flex-col gap-4 md:flex-row">
                     <div className="w-full shrink-0 md:w-48">
-                      <img
-                        src={assetUrl(product.image)}
-                        alt={product.title}
-                        className="aspect-[4/3] w-full rounded-xl border border-[#E3E8DE] object-cover bg-[#F3F6EF]"
-                      />
-                      <label className="mt-2 flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#D4DDD0] bg-[#F7F8F5] px-3 py-1.5 text-xs font-semibold text-[#111813] hover:bg-[#EAF5E1]">
-                        <ImagePlus className="h-3.5 w-3.5 text-[#1F6E3D]" />
-                        <span>Загрузить фото</span>
-                        <input
-                          type="file"
-                          accept="image/*"
-                          onChange={(e) => void handleProductImageUpload(pIndex, e)}
-                          className="hidden"
+                      {product.image ? (
+                        <img
+                          src={assetUrl(product.image)}
+                          alt={product.title}
+                          className="aspect-[4/3] w-full rounded-xl border border-[#E3E8DE] bg-[#F3F6EF] object-cover"
                         />
-                      </label>
+                      ) : (
+                        <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-1 rounded-xl border border-[#E3E8DE] bg-[#F3F6EF] text-xs text-[#6C7B70]">
+                          <ImageOff className="h-6 w-6 text-[#92A395]" />
+                          <span>Без фото</span>
+                        </div>
+                      )}
+                      <div className="mt-2 flex gap-1.5">
+                        <label className="flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#D4DDD0] bg-[#F7F8F5] px-2.5 py-1.5 text-xs font-semibold text-[#111813] hover:bg-[#EAF5E1]">
+                          <ImagePlus className="h-3.5 w-3.5 text-[#1F6E3D]" />
+                          <span>Фото</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            onChange={(e) => void handleProductImageUpload(pIndex, e)}
+                            className="hidden"
+                          />
+                        </label>
+                        {product.image && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const next = structuredClone(draft);
+                              next.products[pIndex].image = '';
+                              setDraft(next);
+                            }}
+                            title="Убрать фото"
+                            className="cursor-pointer rounded-xl border border-[#D4DDD0] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#6C7B70] hover:bg-red-50 hover:text-red-700"
+                          >
+                            Убрать
+                          </button>
+                        )}
+                      </div>
                     </div>
 
                     <div className="flex-1 space-y-3">
