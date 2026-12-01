@@ -5,6 +5,7 @@ import { CalendarClock, Check, ShoppingBag } from 'lucide-react';
 import { useCatalog } from '../context/CatalogContext';
 import { REVEAL_VIEWPORT, SPRING_SNAPPY } from '../lib/motion';
 import type { ProductItem } from '../types/catalog';
+import { assetUrl } from '../utils/assetUrl';
 
 interface ProductCardProps {
   product: ProductItem;
@@ -72,7 +73,7 @@ export function ProductCard({ product, onSelectInstallmentLocal }: ProductCardPr
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EEF2EA]">
         <img
-          src={product.image}
+          src={assetUrl(product.image)}
           alt={product.title}
           width={640}
           height={480}

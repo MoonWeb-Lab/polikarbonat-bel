@@ -5,6 +5,7 @@ import { useCatalog } from '../context/CatalogContext';
 import { CallbackInlineBanner } from '../components/CallbackInlineBanner';
 import { DeliverySection } from '../components/DeliverySection';
 import { SeoHead } from '../components/SeoHead';
+import { assetUrl } from '../utils/assetUrl';
 
 export function AccessoriesPage() {
   const { catalog, openOrderModal } = useCatalog();
@@ -49,7 +50,7 @@ export function AccessoriesPage() {
               >
                 <div className="aspect-[16/10] w-full overflow-hidden bg-[#F3F6EF]">
                   <img
-                    src={item.image}
+                    src={assetUrl(item.image)}
                     alt={item.title}
                     width={480}
                     height={300}

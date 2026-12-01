@@ -48,7 +48,7 @@ export function App() {
     <ErrorBoundary>
       <MotionConfig reducedMotion="user">
         <CatalogProvider>
-          <BrowserRouter>
+          <BrowserRouter basename={import.meta.env.BASE_URL}>
             <div className="flex min-h-screen flex-col">
               <Header />
               <main className="flex-1">

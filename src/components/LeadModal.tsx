@@ -4,6 +4,7 @@ import { CheckCircle2, PhoneCall, X } from 'lucide-react';
 import { useCatalog } from '../context/CatalogContext';
 import { SPRING_SNAPPY } from '../lib/motion';
 import { formatBelarusPhoneInput, isValidBelarusPhone } from '../utils/phoneValidation';
+import { submitLeadRequest } from '../utils/sendLead';
 
 export function LeadModal() {
   const { orderModalDraft, closeOrderModal, catalog } = useCatalog();
@@ -57,23 +58,14 @@ export function LeadModal() {
     const details = `${orderModalDraft.variantLabel}${colorPart}, ${priceText}${comment.trim() ? ` | Комментарий: ${comment.trim()}` : ''}`;
 
     try {
-      const res = await fetch('/api/send-lead.php', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: name.trim(),
-          phone: phone.trim(),
-          product: orderModalDraft.productTitle,
-          details,
-          paymentType: paymentMode === 'installment' ? 'Рассрочка 0% (50% / 25% / 25%)' : 'Оплата при получении',
-          pageUrl: window.location.href,
-        }),
+      await submitLeadRequest({
+        name: name.trim(),
+        phone: phone.trim(),
+        product: orderModalDraft.productTitle,
+        details,
+        paymentType: paymentMode === 'installment' ? 'Рассрочка 0% (50% / 25% / 25%)' : 'Оплата при получении',
+        pageUrl: window.location.href,
       });
-
-      if (!res.ok) {
-        const errJson = (await res.json().catch(() => ({}))) as { error?: string };
-        throw new Error(errJson.error || 'Не удалось отправить заявку');
-      }
 
       setSubmitted(true);
       setName('');

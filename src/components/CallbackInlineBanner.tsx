@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { CheckCircle2, Send } from 'lucide-react';
 import { formatBelarusPhoneInput, isValidBelarusPhone } from '../utils/phoneValidation';
+import { submitLeadRequest } from '../utils/sendLead';
 
 export function CallbackInlineBanner() {
   const [name, setName] = useState('');
@@ -18,19 +19,14 @@ export function CallbackInlineBanner() {
     setError('');
     setLoading(true);
     try {
-      const res = await fetch('/api/send-lead.php', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: name.trim(),
-          phone: phone.trim(),
-          product: 'Подбор теплицы или поликарбоната',
-          details: 'Быстрая заявка со страницы каталога',
-          paymentType: 'Консультация',
-          pageUrl: window.location.href,
-        }),
+      await submitLeadRequest({
+        name: name.trim(),
+        phone: phone.trim(),
+        product: 'Подбор теплицы или поликарбоната',
+        details: 'Быстрая заявка со страницы каталога',
+        paymentType: 'Консультация',
+        pageUrl: window.location.href,
       });
-      if (!res.ok) throw new Error('Ошибка отправки');
       setSent(true);
       setName('');
       setPhone('');

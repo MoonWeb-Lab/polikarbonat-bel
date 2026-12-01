@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import type { CatalogData, OrderDraft } from '../types/catalog';
+import { assetUrl } from '../utils/assetUrl';
 
 const STORAGE_KEY = 'polikarbonat_bel_catalog_v1';
 
@@ -38,7 +39,7 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
           return;
         }
       }
-      const res = await fetch('/data/catalog.json', { cache: 'no-store' });
+      const res = await fetch(assetUrl('/data/catalog.json'), { cache: 'no-store' });
       if (!res.ok) throw new Error('Не удалось загрузить каталог');
       const data = (await res.json()) as CatalogData;
       setCatalog(data);
@@ -68,7 +69,7 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
     };
 
     try {
-      const res = await fetch('/api/catalog.php', {
+      const res = await fetch(assetUrl('/api/catalog.php'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ pin, catalog: stamped }),

@@ -27,6 +27,7 @@ function createApiMiddleware(dataRoot: string): Connect.NextHandleFunction {
       try {
         const payload = JSON.parse(raw || '{}');
         const leadsFile = path.resolve(ROOT_DIR, 'scripts/dev-leads.jsonl');
+        await fs.mkdir(path.dirname(leadsFile), { recursive: true });
         await fs.appendFile(
           leadsFile,
           JSON.stringify({ ...payload, receivedAt: new Date().toISOString() }) + '\n',
@@ -93,6 +94,7 @@ function localApiPlugin(): Plugin {
 }
 
 export default defineConfig({
+  base: process.env.VITE_BASE || '/',
   plugins: [react(), tailwindcss(), localApiPlugin()],
   build: {
     outDir: 'dist',

@@ -10,6 +10,7 @@ import { InstallationTable } from '../components/InstallationTable';
 import { InstallmentCalculator } from '../components/InstallmentCalculator';
 import { ProductCard } from '../components/ProductCard';
 import { SeoHead } from '../components/SeoHead';
+import { assetUrl } from '../utils/assetUrl';
 
 const CATEGORY_CARDS = [
   {
@@ -163,7 +164,7 @@ export function HomePage() {
             >
               <div className="relative overflow-hidden rounded-3xl border border-[#DCE4D5] bg-[#EEF2EA] shadow-lg">
                 <img
-                  src="/images/products/691672157322-teplitsa-iz-polikarbonata-dachnaya-.jpg"
+                  src={assetUrl('/images/products/691672157322-teplitsa-iz-polikarbonata-dachnaya-.jpg')}
                   alt="Арочная теплица из сотового поликарбоната на участке"
                   width={1200}
                   height={900}
@@ -253,7 +254,7 @@ export function HomePage() {
                 className={`group relative flex min-h-[210px] flex-col justify-end overflow-hidden rounded-2xl border border-[#DCE4D5] bg-[#132018] p-6 text-white shadow-xs transition-transform duration-200 hover:-translate-y-1 ${cat.span}`}
               >
                 <img
-                  src={cat.image}
+                  src={assetUrl(cat.image)}
                   alt={cat.title}
                   width={800}
                   height={500}
