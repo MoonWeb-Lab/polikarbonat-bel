@@ -1,0 +1,1733 @@
+{
+  "updatedAt": "2026-12-01",
+  "company": {
+    "brandName": "поликарбонат.бел",
+    "phones": [
+      "+375 (29) 846-65-65",
+      "+375 (25) 905-72-18",
+      "+375 (29) 673-25-02"
+    ],
+    "workingHours": "с 9:00 до 21:00 ежедневно",
+    "address": "г. Могилев, ул. Островского, 64",
+    "unp": "791383026",
+    "iban": "BY77ALFA30132G51780010270000",
+    "bankName": "ЗАО «Альфа-Банк»",
+    "bic": "ALFABY2X",
+    "viberUrl": "viber://chat?number=+375259057218",
+    "instagramUrl": "https://www.instagram.com/borikov.nikolay",
+    "tiktokUrl": "https://www.tiktok.com/@borikovnikolai",
+    "legalNameHint": "Реквизиты: УНП 791383026"
+  },
+  "products": [
+    {
+      "id": "gh-dachnaya-standart",
+      "category": "greenhouses",
+      "title": "Теплица «Дачная Стандарт»",
+      "badge": "Хит продаж",
+      "image": "/images/products/691672157322-teplitsa-iz-polikarbonata-dachnaya-.jpg",
+      "description": "Надежная арочная теплица на каждый день. Цельногнутые дуги из трубы 20x20 мм с двойной оцинковкой, две двери и две форточки уже в комплекте.",
+      "specs": [
+        {
+          "label": "Форма",
+          "value": "Арочная, ширина 3 м, высота 2 м"
+        },
+        {
+          "label": "Каркас",
+          "value": "Оцинкованная труба 20x20 мм, шаг дуг 1 м"
+        },
+        {
+          "label": "Покрытие",
+          "value": "Сотовый поликарбонат 4 мм (РБ)"
+        }
+      ],
+      "optionLabel": "Длина",
+      "installmentAvailable": true,
+      "variants": [
+        {
+          "id": "4m",
+          "label": "4 м",
+          "price": 600,
+          "oldPrice": 670
+        },
+        {
+          "id": "6m",
+          "label": "6 м",
+          "price": 760
+        },
+        {
+          "id": "8m",
+          "label": "8 м",
+          "price": 900
+        },
+        {
+          "id": "10m",
+          "label": "10 м",
+          "price": 1040
+        }
+      ]
+    },
+    {
+      "id": "gh-elit",
+      "category": "greenhouses",
+      "title": "Теплица «ЭЛИТ»",
+      "image": "/images/products/109151589612-teplitsa-iz-polikarbonata-elit-prof.jpg",
+      "description": "Усиленный профиль 40x20 мм с двойной оцинковкой. Хорошо держит снеговые и ветровые нагрузки на открытых участках.",
+      "specs": [
+        {
+          "label": "Форма",
+          "value": "Арочная, ширина 3 м, высота 2 м"
+        },
+        {
+          "label": "Каркас",
+          "value": "Оцинкованная труба 40x20 мм, шаг дуг 1 м"
+        },
+        {
+          "label": "Покрытие",
+          "value": "Сотовый поликарбонат 4 мм (РБ)"
+        }
+      ],
+      "optionLabel": "Длина",
+      "installmentAvailable": true,
+      "variants": [
+        {
+          "id": "4m",
+          "label": "4 м",
+          "price": 620,
+          "oldPrice": 730
+        },
+        {
+          "id": "6m",
+          "label": "6 м",
+          "price": 780,
+          "oldPrice": 880
+        },
+        {
+          "id": "8m",
+          "label": "8 м",
+          "price": 950,
+          "oldPrice": 1020
+        },
+        {
+          "id": "10m",
+          "label": "10 м",
+          "price": 1130,
+          "oldPrice": 1190
+        }
+      ]
+    },
+    {
+      "id": "gh-dachnaya-optima",
+      "category": "greenhouses",
+      "title": "Теплица «Дачная Оптима»",
+      "badge": "Учащенный шаг",
+      "image": "/images/products/325619210962-teplitsa-iz-polikarbonata-dachnaya-.jpg",
+      "description": "Частый шаг дуг 0,67 м не дает поликарбонату прогибаться под мокрым снегом. Оптимальный баланс цены и жесткости.",
+      "specs": [
+        {
+          "label": "Форма",
+          "value": "Арочная, ширина 3 м, высота 2 м"
+        },
+        {
+          "label": "Каркас",
+          "value": "Оцинкованная труба 20x20 мм, шаг 0,67 м"
+        },
+        {
+          "label": "Покрытие",
+          "value": "Сотовый поликарбонат 4 мм (РБ)"
+        }
+      ],
+      "optionLabel": "Длина",
+      "installmentAvailable": true,
+      "variants": [
+        {
+          "id": "4m",
+          "label": "4 м",
+          "price": 630,
+          "oldPrice": 720
+        },
+        {
+          "id": "6m",
+          "label": "6 м",
+          "price": 800,
+          "oldPrice": 870
+        },
+        {
+          "id": "8m",
+          "label": "8 м",
+          "price": 980,
+          "oldPrice": 1030
+        },
+        {
+          "id": "10m",
+          "label": "10 м",
+          "price": 1140,
+          "oldPrice": 1200
+        }
+      ]
+    },
+    {
+      "id": "gh-prestizh",
+      "category": "greenhouses",
+      "title": "Теплица «ПРЕСТИЖ»",
+      "badge": "Усиленная",
+      "image": "/images/products/156454431752-teplitsa-iz-polikarbonata-prestizh-.jpg",
+      "description": "Сочетает широкий профиль 40x20 мм и частый шаг дуг 0,67 м. Одна из самых прочных моделей шириной 3 метра.",
+      "specs": [
+        {
+          "label": "Форма",
+          "value": "Арочная, ширина 3 м, высота 2 м"
+        },
+        {
+          "label": "Каркас",
+          "value": "Оцинкованная труба 40x20 мм, шаг 0,67 м"
+        },
+        {
+          "label": "Покрытие",
+          "value": "Сотовый поликарбонат 4 мм (РБ)"
+        }
+      ],
+      "optionLabel": "Длина",
+      "installmentAvailable": true,
+      "variants": [
+        {
+          "id": "4m",
+          "label": "4 м",
+          "price": 690,
+          "oldPrice": 770
+        },
+        {
+          "id": "6m",
+          "label": "6 м",
+          "price": 860,
+          "oldPrice": 950
+        },
+        {
+          "id": "8m",
+          "label": "8 м",
+          "price": 1080,
+          "oldPrice": 1180
+        },
+        {
+          "id": "10m",
+          "label": "10 м",
+          "price": 1260,
+          "oldPrice": 1350
+        }
+      ]
+    },
+    {
+      "id": "gh-tsarskaya",
+      "category": "greenhouses",
+      "title": "Теплица «ЦАРСКАЯ»",
+      "badge": "Ширина 3,5 м",
+      "image": "/images/products/953420664372-teplitsa-iz-polikarbonata-tsarskaya.jpg",
+      "description": "Просторный каркас шириной 3,5 м и 7 продольных перемычек. Удобно организовать три широкие грядки и свободный проход.",
+      "specs": [
+        {
+          "label": "Форма",
+          "value": "Арочная, ширина 3,5 м, высота 2 м"
+        },
+        {
+          "label": "Каркас",
+          "value": "Профиль 40x20 мм, шаг 0,67 м, 7 перемычек"
+        },
+        {
+          "label": "Покрытие",
+          "value": "Сотовый поликарбонат 4 мм (РБ)"
+        }
+      ],
+      "optionLabel": "Длина",
+      "installmentAvailable": true,
+      "variants": [
+        {
+          "id": "4m",
+          "label": "4 м",
+          "price": 870,
+          "oldPrice": 930
+        },
+        {
+          "id": "6m",
+          "label": "6 м",
+          "price": 1080,
+          "oldPrice": 1130
+        },
+        {
+          "id": "8m",
+          "label": "8 м",
+          "price": 1280,
+          "oldPrice": 1330
+        },
+        {
+          "id": "10m",
+          "label": "10 м",
+          "price": 1490,
+          "oldPrice": 1550
+        }
+      ]
+    },
+    {
+      "id": "gh-dachnaya-fermer",
+      "category": "greenhouses",
+      "title": "Теплица «ДАЧНАЯ ФЕРМЕР»",
+      "badge": "Ширина 4 м",
+      "image": "/images/products/159560804102-teplitsa-iz-polikarbonata-dachnaya-.jpg",
+      "description": "Максимальная ширина 4 метра для крупных участков и фермерских хозяйств. Усиленная двойная оцинковка и шаг дуг 0,67 м.",
+      "specs": [
+        {
+          "label": "Форма",
+          "value": "Арочная, ширина 4 м, высота 2,2 м"
+        },
+        {
+          "label": "Каркас",
+          "value": "Оцинкованная труба 40x20 мм, шаг 0,67 м"
+        },
+        {
+          "label": "Покрытие",
+          "value": "Сотовый поликарбонат 4 мм (РБ)"
+        }
+      ],
+      "optionLabel": "Длина",
+      "installmentAvailable": true,
+      "variants": [
+        {
+          "id": "4m",
+          "label": "4 м",
+          "price": 980,
+          "oldPrice": 1030
+        },
+        {
+          "id": "6m",
+          "label": "6 м",
+          "price": 1200,
+          "oldPrice": 1250
+        },
+        {
+          "id": "8m",
+          "label": "8 м",
+          "price": 1430,
+          "oldPrice": 1500
+        },
+        {
+          "id": "10m",
+          "label": "10 м",
+          "price": 1650,
+          "oldPrice": 1700
+        }
+      ]
+    },
+    {
+      "id": "fr-40x20-3m",
+      "category": "frames",
+      "title": "Каркас теплицы 40x20 мм (ширина 3 м)",
+      "badge": "Без поликарбоната",
+      "image": "/images/products/718168362722-karkas-teplitsi-34m-4020mm-shag-067.jpg",
+      "description": "Голый оцинкованный каркас из усиленной трубы 40x20 мм с шагом дуг 0,67 м. Подходит, если поликарбонат уже куплен.",
+      "specs": [
+        {
+          "label": "Профиль",
+          "value": "40x20 мм, двойная оцинковка"
+        },
+        {
+          "label": "Ширина / шаг",
+          "value": "3 м, шаг между дугами 0,67 м"
+        },
+        {
+          "label": "Комплект",
+          "value": "2 двери, 2 форточки, крепеж"
+        }
+      ],
+      "optionLabel": "Длина",
+      "installmentAvailable": true,
+      "variants": [
+        {
+          "id": "3x4",
+          "label": "3x4 м",
+          "price": 440,
+          "oldPrice": 500
+        },
+        {
+          "id": "3x6",
+          "label": "3x6 м",
+          "price": 540,
+          "oldPrice": 600
+        },
+        {
+          "id": "3x8",
+          "label": "3x8 м",
+          "price": 630,
+          "oldPrice": 720
+        },
+        {
+          "id": "3x10",
+          "label": "3x10 м",
+          "price": 730,
+          "oldPrice": 820
+        }
+      ]
+    },
+    {
+      "id": "fr-tsarskaya-35m",
+      "category": "frames",
+      "title": "Каркас «ЦАРСКАЯ» 40x20 мм (ширина 3,5 м)",
+      "image": "/images/products/718168362722-karkas-teplitsi-34m-4020mm-shag-067.jpg",
+      "description": "Широкий каркас 3,5 м из профиля 40x20 мм с частым шагом дуг 0,67 м и усиленными продольными перемычками.",
+      "specs": [
+        {
+          "label": "Профиль",
+          "value": "40x20 мм, двойная оцинковка"
+        },
+        {
+          "label": "Ширина / шаг",
+          "value": "3,5 м, шаг между дугами 0,67 м"
+        },
+        {
+          "label": "Сборка",
+          "value": "Цельногнутые дуги + крепеж"
+        }
+      ],
+      "optionLabel": "Длина",
+      "installmentAvailable": true,
+      "variants": [
+        {
+          "id": "35x4",
+          "label": "3,5x4 м",
+          "price": 600,
+          "oldPrice": 660
+        },
+        {
+          "id": "35x6",
+          "label": "3,5x6 м",
+          "price": 720,
+          "oldPrice": 800
+        },
+        {
+          "id": "35x8",
+          "label": "3,5x8 м",
+          "price": 840,
+          "oldPrice": 920
+        },
+        {
+          "id": "35x10",
+          "label": "3,5x10 м",
+          "price": 950,
+          "oldPrice": 1030
+        }
+      ]
+    },
+    {
+      "id": "fr-fermer-4m",
+      "category": "frames",
+      "title": "Каркас «ФЕРМЕР» 40x20 мм (ширина 4 м)",
+      "image": "/images/products/718168362722-karkas-teplitsi-34m-4020mm-shag-067.jpg",
+      "description": "Широкий фермерский каркас 4 м из усиленного профиля 40x20 мм. Рассчитан на высокую снеговую нагрузку.",
+      "specs": [
+        {
+          "label": "Профиль",
+          "value": "40x20 мм, двойная оцинковка"
+        },
+        {
+          "label": "Ширина / шаг",
+          "value": "4 м, шаг между дугами 0,67 м"
+        },
+        {
+          "label": "Сборка",
+          "value": "Цельногнутые дуги + двери и форточки"
+        }
+      ],
+      "optionLabel": "Длина",
+      "installmentAvailable": true,
+      "variants": [
+        {
+          "id": "4x4",
+          "label": "4x4 м",
+          "price": 670,
+          "oldPrice": 730
+        },
+        {
+          "id": "4x6",
+          "label": "4x6 м",
+          "price": 800,
+          "oldPrice": 860
+        },
+        {
+          "id": "4x8",
+          "label": "4x8 м",
+          "price": 920,
+          "oldPrice": 980
+        },
+        {
+          "id": "4x10",
+          "label": "4x10 м",
+          "price": 1050,
+          "oldPrice": 1100
+        }
+      ]
+    },
+    {
+      "id": "fr-20x20-3m",
+      "category": "frames",
+      "title": "Каркас теплицы 20x20 мм (ширина 3 м)",
+      "image": "/images/products/192070363146-karkas-teplitsi-34m-2020-shag-067.jpg",
+      "description": "Доступный каркас из оцинкованной трубы 20x20 мм с частым шагом дуг 0,67 м для дачных участков.",
+      "specs": [
+        {
+          "label": "Профиль",
+          "value": "20x20 мм, двойная оцинковка"
+        },
+        {
+          "label": "Ширина / шаг",
+          "value": "3 м, шаг между дугами 0,67 м"
+        },
+        {
+          "label": "Комплект",
+          "value": "Каркас в сборе с фурнитурой"
+        }
+      ],
+      "optionLabel": "Длина",
+      "installmentAvailable": true,
+      "variants": [
+        {
+          "id": "3x4",
+          "label": "3x4 м",
+          "price": 400,
+          "oldPrice": 450
+        },
+        {
+          "id": "3x6",
+          "label": "3x6 м",
+          "price": 470,
+          "oldPrice": 520
+        },
+        {
+          "id": "3x8",
+          "label": "3x8 м",
+          "price": 540,
+          "oldPrice": 600
+        },
+        {
+          "id": "3x10",
+          "label": "3x10 м",
+          "price": 620,
+          "oldPrice": 680
+        }
+      ]
+    },
+    {
+      "id": "fr-dugi",
+      "category": "frames",
+      "title": "Дуги цельногнутые оцинкованные",
+      "image": "/images/products/192070363146-karkas-teplitsi-34m-2020-shag-067.jpg",
+      "description": "Отдельные цельногнутые дуги для ремонта или усиления существующей теплицы, а также для навесов и парников.",
+      "specs": [
+        {
+          "label": "Защита",
+          "value": "Двойная оцинковка снаружи и внутри"
+        },
+        {
+          "label": "Профиль",
+          "value": "20x20 мм или 40x20 мм"
+        },
+        {
+          "label": "Ширина",
+          "value": "3 м, 3,5 м или 4 м"
+        }
+      ],
+      "optionLabel": "Размер и профиль",
+      "installmentAvailable": false,
+      "variants": [
+        {
+          "id": "20x20-3m",
+          "label": "20x20 (3 м)",
+          "price": 30,
+          "oldPrice": 35
+        },
+        {
+          "id": "40x20-3m",
+          "label": "40x20 (3 м)",
+          "price": 40,
+          "oldPrice": 45
+        },
+        {
+          "id": "40x20-35m",
+          "label": "40x20 (3,5 м)",
+          "price": 45,
+          "oldPrice": 50
+        },
+        {
+          "id": "40x20-4m",
+          "label": "40x20 (4 м)",
+          "price": 50,
+          "oldPrice": 55
+        }
+      ]
+    },
+    {
+      "id": "fr-peremychka",
+      "category": "frames",
+      "title": "Перемычка продольная 20x20 мм",
+      "image": "/images/products/192070363146-karkas-teplitsi-34m-2020-shag-067.jpg",
+      "description": "Продольная оцинкованная стяжка 20x20 мм для соединения дуг и дополнительной жесткости каркаса.",
+      "specs": [
+        {
+          "label": "Сечение",
+          "value": "20x20 мм"
+        },
+        {
+          "label": "Покрытие",
+          "value": "Оцинкованная сталь"
+        },
+        {
+          "label": "Назначение",
+          "value": "Усиление теплицы"
+        }
+      ],
+      "optionLabel": "Вариант",
+      "installmentAvailable": false,
+      "variants": [
+        {
+          "id": "std",
+          "label": "Стандарт (2 м)",
+          "price": 10,
+          "oldPrice": 12
+        }
+      ]
+    },
+    {
+      "id": "pc-ekosot",
+      "category": "polycarbonate",
+      "title": "Сотовый поликарбонат «ЭкоСот»",
+      "badge": "Бюджетный",
+      "image": "/images/products/751349122992-polikarbonat-sotovii-ekosot-ekologi.jpg",
+      "description": "Легкий белорусский сотовый поликарбонат толщиной 4 мм для сезонных парников и небольших теплиц.",
+      "specs": [
+        {
+          "label": "Размер листа",
+          "value": "2,10 x 6 м (доступно 2,10 x 12 м)"
+        },
+        {
+          "label": "Плотность",
+          "value": "0,42 кг/м2"
+        },
+        {
+          "label": "Производство",
+          "value": "Беларусь, УФ-защита"
+        }
+      ],
+      "optionLabel": "Толщина",
+      "colors": [
+        "Прозрачный",
+        "Зеленый",
+        "Красный",
+        "Синий",
+        "Бирюза",
+        "Оранжевый",
+        "Молочный",
+        "Бронза",
+        "Тонированный"
+      ],
+      "variants": [
+        {
+          "id": "4mm",
+          "label": "4 мм",
+          "price": 90,
+          "oldPrice": 95,
+          "sublabel": "0,42 кг/м2"
+        }
+      ]
+    },
+    {
+      "id": "pc-parnichok",
+      "category": "polycarbonate",
+      "title": "Сотовый поликарбонат «Парничок»",
+      "image": "/images/products/636991302412-polikarbonat-sotovii-yacheistii-par.jpg",
+      "description": "Ячеистый лист 4 мм с повышенной светопроницаемостью для дачных теплиц и парников.",
+      "specs": [
+        {
+          "label": "Размер листа",
+          "value": "2,10 x 6 м (доступно 2,10 x 12 м)"
+        },
+        {
+          "label": "Плотность",
+          "value": "0,46 кг/м2"
+        },
+        {
+          "label": "Производство",
+          "value": "Беларусь, УФ-защита"
+        }
+      ],
+      "optionLabel": "Толщина",
+      "colors": [
+        "Прозрачный",
+        "Зеленый",
+        "Красный",
+        "Синий",
+        "Бирюза",
+        "Оранжевый",
+        "Молочный",
+        "Бронза",
+        "Тонированный"
+      ],
+      "variants": [
+        {
+          "id": "4mm",
+          "label": "4 мм",
+          "price": 98,
+          "oldPrice": 105,
+          "sublabel": "0,46 кг/м2"
+        }
+      ]
+    },
+    {
+      "id": "pc-master",
+      "category": "polycarbonate",
+      "title": "Сотовый поликарбонат «Master»",
+      "badge": "Популярный",
+      "image": "/images/products/201020113612-polikarbonat-sotovii-master-4-6-8-1.png",
+      "description": "Универсальный поликарбонат с УФ-слоем для теплиц, козырьков и навесов. Доступен в толщине от 4 до 10 мм.",
+      "specs": [
+        {
+          "label": "Размер листа",
+          "value": "2,10 x 6 м (доступно 2,10 x 12 м)"
+        },
+        {
+          "label": "Плотность",
+          "value": "0,51 - 1,10 кг/м2"
+        },
+        {
+          "label": "Производство",
+          "value": "Беларусь, гарантия до 10 лет"
+        }
+      ],
+      "optionLabel": "Толщина",
+      "colors": [
+        "Прозрачный",
+        "Зеленый",
+        "Красный",
+        "Синий",
+        "Бирюза",
+        "Оранжевый",
+        "Молочный",
+        "Бронза",
+        "Тонированный"
+      ],
+      "variants": [
+        {
+          "id": "4mm",
+          "label": "4 мм",
+          "price": 107,
+          "oldPrice": 115,
+          "sublabel": "0,51 кг/м2"
+        },
+        {
+          "id": "6mm",
+          "label": "6 мм",
+          "price": 165,
+          "sublabel": "0,75 кг/м2"
+        },
+        {
+          "id": "8mm",
+          "label": "8 мм",
+          "price": 185,
+          "sublabel": "0,96 кг/м2"
+        },
+        {
+          "id": "10mm",
+          "label": "10 мм",
+          "price": 200,
+          "sublabel": "1,10 кг/м2"
+        }
+      ]
+    },
+    {
+      "id": "pc-skarb",
+      "category": "polycarbonate",
+      "title": "Сотовый поликарбонат «Скарб»",
+      "image": "/images/products/334474345722-polikarbonat-sotovii-skarb-4-6-8-10.png",
+      "description": "Плотный лист для долговечного остекления теплиц, беседок и заборов. Хорошо держит град и зимний снег.",
+      "specs": [
+        {
+          "label": "Размер листа",
+          "value": "2,10 x 6 м (доступно 2,10 x 12 м)"
+        },
+        {
+          "label": "Плотность",
+          "value": "0,60 - 1,10 кг/м2"
+        },
+        {
+          "label": "Производство",
+          "value": "Беларусь, двойная УФ-защита"
+        }
+      ],
+      "optionLabel": "Толщина",
+      "colors": [
+        "Прозрачный",
+        "Зеленый",
+        "Красный",
+        "Синий",
+        "Бирюза",
+        "Оранжевый",
+        "Молочный",
+        "Бронза",
+        "Тонированный"
+      ],
+      "variants": [
+        {
+          "id": "4mm",
+          "label": "4 мм",
+          "price": 125,
+          "oldPrice": 130,
+          "sublabel": "0,60 кг/м2"
+        },
+        {
+          "id": "6mm",
+          "label": "6 мм",
+          "price": 180,
+          "oldPrice": 190,
+          "sublabel": "0,80 кг/м2"
+        },
+        {
+          "id": "8mm",
+          "label": "8 мм",
+          "price": 205,
+          "oldPrice": 217,
+          "sublabel": "0,95 кг/м2"
+        },
+        {
+          "id": "10mm",
+          "label": "10 мм",
+          "price": 230,
+          "oldPrice": 245,
+          "sublabel": "1,10 кг/м2"
+        }
+      ]
+    },
+    {
+      "id": "pc-skarb-pro",
+      "category": "polycarbonate",
+      "title": "Сотовый поликарбонат «Скарб-про»",
+      "badge": "Усиленный",
+      "image": "/images/products/584651112032-polikarbonat-sotovii-skarb-pro-4-6-.png",
+      "description": "Повышенная плотность 0,70 - 1,40 кг/м2 для навесов, козырьков и коммерческих теплиц.",
+      "specs": [
+        {
+          "label": "Размер листа",
+          "value": "2,10 x 6 м (доступно 2,10 x 12 м)"
+        },
+        {
+          "label": "Плотность",
+          "value": "0,70 - 1,40 кг/м2"
+        },
+        {
+          "label": "Производство",
+          "value": "Беларусь"
+        }
+      ],
+      "optionLabel": "Толщина",
+      "colors": [
+        "Прозрачный",
+        "Зеленый",
+        "Красный",
+        "Синий",
+        "Бирюза",
+        "Оранжевый",
+        "Молочный",
+        "Бронза",
+        "Тонированный"
+      ],
+      "variants": [
+        {
+          "id": "4mm",
+          "label": "4 мм",
+          "price": 145,
+          "oldPrice": 152,
+          "sublabel": "0,70 кг/м2"
+        },
+        {
+          "id": "6mm",
+          "label": "6 мм",
+          "price": 205,
+          "oldPrice": 215,
+          "sublabel": "0,95 кг/м2"
+        },
+        {
+          "id": "8mm",
+          "label": "8 мм",
+          "price": 250,
+          "oldPrice": 270,
+          "sublabel": "1,20 кг/м2"
+        },
+        {
+          "id": "10mm",
+          "label": "10 мм",
+          "price": 300,
+          "oldPrice": 307,
+          "sublabel": "1,40 кг/м2"
+        }
+      ]
+    },
+    {
+      "id": "pc-skarb-pro-lux",
+      "category": "polycarbonate",
+      "title": "Сотовый поликарбонат «Скарб-про ЛЮКС»",
+      "badge": "Макс. плотность",
+      "image": "/images/products/982035757552-polikarbonat-skarb-pro-lyuks-4-6-8-.png",
+      "description": "Максимальная прочность и плотность до 1,70 кг/м2. Рассчитан на долгий срок службы без пожелтения и прогибов.",
+      "specs": [
+        {
+          "label": "Размер листа",
+          "value": "2,10 x 6 м (доступно 2,10 x 12 м)"
+        },
+        {
+          "label": "Плотность",
+          "value": "0,80 - 1,70 кг/м2"
+        },
+        {
+          "label": "Производство",
+          "value": "Беларусь"
+        }
+      ],
+      "optionLabel": "Толщина",
+      "colors": [
+        "Прозрачный",
+        "Зеленый",
+        "Красный",
+        "Синий",
+        "Бирюза",
+        "Оранжевый",
+        "Молочный",
+        "Бронза",
+        "Тонированный"
+      ],
+      "variants": [
+        {
+          "id": "4mm",
+          "label": "4 мм",
+          "price": 160,
+          "oldPrice": 172,
+          "sublabel": "0,80 кг/м2"
+        },
+        {
+          "id": "6mm",
+          "label": "6 мм",
+          "price": 260,
+          "oldPrice": 282,
+          "sublabel": "1,15 кг/м2"
+        },
+        {
+          "id": "8mm",
+          "label": "8 мм",
+          "price": 302,
+          "oldPrice": 325,
+          "sublabel": "1,45 кг/м2"
+        },
+        {
+          "id": "10mm",
+          "label": "10 мм",
+          "price": 340,
+          "oldPrice": 362,
+          "sublabel": "1,70 кг/м2"
+        }
+      ]
+    },
+    {
+      "id": "mn-greca",
+      "category": "monolit",
+      "title": "Монолитный профилированный поликарбонат «Greca»",
+      "image": "/images/products/815013954832-profilirovannii-monolitnii-polikarb.jpg",
+      "description": "Ударопрочный трапециевидный лист толщиной 0,8 мм для кровли навесов, террас и козырьков.",
+      "specs": [
+        {
+          "label": "Толщина",
+          "value": "0,8 мм"
+        },
+        {
+          "label": "Профиль",
+          "value": "Трапеция Greca"
+        },
+        {
+          "label": "Доставка",
+          "value": "Бесплатно по РБ от 5 листов"
+        }
+      ],
+      "optionLabel": "Размер листа",
+      "colors": [
+        "Прозрачный",
+        "Бронза",
+        "Желтый",
+        "Зеленый",
+        "Серый",
+        "Синий"
+      ],
+      "variants": [
+        {
+          "id": "2000x1050",
+          "label": "2000x1050 мм",
+          "price": 55,
+          "oldPrice": 58
+        },
+        {
+          "id": "3000x1050",
+          "label": "3000x1050 мм",
+          "price": 77,
+          "oldPrice": 82
+        }
+      ]
+    },
+    {
+      "id": "mn-sinus",
+      "category": "monolit",
+      "title": "Монолитный профилированный поликарбонат «Sinus»",
+      "image": "/images/products/802336503522-profilirovannii-monolitnii-polikarb.webp",
+      "description": "Волнообразный лист 0,8 мм, легко стыкуется с классическим шифером и волновой кровлей.",
+      "specs": [
+        {
+          "label": "Толщина",
+          "value": "0,8 мм"
+        },
+        {
+          "label": "Профиль",
+          "value": "Волна Sinus"
+        },
+        {
+          "label": "Доставка",
+          "value": "Бесплатно по РБ от 5 листов"
+        }
+      ],
+      "optionLabel": "Размер листа",
+      "colors": [
+        "Прозрачный",
+        "Бронза",
+        "Желтый",
+        "Зеленый",
+        "Серый",
+        "Синий"
+      ],
+      "variants": [
+        {
+          "id": "2000x1050",
+          "label": "2000x1050 мм",
+          "price": 57,
+          "oldPrice": 62
+        }
+      ]
+    },
+    {
+      "id": "mn-mp20",
+      "category": "monolit",
+      "title": "Монолитный профилированный поликарбонат МП-20",
+      "badge": "Под профнастил",
+      "image": "/images/products/489792944482-profilirovannii-monolitnii-polikarb.jpg",
+      "description": "Профиль точно повторяет волну металлопрофиля МП-20, удобно использовать для световых вставок в кровлю и заборы.",
+      "specs": [
+        {
+          "label": "Толщина",
+          "value": "0,8 мм"
+        },
+        {
+          "label": "Профиль",
+          "value": "МП-20"
+        },
+        {
+          "label": "Доставка",
+          "value": "Бесплатно по РБ от 5 листов"
+        }
+      ],
+      "optionLabel": "Размер листа",
+      "colors": [
+        "Прозрачный",
+        "Бронза",
+        "Желтый",
+        "Зеленый",
+        "Серый",
+        "Синий"
+      ],
+      "variants": [
+        {
+          "id": "2000x1150",
+          "label": "2000x1150 мм",
+          "price": 58,
+          "oldPrice": 63
+        },
+        {
+          "id": "3000x1150",
+          "label": "3000x1150 мм",
+          "price": 80,
+          "oldPrice": 87
+        }
+      ]
+    },
+    {
+      "id": "mn-selmax",
+      "category": "monolit",
+      "title": "Профилированный поликарбонат Сэлмакс Групп ПК",
+      "badge": "Беларусь",
+      "image": "/images/products/802336503522-profilirovannii-monolitnii-polikarb.webp",
+      "description": "Увеличенная толщина от 0,9 до 1,3 мм. Высокая прочность на прогиб и град для капитальных навесов.",
+      "specs": [
+        {
+          "label": "Толщина",
+          "value": "0,9 / 1,0 / 1,1 / 1,3 мм"
+        },
+        {
+          "label": "Вес листа",
+          "value": "от 2,84 до 4,20 кг"
+        },
+        {
+          "label": "Производство",
+          "value": "Беларусь"
+        }
+      ],
+      "optionLabel": "Размер и толщина",
+      "colors": [
+        "Прозрачный",
+        "Бронза",
+        "Желтый",
+        "Зеленый",
+        "Серый",
+        "Синий"
+      ],
+      "variants": [
+        {
+          "id": "1750-10",
+          "label": "1750x1130, 1 мм",
+          "price": 65,
+          "sublabel": "2,84 кг"
+        },
+        {
+          "id": "1750-11",
+          "label": "1750x1130, 1,1 мм",
+          "price": 73,
+          "sublabel": "3,12 кг"
+        },
+        {
+          "id": "2000-09",
+          "label": "2000x1130, 0,9 мм",
+          "price": 67,
+          "sublabel": "2,90 кг"
+        },
+        {
+          "id": "2000-10",
+          "label": "2000x1130, 1 мм",
+          "price": 75,
+          "sublabel": "3,24 кг"
+        },
+        {
+          "id": "2000-11",
+          "label": "2000x1130, 1,1 мм",
+          "price": 82,
+          "sublabel": "3,56 кг"
+        },
+        {
+          "id": "2000-13",
+          "label": "2000x1130, 1,3 мм",
+          "price": 98,
+          "sublabel": "4,20 кг"
+        }
+      ]
+    },
+    {
+      "id": "bs-tyulpan",
+      "category": "besedki",
+      "title": "Беседка «Тюльпан»",
+      "image": "/images/products/578106495712-besedka-tyulpan.png",
+      "description": "Компактная садовая беседка на оцинкованном каркасе 40x20x1,2 мм со скамейками и столом из сухой строганой доски.",
+      "specs": [
+        {
+          "label": "Вместимость",
+          "value": "До 8 человек, длина 1,9 м"
+        },
+        {
+          "label": "Каркас",
+          "value": "Оцинкованная труба 40x20x1,2 мм"
+        },
+        {
+          "label": "Крыша",
+          "value": "Поликарбонат 4-10 мм (цвет на выбор)"
+        }
+      ],
+      "optionLabel": "Комплектация",
+      "colors": [
+        "Бронза",
+        "Зеленый",
+        "Синий",
+        "Молочный",
+        "Красный",
+        "Бирюза"
+      ],
+      "installmentAvailable": true,
+      "variants": [
+        {
+          "id": "std",
+          "label": "1,9 м (до 8 чел.)",
+          "price": 570
+        }
+      ]
+    },
+    {
+      "id": "bs-astra",
+      "category": "besedki",
+      "title": "Беседка «Астра»",
+      "image": "/images/products/356270929662-besedka-astra.jpg",
+      "description": "Классическая арочная беседка для дачи с удобным входом и широкой крышей от дождя и солнца.",
+      "specs": [
+        {
+          "label": "Вместимость",
+          "value": "До 8 человек, длина 1,9 м"
+        },
+        {
+          "label": "Каркас",
+          "value": "Оцинкованная труба 40x20x1,2 мм"
+        },
+        {
+          "label": "Дерево",
+          "value": "Сухая строганая доска"
+        }
+      ],
+      "optionLabel": "Комплектация",
+      "colors": [
+        "Бронза",
+        "Зеленый",
+        "Синий",
+        "Молочный",
+        "Красный",
+        "Бирюза"
+      ],
+      "installmentAvailable": true,
+      "variants": [
+        {
+          "id": "std",
+          "label": "1,9 м (до 8 чел.)",
+          "price": 570
+        }
+      ]
+    },
+    {
+      "id": "bs-tyulpan-standart",
+      "category": "besedki",
+      "title": "Беседка «Тюльпан Стандарт»",
+      "image": "/images/products/900691902532-besedka-tyulpan-standart.png",
+      "description": "Доработанная модель с утолщенной доской и усиленной крышей из цветного поликарбоната.",
+      "specs": [
+        {
+          "label": "Вместимость",
+          "value": "До 8 человек, длина 1,9 м"
+        },
+        {
+          "label": "Каркас",
+          "value": "Оцинкованная труба 40x20x1,2 мм"
+        },
+        {
+          "label": "Крыша",
+          "value": "Поликарбонат (цвет на выбор)"
+        }
+      ],
+      "optionLabel": "Комплектация",
+      "colors": [
+        "Бронза",
+        "Зеленый",
+        "Синий",
+        "Молочный",
+        "Красный",
+        "Бирюза"
+      ],
+      "installmentAvailable": true,
+      "variants": [
+        {
+          "id": "std",
+          "label": "1,9 м (до 8 чел.)",
+          "price": 610
+        }
+      ]
+    },
+    {
+      "id": "bs-astra-standart",
+      "category": "besedki",
+      "title": "Беседка «Астра Стандарт»",
+      "image": "/images/products/579934054282-besedka-astra-standart.jpg",
+      "description": "Устойчивая беседка на металлической профильной трубе 40x20x1,2 мм со столом и двумя скамейками.",
+      "specs": [
+        {
+          "label": "Вместимость",
+          "value": "До 8 человек, длина 1,9 м"
+        },
+        {
+          "label": "Каркас",
+          "value": "Оцинкованная труба 40x20x1,2 мм"
+        },
+        {
+          "label": "Дерево",
+          "value": "Сухая строганая доска"
+        }
+      ],
+      "optionLabel": "Комплектация",
+      "colors": [
+        "Бронза",
+        "Зеленый",
+        "Синий",
+        "Молочный",
+        "Красный",
+        "Бирюза"
+      ],
+      "installmentAvailable": true,
+      "variants": [
+        {
+          "id": "std",
+          "label": "1,9 м (до 8 чел.)",
+          "price": 610
+        }
+      ]
+    },
+    {
+      "id": "bs-pion",
+      "category": "besedki",
+      "title": "Беседка «Пион»",
+      "image": "/images/products/917881567032-besedka-pion.jpg",
+      "description": "Открытая уютная беседка со скругленными скатами, защищающими стол от бокового дождя.",
+      "specs": [
+        {
+          "label": "Вместимость",
+          "value": "До 8 человек, длина 1,9 м"
+        },
+        {
+          "label": "Каркас",
+          "value": "Оцинкованная труба 40x20x1,2 мм"
+        },
+        {
+          "label": "Крыша",
+          "value": "Поликарбонат (цвет на выбор)"
+        }
+      ],
+      "optionLabel": "Комплектация",
+      "colors": [
+        "Бронза",
+        "Зеленый",
+        "Синий",
+        "Молочный",
+        "Красный",
+        "Бирюза"
+      ],
+      "installmentAvailable": true,
+      "variants": [
+        {
+          "id": "std",
+          "label": "1,9 м (до 8 чел.)",
+          "price": 620
+        }
+      ]
+    },
+    {
+      "id": "bs-astra-prostor",
+      "category": "besedki",
+      "title": "Беседка «Астра Простор»",
+      "badge": "До 10 чел.",
+      "image": "/images/products/256253315642-besedka-astra-prostor.jpg",
+      "description": "Удлиненная модель длиной 3 метра для большой семьи или компании гостей.",
+      "specs": [
+        {
+          "label": "Вместимость",
+          "value": "До 10 человек, длина 3 м"
+        },
+        {
+          "label": "Каркас",
+          "value": "Оцинкованная труба 40x20x1,2 мм"
+        },
+        {
+          "label": "Дерево",
+          "value": "Сухая строганая доска"
+        }
+      ],
+      "optionLabel": "Комплектация",
+      "colors": [
+        "Бронза",
+        "Зеленый",
+        "Синий",
+        "Молочный",
+        "Красный",
+        "Бирюза"
+      ],
+      "installmentAvailable": true,
+      "variants": [
+        {
+          "id": "std",
+          "label": "3 м (до 10 чел.)",
+          "price": 680
+        }
+      ]
+    },
+    {
+      "id": "bs-tyulpan-prostor",
+      "category": "besedki",
+      "title": "Беседка «Тюльпан Простор»",
+      "image": "/images/products/474670393362-besedka-tyulpan-prostor.jpg",
+      "description": "Трехметровая версия популярной модели «Тюльпан» с увеличенным столом и длинными скамейками.",
+      "specs": [
+        {
+          "label": "Вместимость",
+          "value": "До 10 человек, длина 3 м"
+        },
+        {
+          "label": "Каркас",
+          "value": "Оцинкованная труба 40x20x1,2 мм"
+        },
+        {
+          "label": "Крыша",
+          "value": "Поликарбонат (цвет на выбор)"
+        }
+      ],
+      "optionLabel": "Комплектация",
+      "colors": [
+        "Бронза",
+        "Зеленый",
+        "Синий",
+        "Молочный",
+        "Красный",
+        "Бирюза"
+      ],
+      "installmentAvailable": true,
+      "variants": [
+        {
+          "id": "std",
+          "label": "3 м (до 10 чел.)",
+          "price": 680
+        }
+      ]
+    },
+    {
+      "id": "bs-dachnaya",
+      "category": "besedki",
+      "title": "Беседка «Дачная»",
+      "badge": "4 метра",
+      "image": "/images/products/866439500472-besedka-dachnaya.jpg",
+      "description": "Просторная 4-метровая беседка, спокойно вмещает до 12 человек за одним столом.",
+      "specs": [
+        {
+          "label": "Вместимость",
+          "value": "До 12 человек, длина 4 м"
+        },
+        {
+          "label": "Каркас",
+          "value": "Оцинкованная труба 40x20x1,2 мм"
+        },
+        {
+          "label": "Дерево",
+          "value": "Сухая строганая доска"
+        }
+      ],
+      "optionLabel": "Комплектация",
+      "colors": [
+        "Бронза",
+        "Зеленый",
+        "Синий",
+        "Молочный",
+        "Красный",
+        "Бирюза"
+      ],
+      "installmentAvailable": true,
+      "variants": [
+        {
+          "id": "std",
+          "label": "4 м (до 12 чел.)",
+          "price": 740
+        }
+      ]
+    },
+    {
+      "id": "bs-pion-standart",
+      "category": "besedki",
+      "title": "Беседка «Пион Стандарт»",
+      "image": "/images/products/101066113752-besedka-pion-standart.jpg",
+      "description": "Трехметровая модель серии «Пион» с прочной крышей из поликарбоната.",
+      "specs": [
+        {
+          "label": "Вместимость",
+          "value": "До 10 человек, длина 3 м"
+        },
+        {
+          "label": "Каркас",
+          "value": "Оцинкованная труба 40x20x1,2 мм"
+        },
+        {
+          "label": "Крыша",
+          "value": "Поликарбонат (цвет на выбор)"
+        }
+      ],
+      "optionLabel": "Комплектация",
+      "colors": [
+        "Бронза",
+        "Зеленый",
+        "Синий",
+        "Молочный",
+        "Красный",
+        "Бирюза"
+      ],
+      "installmentAvailable": true,
+      "variants": [
+        {
+          "id": "std",
+          "label": "3 м (до 10 чел.)",
+          "price": 740
+        }
+      ]
+    },
+    {
+      "id": "bs-astra-elit",
+      "category": "besedki",
+      "title": "Беседка «Астра Элит»",
+      "image": "/images/products/798153208772-besedka-astra-elit.jpg",
+      "description": "Усиленная трехметровая модель с декоративными боковыми элементами и плотным кровельным листом.",
+      "specs": [
+        {
+          "label": "Вместимость",
+          "value": "До 10 человек, длина 3 м"
+        },
+        {
+          "label": "Каркас",
+          "value": "Оцинкованная труба 40x20x1,2 мм"
+        },
+        {
+          "label": "Дерево",
+          "value": "Сухая строганая доска"
+        }
+      ],
+      "optionLabel": "Комплектация",
+      "colors": [
+        "Бронза",
+        "Зеленый",
+        "Синий",
+        "Молочный",
+        "Красный",
+        "Бирюза"
+      ],
+      "installmentAvailable": true,
+      "variants": [
+        {
+          "id": "std",
+          "label": "3 м (до 10 чел.)",
+          "price": 780
+        }
+      ]
+    },
+    {
+      "id": "bs-tyulpan-elit",
+      "category": "besedki",
+      "title": "Беседка «Тюльпан Элит»",
+      "image": "/images/products/950039294112-besedka-tyulpan-elit.jpg",
+      "description": "Стильная беседка длиной 3 метра с утолщенной доской и защитной крышей.",
+      "specs": [
+        {
+          "label": "Вместимость",
+          "value": "До 10 человек, длина 3 м"
+        },
+        {
+          "label": "Каркас",
+          "value": "Оцинкованная труба 40x20x1,2 мм"
+        },
+        {
+          "label": "Крыша",
+          "value": "Поликарбонат (цвет на выбор)"
+        }
+      ],
+      "optionLabel": "Комплектация",
+      "colors": [
+        "Бронза",
+        "Зеленый",
+        "Синий",
+        "Молочный",
+        "Красный",
+        "Бирюза"
+      ],
+      "installmentAvailable": true,
+      "variants": [
+        {
+          "id": "std",
+          "label": "3 м (до 10 чел.)",
+          "price": 780
+        }
+      ]
+    },
+    {
+      "id": "bs-pion-prostor",
+      "category": "besedki",
+      "title": "Беседка «Пион Простор»",
+      "badge": "До 12 чел.",
+      "image": "/images/products/434847825412-besedka-pion-prostor.jpg",
+      "description": "Большая 4-метровая беседка с усиленным каркасом и широким пролетом для праздничных застолий на участке.",
+      "specs": [
+        {
+          "label": "Вместимость",
+          "value": "До 12 человек, длина 4 м"
+        },
+        {
+          "label": "Каркас",
+          "value": "Оцинкованная труба 40x20x1,2 мм"
+        },
+        {
+          "label": "Дерево",
+          "value": "Сухая строганая доска"
+        }
+      ],
+      "optionLabel": "Комплектация",
+      "colors": [
+        "Бронза",
+        "Зеленый",
+        "Синий",
+        "Молочный",
+        "Красный",
+        "Бирюза"
+      ],
+      "installmentAvailable": true,
+      "variants": [
+        {
+          "id": "std",
+          "label": "4 м (до 12 чел.)",
+          "price": 920
+        }
+      ]
+    },
+    {
+      "id": "bs-tyulpan-dachnaya",
+      "category": "besedki",
+      "title": "Беседка «Тюльпан Дачная»",
+      "image": "/images/products/496579152392-besedka-tyulpan-dachnaya.jpg",
+      "description": "Четырехметровая модель серии «Тюльпан» на 12 посадочных мест с надежным покрытием из поликарбоната.",
+      "specs": [
+        {
+          "label": "Вместимость",
+          "value": "До 12 человек, длина 4 м"
+        },
+        {
+          "label": "Каркас",
+          "value": "Оцинкованная труба 40x20x1,2 мм"
+        },
+        {
+          "label": "Крыша",
+          "value": "Поликарбонат (цвет на выбор)"
+        }
+      ],
+      "optionLabel": "Комплектация",
+      "colors": [
+        "Бронза",
+        "Зеленый",
+        "Синий",
+        "Молочный",
+        "Красный",
+        "Бирюза"
+      ],
+      "installmentAvailable": true,
+      "variants": [
+        {
+          "id": "std",
+          "label": "4 м (до 12 чел.)",
+          "price": 920
+        }
+      ]
+    }
+  ],
+  "accessories": [
+    {
+      "id": "acc-1",
+      "title": "Алюминиевый соединительный профиль (крышка, база)",
+      "image": "/images/accessories/acc-1.jpg",
+      "price": null,
+      "note": "Стыковка листов на навесах и теплицах"
+    },
+    {
+      "id": "acc-2",
+      "title": "Алюминиевый торцевой профиль",
+      "image": "/images/accessories/acc-2.webp",
+      "price": null,
+      "note": "Защита открытых сот по краю листа"
+    },
+    {
+      "id": "acc-3",
+      "title": "Неразъемный соединительный профиль",
+      "image": "/images/accessories/acc-3.jpg",
+      "price": null,
+      "note": "Пластиковый H-профиль для ровных стыков"
+    },
+    {
+      "id": "acc-4",
+      "title": "Лента герметизирующая",
+      "image": "/images/accessories/acc-4.jpg",
+      "price": null,
+      "note": "Закрывает верхний торец от влаги и пыли"
+    },
+    {
+      "id": "acc-5",
+      "title": "Лента перфорированная",
+      "image": "/images/accessories/acc-5.jpg",
+      "price": null,
+      "note": "Нижний торец для отвода конденсата"
+    },
+    {
+      "id": "acc-6",
+      "title": "Пристенный профиль",
+      "image": "/images/accessories/acc-6.jpg",
+      "price": null,
+      "note": "Для примыкания навеса к стене здания"
+    },
+    {
+      "id": "acc-7",
+      "title": "Коньковый профиль",
+      "image": "/images/accessories/acc-7.jpg",
+      "price": null,
+      "note": "Стыковка скатов кровли под углом"
+    },
+    {
+      "id": "acc-8",
+      "title": "Термошайба",
+      "image": "/images/accessories/acc-8.png",
+      "price": null,
+      "note": "Крепление с резиновым уплотнителем"
+    },
+    {
+      "id": "acc-9",
+      "title": "Разъемный соединительный профиль",
+      "image": "/images/accessories/acc-9.jpg",
+      "price": null,
+      "note": "Простой монтаж длинных листов"
+    },
+    {
+      "id": "acc-10",
+      "title": "Лента пробковая",
+      "image": "/images/accessories/acc-10.jpg",
+      "price": null,
+      "note": "Уплотнение при монтаже на профиль"
+    },
+    {
+      "id": "acc-11",
+      "title": "Саморезы кровельные",
+      "image": "/images/accessories/acc-11.jpg",
+      "price": null,
+      "note": "Оцинкованные саморезы с пресс-шайбой"
+    },
+    {
+      "id": "acc-12",
+      "title": "Торцевой профиль (П-образный)",
+      "image": "/images/accessories/acc-12.jpg",
+      "price": null,
+      "note": "Для 4, 6, 8 и 10 мм поликарбоната"
+    },
+    {
+      "id": "acc-13",
+      "title": "Угловой профиль",
+      "image": "/images/accessories/acc-13.jpg",
+      "price": null,
+      "note": "Соединение листов под 90 градусов"
+    },
+    {
+      "id": "acc-14",
+      "title": "Стяжная оцинкованная лента",
+      "image": "/images/accessories/acc-14.jpg",
+      "price": null,
+      "note": "Дополнительная фиксация листа на дуге"
+    },
+    {
+      "id": "acc-15",
+      "title": "Уплотнители",
+      "image": "/images/accessories/acc-15.jpg",
+      "price": null,
+      "note": "Резиновые уплотнители под профиль"
+    }
+  ]
+}

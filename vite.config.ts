@@ -1,0 +1,101 @@
+import fs from 'node:fs/promises';
+import type { IncomingMessage, ServerResponse } from 'node:http';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { defineConfig, type Connect, type Plugin } from 'vite';
+import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
+
+const ROOT_DIR = path.dirname(fileURLToPath(import.meta.url));
+
+function createApiMiddleware(dataRoot: string): Connect.NextHandleFunction {
+  return async (req: IncomingMessage, res: ServerResponse, next: Connect.NextFunction) => {
+    if (!req.url?.startsWith('/api/')) return next();
+
+    const readBody = (): Promise<string> =>
+      new Promise((resolve) => {
+        let data = '';
+        req.on('data', (chunk) => {
+          data += chunk;
+        });
+        req.on('end', () => resolve(data));
+      });
+
+    if (req.url === '/api/send-lead.php' && req.method === 'POST') {
+      const raw = await readBody();
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      try {
+        const payload = JSON.parse(raw || '{}');
+        const leadsFile = path.resolve(ROOT_DIR, 'scripts/dev-leads.jsonl');
+        await fs.appendFile(
+          leadsFile,
+          JSON.stringify({ ...payload, receivedAt: new Date().toISOString() }) + '\n',
+          'utf8'
+        );
+        res.end(JSON.stringify({ ok: true, target: 'vladgaluhin260@gmail.com' }));
+      } catch {
+        res.statusCode = 400;
+        res.end(JSON.stringify({ ok: false, error: 'Некорректные данные заявки' }));
+      }
+      return;
+    }
+
+    if (req.url === '/api/catalog.php') {
+      const catalogPath = path.resolve(dataRoot, 'data/catalog.json');
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+
+      if (req.method === 'GET') {
+        try {
+          const content = await fs.readFile(catalogPath, 'utf8');
+          res.end(content);
+        } catch {
+          res.statusCode = 404;
+          res.end(JSON.stringify({ ok: false, error: 'Каталог не найден' }));
+        }
+        return;
+      }
+
+      if (req.method === 'POST') {
+        const raw = await readBody();
+        try {
+          const body = JSON.parse(raw || '{}');
+          const expectedPin = process.env.ADMIN_PIN || '2026';
+          if (body.pin !== expectedPin) {
+            res.statusCode = 401;
+            res.end(JSON.stringify({ ok: false, error: 'Неверный пароль' }));
+            return;
+          }
+          await fs.mkdir(path.dirname(catalogPath), { recursive: true });
+          await fs.writeFile(catalogPath, JSON.stringify(body.catalog, null, 2), 'utf8');
+          res.end(JSON.stringify({ ok: true }));
+        } catch {
+          res.statusCode = 400;
+          res.end(JSON.stringify({ ok: false, error: 'Ошибка сохранения' }));
+        }
+        return;
+      }
+    }
+
+    return next();
+  };
+}
+
+function localApiPlugin(): Plugin {
+  return {
+    name: 'polikarbonat-local-api',
+    configureServer(server) {
+      server.middlewares.use(createApiMiddleware(path.resolve(ROOT_DIR, 'public')));
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(createApiMiddleware(path.resolve(ROOT_DIR, 'dist')));
+    },
+  };
+}
+
+export default defineConfig({
+  plugins: [react(), tailwindcss(), localApiPlugin()],
+  build: {
+    outDir: 'dist',
+    sourcemap: false,
+  },
+});
