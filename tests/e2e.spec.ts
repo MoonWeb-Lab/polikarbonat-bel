@@ -169,13 +169,13 @@ test.describe('поликарбонат.бел E2E verification', () => {
     const drawer = page.getByRole('dialog');
     await expect(drawer).toContainText('Ваш заказ (2)');
 
-    // Background page scroll must be locked while inside order drawer
-    const lockedOverflow = await page.evaluate(() => ({
-      html: document.documentElement.style.overflow,
-      body: document.body.style.overflow,
-    }));
-    expect(lockedOverflow.html).toBe('hidden');
-    expect(lockedOverflow.body).toBe('hidden');
+    // Background page scroll must stay completely frozen while inside order drawer
+    const beforeWheelMainY = (await page.locator('main').boundingBox())?.y ?? 0;
+    await page.mouse.move(100, 200);
+    await page.mouse.wheel(0, 600);
+    await page.waitForTimeout(150);
+    const afterWheelMainY = (await page.locator('main').boundingBox())?.y ?? 0;
+    expect(Math.abs(afterWheelMainY - beforeWheelMainY)).toBeLessThan(1);
 
     // Phone field starts with +375 and allows erasing the prefix completely
     const phoneInput = drawer.getByLabel(/Телефон для связи/i);
