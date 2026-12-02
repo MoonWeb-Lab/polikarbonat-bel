@@ -145,16 +145,27 @@ test.describe('поликарбонат.бел E2E verification', () => {
     await expect(firstMonolit.getByRole('button', { name: 'Гранат' })).toBeVisible();
     await expect(firstMonolit).toContainText('Цветной поликарбонат под заказ от 2 дней.');
 
-    // Check /karkasy includes real frame photo for 20x20 and arcs without photos cleanly
+    // Check /karkasy includes real frame photos and the newly added arc and beam photos
     await page.goto('/karkasy');
     await expect(page.getByRole('heading', { level: 3, name: /Дуга цельногнутая 20x20 мм/i })).toBeVisible();
     await expect(page.getByRole('heading', { level: 3, name: /Дуга цельногнутая 40x20 мм/i })).toBeVisible();
-    await expect(page.getByText('Фото пока не добавлено').first()).toBeVisible();
+    await expect(page.getByText('Фото пока не добавлено')).toHaveCount(0);
+
     const frame20Src = await page
       .locator('article', { hasText: 'Каркас теплицы 20x20 мм' })
       .locator('img')
       .getAttribute('src');
     expect(frame20Src).toContain('718168362722-karkas-teplitsi-34m-4020mm-shag-067.jpg');
+
+    expect(
+      await page.locator('article', { hasText: 'Дуга цельногнутая 20x20 мм' }).locator('img').getAttribute('src')
+    ).toContain('duga-20x20.jpg');
+    expect(
+      await page.locator('article', { hasText: 'Дуга цельногнутая 40x20 мм' }).locator('img').getAttribute('src')
+    ).toContain('duga-40x20.jpg');
+    expect(
+      await page.locator('article', { hasText: 'Перемычка продольная профиль 20x20' }).locator('img').getAttribute('src')
+    ).toContain('peremychka-20x20.jpg');
 
     const brokenImages = await page.evaluate(() =>
       Array.from(document.querySelectorAll('img')).filter((img) => img.complete && img.naturalWidth === 0).length

@@ -4,7 +4,7 @@ import type { CatalogData, OrderCartItem, OrderDraft, ProductItem } from '../typ
 import { verifyAdminPin } from '../utils/adminAuth';
 import { assetUrl } from '../utils/assetUrl';
 
-const STORAGE_KEY = 'polikarbonat_bel_catalog_v6';
+const STORAGE_KEY = 'polikarbonat_bel_catalog_v7';
 const CART_KEY = 'polikarbonat_bel_order_cart_v1';
 
 export interface DetailsSelection {
