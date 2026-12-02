@@ -235,7 +235,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="py-7 sm:py-12">
+      <section id="catalog" className="scroll-mt-24 py-7 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end sm:gap-3">
             <div>

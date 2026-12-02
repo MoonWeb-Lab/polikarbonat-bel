@@ -84,27 +84,27 @@ export const DEFAULT_HERO: HeroConfig = {
   badgeText: 'Прямые поставки по РБ · Могилев, ул. Островского, 64',
   title: 'Теплицы и поликарбонат с доставкой на участок',
   subtitle:
-    'Оцинкованные теплицы от 600 руб., белорусский поликарбонат с УФ-защитой, беседки и комплектующие. Привозим бесплатно, оплата при получении или в рассрочку 0% на 3 месяца.',
+    'Оцинкованные теплицы от 600 руб., белорусский поликарбонат с УФ-защитой, беседки и комплектующие. Привозим бесплатно, оплата после доставки на адрес или в рассрочку 0% на 3 месяца.',
   primaryCtaText: 'Выбрать теплицу',
   secondaryCtaText: 'Рассрочка 0% (50/25/25)',
   heroImage: '/images/products/691672157322-teplitsa-iz-polikarbonata-dachnaya-.jpg',
-  overlayTitle: 'Оплата при получении или рассрочка 0%',
+  overlayTitle: 'Оплата после доставки на адрес или рассрочка 0%',
   overlaySubtitle: '50% при доставке, остаток за 2 месяца без банка',
   overlayButtonText: 'Подобрать модель',
   stats: [
     { value: 'от 600 руб.', label: 'Теплицы 4–10 метров' },
     { value: '0% / 3 мес.', label: 'Рассрочка без банка' },
-    { value: 'Бесплатно', label: 'Доставка по всей РБ' },
+    { value: 'Бесплатно', label: 'Доставка в 4 области' },
   ],
 };
 
 export const DEFAULT_BENEFITS: BenefitItem[] = [
   {
-    title: 'Бесплатная доставка по РБ',
-    text: 'Привозим теплицы, каркасы и беседки прямо на ваш участок в любой регион страны.',
+    title: 'Бесплатная доставка по 4 областям',
+    text: 'Привозим теплицы, каркасы и беседки по Могилевской, Минской, Гомельской и Витебской областям.',
   },
   {
-    title: 'Оплата после проверки',
+    title: 'Оплата после доставки на адрес',
     text: 'Осматриваете трубы, поликарбонат и фурнитуру на месте и только потом оплачиваете.',
   },
   {
@@ -134,10 +134,10 @@ export const DEFAULT_INSTALLMENT: InstallmentConfig = {
 
 export const DEFAULT_DELIVERY: DeliveryConfig = {
   badgeText: 'Доставка и оплата',
-  title: 'Бесплатно доставим по всей Беларуси',
+  title: 'Бесплатная доставка по 4 областям',
   subtitle:
-    'Привозим теплицы, каркасы и беседки прямо к вам на участок. Монолитный профилированный поликарбонат доставляем бесплатно при заказе от 5 листов.',
-  card1Title: 'Оплата при получении после проверки',
+    'Привозим теплицы, каркасы и беседки по Могилевской, Минской, Гомельской и Витебской областям. Монолитный профилированный поликарбонат доставляем бесплатно при заказе от 5 листов.',
+  card1Title: 'Оплата после доставки на адрес',
   card1Text:
     'Сначала осматриваете каркас, поликарбонат и комплектацию фурнитуры, и только потом рассчитываетесь на месте.',
   card2Title: 'Рассрочка 0% на 3 месяца без банка',
@@ -146,12 +146,12 @@ export const DEFAULT_DELIVERY: DeliveryConfig = {
 };
 
 export const DEFAULT_HEADER: HeaderConfig = {
-  topBadgeText: 'Бесплатная доставка по РБ',
+  topBadgeText: 'Доставка по 4 областям РБ',
   topScheduleText: 'Могилев, ул. Островского, 64 · с 9:00 до 21:00 ежедневно',
   navLinks: [
     { to: '/teplicy', label: 'Теплицы', visible: true },
     { to: '/karkasy', label: 'Каркасы и дуги', visible: true },
-    { to: '/polikarbonat', label: 'Сотовый поликарбонат', visible: true },
+    { to: '/polikarbonat', label: 'Поликарбонат', visible: true },
     { to: '/monolit', label: 'Монолитный', visible: true },
     { to: '/besedki', label: 'Беседки', visible: true },
     { to: '/komplektuyushchie', label: 'Комплектующие', visible: true },
@@ -161,9 +161,9 @@ export const DEFAULT_HEADER: HeaderConfig = {
 
 export const DEFAULT_FOOTER: FooterConfig = {
   aboutText:
-    'Теплицы из поликарбоната, сотовый и монолитный поликарбонат, каркасы и садовые беседки с доставкой по всей Беларуси.',
-  copyrightText: 'поликарбонат.бел. Оплата при получении и проверке товара.',
-  deliveryNote: 'Бесплатная доставка по всем областям Республики Беларусь.',
+    'Теплицы из поликарбоната, сотовый и монолитный поликарбонат, каркасы и садовые беседки с доставкой по Могилевской, Минской, Гомельской и Витебской областям.',
+  copyrightText: 'поликарбонат.бел. Оплата после доставки на адрес.',
+  deliveryNote: 'Бесплатная доставка по Могилевской, Минской, Гомельской и Витебской областям.',
 };
 
 export const DEFAULT_SEO: SeoConfig = {
@@ -188,15 +188,15 @@ export function mergeCatalogWithDefaults(raw: Partial<CatalogData>): CatalogData
       brandName: raw.company?.brandName || 'поликарбонат.бел',
       phones: raw.company?.phones?.length
         ? raw.company.phones
-        : ['+375 (29) 846-65-65', '+375 (25) 905-72-18', '+375 (29) 673-25-02'],
+        : ['+375 (29) 846-65-65', '+375 (25) 905-72-18', '+375 (29) 673-25-02', '+375 (29) 160-68-46'],
       workingHours: raw.company?.workingHours || 'с 9:00 до 21:00 ежедневно',
       address: raw.company?.address || 'г. Могилев, ул. Островского, 64',
       unp: raw.company?.unp || '791383026',
       iban: raw.company?.iban || 'BY77ALFA30132G51780010270000',
       bankName: raw.company?.bankName || 'ЗАО «Альфа-Банк»',
       bic: raw.company?.bic || 'ALFABY2X',
-      viberUrl: raw.company?.viberUrl || 'viber://chat?number=%2B375259057218',
-      viberPhone: raw.company?.viberPhone || '+375 (25) 905-72-18',
+      viberUrl: raw.company?.viberUrl || 'viber://chat?number=%2B375298466565',
+      viberPhone: raw.company?.viberPhone || '+375 (29) 846-65-65',
       instagramUrl: raw.company?.instagramUrl || 'https://www.instagram.com/borikov.nikolay',
       tiktokUrl: raw.company?.tiktokUrl || 'https://www.tiktok.com/@borikovnikolai',
       legalNameHint: raw.company?.legalNameHint || 'Реквизиты: УНП 791383026',

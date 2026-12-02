@@ -17,8 +17,8 @@ export function Footer() {
     (item) => item.visible !== false && !hiddenCategoryPaths.has(item.to)
   );
 
-  const viberPhone = company?.viberPhone ?? '+375 (25) 905-72-18';
-  const viberHref = company?.viberUrl ?? 'viber://chat?number=%2B375259057218';
+  const viberPhone = company?.viberPhone ?? '+375 (29) 846-65-65';
+  const viberHref = company?.viberUrl ?? 'viber://chat?number=%2B375298466565';
 
   const handleViberClick = () => {
     try {
@@ -89,7 +89,12 @@ export function Footer() {
               Контакты
             </h3>
             <ul className="space-y-2.5 text-sm text-[#B7C6BA]">
-              {(company?.phones ?? ['+375 (29) 846-65-65', '+375 (25) 905-72-18', '+375 (29) 673-25-02']).map(
+              {(company?.phones ?? [
+                '+375 (29) 846-65-65',
+                '+375 (25) 905-72-18',
+                '+375 (29) 673-25-02',
+                '+375 (29) 160-68-46',
+              ]).map(
                 (phone) => (
                   <li key={phone}>
                     <a

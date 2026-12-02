@@ -1,4 +1,4 @@
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig, motion, useReducedMotion } from 'framer-motion';
 import { CatalogProvider } from './context/CatalogContext';
@@ -76,12 +76,34 @@ function AnimatedRoutes() {
   );
 }
 
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const targetId = hash.slice(1);
+      const timer = window.setTimeout(() => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 60);
+      return () => window.clearTimeout(timer);
+    }
+
+    window.scrollTo({ top: 0, left: 0 });
+  }, [pathname, hash]);
+
+  return null;
+}
+
 export function App() {
   return (
     <ErrorBoundary>
       <MotionConfig reducedMotion="user">
         <CatalogProvider>
           <BrowserRouter basename={import.meta.env.BASE_URL}>
+            <ScrollManager />
             <div className="flex min-h-screen flex-col">
               <Header />
               <main className="flex-1">

@@ -51,8 +51,8 @@ export function AdminContactsTab({ draft, setDraft }: AdminContactsTabProps) {
             Телефоны и адрес самовывоза
           </h2>
         </div>
-        <div className="mt-3 grid gap-3 sm:grid-cols-3">
-          {[0, 1, 2].map((idx) => (
+        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {[0, 1, 2, 3].map((idx) => (
             <div key={idx}>
               <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">
                 Телефон {idx + 1}
@@ -61,8 +61,9 @@ export function AdminContactsTab({ draft, setDraft }: AdminContactsTabProps) {
                 type="text"
                 value={company.phones[idx] ?? ''}
                 onChange={(e) => {
-                  const nextPhones = [...company.phones];
-                  nextPhones[idx] = e.target.value;
+                  const nextPhones = [0, 1, 2, 3].map((i) =>
+                    i === idx ? e.target.value : (company.phones[i] ?? '')
+                  );
                   updateCompany({ phones: nextPhones.filter((p, i) => i === 0 || p.trim() !== '') });
                 }}
                 className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base tabular-nums sm:text-sm"

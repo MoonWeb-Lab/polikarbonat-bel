@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Menu, Phone, ShieldCheck, ShoppingCart, X } from 'lucide-react';
+import { LayoutGrid, Menu, Phone, ShieldCheck, ShoppingCart, X } from 'lucide-react';
 import { useCatalog } from '../context/CatalogContext';
 import { DEFAULT_HEADER } from '../data/defaultSiteConfig';
 import { SPRING_SNAPPY } from '../lib/motion';
@@ -10,6 +10,8 @@ export function Header() {
   const { catalog, openOrderModal, cartCount, openCartDrawer } = useCatalog();
   const [mobileOpen, setMobileOpen] = useState(false);
   const reduceMotion = useReducedMotion();
+  const location = useLocation();
+  const navigate = useNavigate();
 
   const headerCfg = catalog?.header ?? DEFAULT_HEADER;
   const hiddenCategoryPaths = new Set(
@@ -32,20 +34,54 @@ export function Header() {
     });
   };
 
+  const scrollToSection = (sectionId: 'catalog' | 'contacts') => {
+    setMobileOpen(false);
+    const el = document.getElementById(sectionId);
+    if (el && (sectionId === 'contacts' || location.pathname === '/')) {
+      el.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    navigate(`/#${sectionId}`);
+  };
+
   return (
     <header className="sticky top-0 z-40 border-b border-[#E3E8DE] bg-white">
       <div className="border-b border-[#EEF2EA] bg-[#F3F6EF] text-[11px] text-[#435247] sm:text-xs">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-3 py-1 sm:px-6 sm:py-1.5">
           <div className="flex items-center gap-3 sm:gap-4">
-            <span className="inline-flex items-center gap-1 font-medium text-[#1F6E3D]">
+            <span className="hidden items-center gap-1 font-medium text-[#1F6E3D] sm:inline-flex">
               <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>{headerCfg.topBadgeText}</span>
             </span>
-            <span className="hidden text-[#6C7B70] sm:inline">
+            <span className="hidden text-[#6C7B70] md:inline">
               {headerCfg.topScheduleText}
             </span>
+            <div className="flex items-center gap-2.5 sm:hidden">
+              <button
+                type="button"
+                onClick={() => scrollToSection('catalog')}
+                className="cursor-pointer font-bold text-[#1F6E3D] hover:underline"
+              >
+                Каталог
+              </button>
+              <span className="text-[#C7D2C1]">·</span>
+              <button
+                type="button"
+                onClick={() => scrollToSection('contacts')}
+                className="cursor-pointer font-semibold text-[#111813] hover:text-[#1F6E3D]"
+              >
+                Контакты
+              </button>
+            </div>
           </div>
           <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => scrollToSection('contacts')}
+              className="hidden cursor-pointer font-semibold text-[#435247] transition-colors hover:text-[#1F6E3D] sm:inline-flex xl:hidden"
+            >
+              Контакты
+            </button>
             <a
               href={primaryTel}
               className="font-semibold text-[#111813] transition-colors hover:text-[#1F6E3D]"
@@ -56,33 +92,44 @@ export function Header() {
         </div>
       </div>
 
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-1.5 px-3 sm:h-16 sm:gap-3 sm:px-6">
-        <Link
-          to="/"
-          className="flex shrink-0 items-center gap-1.5 text-[#111813] transition-opacity hover:opacity-85 sm:gap-2"
-          aria-label="На главную поликарбонат.бел"
-        >
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#1F6E3D] text-white shadow-xs sm:h-9 sm:w-9 sm:rounded-xl">
-            <svg viewBox="0 0 32 32" className="h-4 w-4 sm:h-5 sm:w-5" fill="none" aria-hidden="true">
-              <path
-                d="M5 24V15C5 8.92487 9.92487 4 16 4C22.0751 4 27 8.92487 27 15V24"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-              />
-              <path
-                d="M10 24V16C10 12.6863 12.6863 10 16 10C19.3137 10 22 12.6863 22 16V24"
-                stroke="#A7E07B"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-              <path d="M3 24H29" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-            </svg>
-          </span>
-          <span className="font-display whitespace-nowrap text-[15px] font-extrabold tracking-tight sm:text-lg">
-            поликарбонат<span className="text-[#1F6E3D]">.бел</span>
-          </span>
-        </Link>
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-1.5 px-3 sm:h-16 sm:gap-2.5 sm:px-6">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <Link
+            to="/"
+            className="flex shrink-0 items-center gap-2 text-[#111813] transition-opacity hover:opacity-85 sm:gap-2.5"
+            aria-label="На главную поликарбонат.бел"
+          >
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#1F6E3D] text-white shadow-xs sm:h-10 sm:w-10 sm:rounded-xl">
+              <svg viewBox="0 0 32 32" className="h-5 w-5 sm:h-6 sm:w-6" fill="none" aria-hidden="true">
+                <path
+                  d="M5 24V15C5 8.92487 9.92487 4 16 4C22.0751 4 27 8.92487 27 15V24"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M10 24V16C10 12.6863 12.6863 10 16 10C19.3137 10 22 12.6863 22 16V24"
+                  stroke="#A7E07B"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+                <path d="M3 24H29" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+              </svg>
+            </span>
+            <span className="font-display whitespace-nowrap text-[17px] font-extrabold tracking-tight sm:text-[22px] lg:text-[23px]">
+              поликарбонат<span className="text-[#1F6E3D]">.бел</span>
+            </span>
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => scrollToSection('catalog')}
+            className="hidden cursor-pointer items-center gap-1.5 rounded-xl bg-[#EAF5E1] px-3 py-1.5 text-xs font-bold text-[#1F6E3D] transition-colors hover:bg-[#1F6E3D] hover:text-white sm:inline-flex"
+          >
+            <LayoutGrid className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>Каталог</span>
+          </button>
+        </div>
 
         <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Основная навигация">
           {navLinks.map((item) => (
@@ -90,7 +137,7 @@ export function Header() {
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
-                `rounded-lg px-2.5 py-1.5 text-[13px] font-medium whitespace-nowrap transition-colors ${
+                `rounded-lg px-2 py-1.5 text-[12.5px] font-medium whitespace-nowrap transition-colors 2xl:px-2.5 2xl:text-[13px] ${
                   isActive
                     ? 'bg-[#EAF5E1] font-semibold text-[#1F6E3D]'
                     : 'text-[#435247] hover:bg-[#F3F6EF] hover:text-[#111813]'
@@ -100,6 +147,13 @@ export function Header() {
               {item.label}
             </NavLink>
           ))}
+          <button
+            type="button"
+            onClick={() => scrollToSection('contacts')}
+            className="cursor-pointer rounded-lg px-2 py-1.5 text-[12.5px] font-medium whitespace-nowrap text-[#435247] transition-colors hover:bg-[#F3F6EF] hover:text-[#111813] 2xl:px-2.5 2xl:text-[13px]"
+          >
+            Контакты
+          </button>
         </nav>
 
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
@@ -148,6 +202,14 @@ export function Header() {
             className="border-t border-[#E3E8DE] bg-white xl:hidden"
           >
             <nav className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-3 sm:px-6" aria-label="Мобильное меню">
+              <button
+                type="button"
+                onClick={() => scrollToSection('catalog')}
+                className="flex cursor-pointer items-center gap-2 rounded-xl bg-[#EAF5E1] px-3.5 py-2.5 text-left text-sm font-bold text-[#1F6E3D]"
+              >
+                <LayoutGrid className="h-4 w-4" aria-hidden="true" />
+                <span>Каталог</span>
+              </button>
               {navLinks.map((item) => (
                 <NavLink
                   key={item.to}
@@ -164,6 +226,13 @@ export function Header() {
                   {item.label}
                 </NavLink>
               ))}
+              <button
+                type="button"
+                onClick={() => scrollToSection('contacts')}
+                className="cursor-pointer rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold text-[#111813] hover:bg-[#F3F6EF]"
+              >
+                Контакты
+              </button>
             </nav>
           </motion.div>
         )}

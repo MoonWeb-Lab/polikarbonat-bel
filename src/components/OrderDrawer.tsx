@@ -81,7 +81,7 @@ export function OrderDrawer() {
         paymentType:
           paymentMode === 'installment'
             ? 'Рассрочка 0% (50% / 25% / 25%)'
-            : 'Оплата при получении',
+            : 'Оплата после доставки на адрес',
         totalPrice: totalLabel,
         pageUrl: window.location.href,
       });
@@ -269,11 +269,11 @@ export function OrderDrawer() {
                         <button
                           type="button"
                           onClick={() => setPaymentMode('full')}
-                          className={`cursor-pointer rounded-lg py-2 text-xs font-semibold transition-colors ${
+                          className={`cursor-pointer rounded-lg px-1.5 py-2 text-[11px] font-semibold transition-colors sm:text-xs ${
                             paymentMode === 'full' ? 'bg-white text-[#111813] shadow-2xs' : 'text-[#435247]'
                           }`}
                         >
-                          При получении
+                          После доставки
                         </button>
                         <button
                           type="button"

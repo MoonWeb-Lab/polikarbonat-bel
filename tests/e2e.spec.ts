@@ -32,11 +32,16 @@ test.describe('поликарбонат.бел E2E verification', () => {
     // On mobile, the hero payment banner sits below the greenhouse image without covering it
     if (testInfo.project.name === 'mobile') {
       const heroBox = await heroImg.boundingBox();
-      const promoBox = await page.getByText('Оплата при получении или рассрочка 0%').first().boundingBox();
+      const promoBox = await page.getByText('Оплата после доставки на адрес или рассрочка 0%').first().boundingBox();
       expect(heroBox).not.toBeNull();
       expect(promoBox).not.toBeNull();
       expect((promoBox?.y ?? 0) >= (heroBox?.y ?? 0) + (heroBox?.height ?? 0) - 2).toBe(true);
     }
+
+    // Ensure removed delivery regions (Brest, Grodno) are absent and new phone & Viber are shown
+    await expect(page.locator('#delivery')).not.toContainText('Брестская область');
+    await expect(page.locator('#delivery')).not.toContainText('Гродненская область');
+    await expect(page.locator('footer')).toContainText('+375 (29) 160-68-46');
 
     // Ensure unverified 20/40 BYN discount & removed passport promo are absent, and admin links are hidden
     await expect(page.locator('body')).not.toContainText('Скидка 20 руб.');
@@ -54,9 +59,13 @@ test.describe('поликарбонат.бел E2E verification', () => {
     expect(h1Styles.caretColor).toBe('rgba(0, 0, 0, 0)');
     expect(h1Styles.userSelect).toBe('none');
 
-    // Verify Viber link uses URL-encoded %2B
+    // Verify Viber link uses URL-encoded %2B and updated number
     const viberHref = await page.locator('a[href^="viber://"]').getAttribute('href');
-    expect(viberHref).toBe('viber://chat?number=%2B375259057218');
+    expect(viberHref).toBe('viber://chat?number=%2B375298466565');
+
+    // Verify Catalog and Contacts buttons exist in header
+    await expect(page.locator('header').getByRole('button', { name: 'Каталог' }).first()).toBeVisible();
+    await expect(page.locator('header').getByRole('button', { name: 'Контакты' }).first()).toBeVisible();
 
     // Verify cookie banner & privacy policy modal
     const cookieHeading = page.getByText('Файлы cookie', { exact: true });

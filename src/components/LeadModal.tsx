@@ -69,7 +69,7 @@ export function LeadModal() {
         paymentType:
           paymentMode === 'installment'
             ? 'Рассрочка 0% (50% / 25% / 25%)'
-            : 'Оплата при получении',
+            : 'Оплата после доставки на адрес',
         totalPrice: priceText,
         pageUrl: window.location.href,
       });
@@ -170,13 +170,13 @@ export function LeadModal() {
                       <button
                         type="button"
                         onClick={() => setPaymentMode('full')}
-                        className={`cursor-pointer rounded-lg py-1.5 text-xs font-semibold transition-colors ${
+                        className={`cursor-pointer rounded-lg px-1.5 py-1.5 text-[11px] font-semibold transition-colors sm:text-xs ${
                           paymentMode === 'full'
                             ? 'bg-white text-[#111813] shadow-xs'
                             : 'text-[#435247] hover:text-[#111813]'
                         }`}
                       >
-                        Оплата при получении
+                        После доставки
                       </button>
                       <button
                         type="button"

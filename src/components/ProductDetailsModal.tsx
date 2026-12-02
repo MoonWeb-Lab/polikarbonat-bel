@@ -303,7 +303,7 @@ export function ProductDetailsModal() {
 
                 <p className="flex items-center gap-1.5 text-xs text-[#6C7B70]">
                   <Check className="h-3.5 w-3.5 text-[#1F6E3D]" aria-hidden="true" />
-                  Оплата только при получении и проверке товара на участке.
+                  Оплата после доставки на адрес и проверки товара на участке.
                 </p>
               </div>
             </div>
