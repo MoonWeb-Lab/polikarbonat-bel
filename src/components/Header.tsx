@@ -44,8 +44,8 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-[#E3E8DE] bg-white">
       <div className="border-b border-[#EEF2EA] bg-[#F3F6EF] text-[11px] text-[#435247] sm:text-xs">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-3 py-1 sm:px-6 sm:py-1.5">
-          <div className="flex items-center gap-3 sm:gap-4">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-3 py-1.5 sm:px-6 sm:py-1.5">
+          <div className="flex w-full items-center gap-3 sm:w-auto sm:gap-4">
             <span className="hidden items-center gap-1 font-medium text-[#1F6E3D] sm:inline-flex">
               <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>{headerCfg.topBadgeText}</span>
@@ -53,21 +53,22 @@ export function Header() {
             <span className="hidden text-[#6C7B70] md:inline">
               {headerCfg.topScheduleText}
             </span>
-            <div className="flex items-center gap-2.5 sm:hidden">
+            <div className="grid w-full grid-cols-2 gap-2 sm:hidden">
               <button
                 type="button"
                 onClick={() => scrollToSection('catalog')}
-                className="cursor-pointer font-bold text-[#1F6E3D] hover:underline"
+                className="inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#1F6E3D] px-3 py-1.5 text-[13px] font-bold text-white shadow-2xs transition-colors active:scale-[0.98]"
               >
-                Каталог
+                <LayoutGrid className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Каталог</span>
               </button>
-              <span className="text-[#C7D2C1]">·</span>
               <button
                 type="button"
                 onClick={() => scrollToSection('contacts')}
-                className="cursor-pointer font-semibold text-[#111813] hover:text-[#1F6E3D]"
+                className="inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#CFD9C8] bg-white px-3 py-1.5 text-[13px] font-bold text-[#111813] shadow-2xs transition-colors active:scale-[0.98]"
               >
-                Контакты
+                <Phone className="h-4 w-4 shrink-0 text-[#1F6E3D]" aria-hidden="true" />
+                <span>Контакты</span>
               </button>
             </div>
           </div>
@@ -75,9 +76,10 @@ export function Header() {
             <button
               type="button"
               onClick={() => scrollToSection('contacts')}
-              className="hidden cursor-pointer font-semibold text-[#435247] transition-colors hover:text-[#1F6E3D] sm:inline-flex xl:hidden"
+              className="hidden cursor-pointer items-center gap-1.5 rounded-lg border border-[#CFD9C8] bg-white px-3 py-1 text-xs font-semibold text-[#111813] transition-colors hover:border-[#1F6E3D] hover:text-[#1F6E3D] sm:inline-flex xl:hidden"
             >
-              Контакты
+              <Phone className="h-3.5 w-3.5 text-[#1F6E3D]" aria-hidden="true" />
+              <span>Контакты</span>
             </button>
           </div>
         </div>
@@ -196,7 +198,7 @@ export function Header() {
               <button
                 type="button"
                 onClick={() => scrollToSection('catalog')}
-                className="flex cursor-pointer items-center gap-2 rounded-xl bg-[#EAF5E1] px-3.5 py-2.5 text-left text-sm font-bold text-[#1F6E3D]"
+                className="flex cursor-pointer items-center gap-2 rounded-xl bg-[#EAF5E1] px-4 py-3 text-left text-[15px] font-bold text-[#1F6E3D]"
               >
                 <LayoutGrid className="h-4 w-4" aria-hidden="true" />
                 <span>Каталог</span>
@@ -207,7 +209,7 @@ export function Header() {
                   to={item.to}
                   onClick={() => setMobileOpen(false)}
                   className={({ isActive }) =>
-                    `rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
+                    `rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
                       isActive
                         ? 'bg-[#EAF5E1] font-semibold text-[#1F6E3D]'
                         : 'text-[#111813] hover:bg-[#F3F6EF]'
@@ -220,9 +222,10 @@ export function Header() {
               <button
                 type="button"
                 onClick={() => scrollToSection('contacts')}
-                className="cursor-pointer rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold text-[#111813] hover:bg-[#F3F6EF]"
+                className="flex cursor-pointer items-center gap-2 rounded-xl border border-[#D4DDD0] bg-[#FAFBF8] px-4 py-3 text-left text-[15px] font-bold text-[#111813] hover:bg-[#F3F6EF]"
               >
-                Контакты
+                <Phone className="h-4 w-4 text-[#1F6E3D]" aria-hidden="true" />
+                <span>Контакты</span>
               </button>
             </nav>
           </motion.div>
