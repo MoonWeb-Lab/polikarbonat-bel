@@ -21,9 +21,6 @@ export function Header() {
     (item) => item.visible !== false && !hiddenCategoryPaths.has(item.to)
   );
 
-  const primaryPhone = catalog?.company.phones[0] ?? '+375 (29) 846-65-65';
-  const primaryTel = 'tel:' + primaryPhone.replace(/[^+\d]/g, '');
-
   const handleOpenCall = () => {
     setMobileOpen(false);
     openOrderModal({
@@ -82,12 +79,6 @@ export function Header() {
             >
               Контакты
             </button>
-            <a
-              href={primaryTel}
-              className="font-semibold text-[#111813] transition-colors hover:text-[#1F6E3D]"
-            >
-              {primaryPhone}
-            </a>
           </div>
         </div>
       </div>
