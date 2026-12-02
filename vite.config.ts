@@ -1,4 +1,4 @@
-import crypto from 'node:crypto';
+﻿import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import path from 'node:path';
@@ -70,7 +70,7 @@ function createApiMiddleware(dataRoot: string): Connect.NextHandleFunction {
           const body = JSON.parse(raw || '{}');
           const expectedHash =
             process.env.ADMIN_PIN_HASH ||
-            '20495f28ee31f986a64af23518c818679a918f1982c566f7a261f831175657ca';
+            '187dfe7b6de8faf5f9866e54d50fbce636617330149ce59e069684c57a46577d';
           const incomingHash = crypto
             .createHash('sha256')
             .update(`polikarbonat-bel-admin-salt-v1::${String(body.pin ?? '').trim()}`)

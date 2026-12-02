@@ -1,5 +1,5 @@
 const ADMIN_SALT = 'polikarbonat-bel-admin-salt-v1::';
-const ADMIN_PIN_HASH = '20495f28ee31f986a64af23518c818679a918f1982c566f7a261f831175657ca';
+const ADMIN_PIN_HASH = '187dfe7b6de8faf5f9866e54d50fbce636617330149ce59e069684c57a46577d';
 
 export async function verifyAdminPin(pin: string): Promise<boolean> {
   const cleanPin = pin.trim();

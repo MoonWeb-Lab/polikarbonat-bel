@@ -232,9 +232,9 @@ test.describe('поликарбонат.бел E2E verification', () => {
   test('admin uses hashed auth without hint and works cleanly on desktop and mobile', async ({ page }, testInfo) => {
     await page.goto('/admin');
     await dismissCookieIfVisible(page);
-    await expect(page.locator('main')).not.toContainText('2026');
+    await expect(page.locator('main')).not.toContainText('P4n-nbV-xxy-w35');
 
-    await page.getByLabel('Пароль доступа').fill('2026');
+    await page.getByLabel('Пароль доступа').fill('P4n-nbV-xxy-w35');
     await page.getByRole('button', { name: 'Войти' }).click();
     await expect(page.getByRole('heading', { name: /Управление каталогом/i })).toBeVisible();
 
@@ -291,7 +291,7 @@ test.describe('поликарбонат.бел E2E verification', () => {
     await expect(page.locator('article').first()).toContainText('615 руб.');
 
     await page.goto('/admin');
-    await page.getByLabel('Пароль доступа').fill('2026');
+    await page.getByLabel('Пароль доступа').fill('P4n-nbV-xxy-w35');
     await page.getByRole('button', { name: 'Войти' }).click();
     await page.locator('input[type="number"]').first().fill(originalValue);
     await page.getByRole('button', { name: 'Сохранить все' }).click();
