@@ -2,6 +2,10 @@
   RewriteEngine On
   RewriteBase /
 
+  # Защита лога заявок и приватных настроек SMTP от прямого скачивания
+  RewriteRule ^data/leads\.jsonl$ - [F,L]
+  RewriteRule ^data/smtp\.json$ - [F,L]
+
   # Прямой доступ к PHP-скриптам, загруженным фото и JSON-данным без редиректа на SPA
   RewriteRule ^config\.php$ - [L]
   RewriteRule ^send\.php$ - [L]

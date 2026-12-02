@@ -48,8 +48,8 @@ if (strlen($phoneDigits) < 7) {
 }
 
 $to = get_lead_recipient_email();
-$rawHost = (string)($_SERVER['HTTP_HOST'] ?? 'polikarbonat.bel');
-$safeHost = preg_replace('/[^a-zA-Z0-9.-]/', '', $rawHost) ?: 'polikarbonat.bel';
+$rawHost = (string)($_SERVER['HTTP_HOST'] ?? 'xn--80aac0akescfdq2a.xn--90ais');
+$safeHost = preg_replace('/[^a-zA-Z0-9.-]/', '', $rawHost) ?: 'xn--80aac0akescfdq2a.xn--90ais';
 $fromEmail = 'noreply@' . $safeHost;
 
 $subjectPlain = "Новая заявка с сайта поликарбонат.бел — {$product}";
@@ -86,9 +86,7 @@ $rows[] = ['Дата и время', $esc($dateFormatted)];
 
 $tableRowsHtml = '';
 foreach ($rows as $idx => [$label, $val]) {
-    if ($idx === 0) {
-        $val = $esc($val);
-    } elseif ($idx === 1 && $variant !== '') {
+    if ($idx === 0 || ($idx === 1 && $variant !== '')) {
         $val = $esc($val);
     }
     $bg = $idx % 2 === 0 ? '#FFFFFF' : '#F7F8F5';
@@ -113,15 +111,134 @@ $htmlBody = '<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"></head>'
     . '</div>'
     . '</body></html>';
 
-$headers = [
-    'MIME-Version: 1.0',
-    'Content-Type: text/html; charset=UTF-8',
-    "From: {$fromNameEncoded} <{$fromEmail}>",
-    "Reply-To: {$fromEmail}",
-    'X-Mailer: PHP/' . phpversion(),
-];
+function smtp_read_response($sock): array
+{
+    $resp = '';
+    while (($line = fgets($sock, 515)) !== false) {
+        $resp .= $line;
+        if (isset($line[3]) && $line[3] === ' ') {
+            break;
+        }
+    }
+    $code = (int)substr($resp, 0, 3);
+    return [$code, trim($resp)];
+}
 
-$sent = @mail($to, $encodedSubject, $htmlBody, implode("\r\n", $headers));
+function send_via_smtp(array $cfg, string $to, string $subject, string $htmlBody, string $fromNameEncoded, string &$err = ''): bool
+{
+    $host = trim((string)($cfg['host'] ?? ''));
+    $port = (int)($cfg['port'] ?? 465);
+    $user = trim((string)($cfg['user'] ?? ''));
+    $pass = (string)($cfg['pass'] ?? '');
+    $fromEmail = trim((string)($cfg['from'] ?? $user));
+    if ($host === '' || $user === '' || $pass === '') {
+        return false;
+    }
+
+    $transport = $port === 465 ? "ssl://{$host}:{$port}" : "tcp://{$host}:{$port}";
+    $sock = @stream_socket_client($transport, $errno, $errstr, 15);
+    if (!$sock) {
+        $err = "SMTP connect failed: {$errstr} ({$errno})";
+        return false;
+    }
+    stream_set_timeout($sock, 15);
+
+    $cmd = static function (string $command, int $expected) use ($sock, &$err): bool {
+        fwrite($sock, $command . "\r\n");
+        [$code, $resp] = smtp_read_response($sock);
+        if ($code !== $expected) {
+            $err = "SMTP {$code}: {$resp}";
+            return false;
+        }
+        return true;
+    };
+
+    [$code, $resp] = smtp_read_response($sock);
+    if ($code !== 220) {
+        $err = "SMTP greeting {$code}: {$resp}";
+        fclose($sock);
+        return false;
+    }
+
+    if (!$cmd('EHLO ' . ($_SERVER['HTTP_HOST'] ?? 'localhost'), 250)) {
+        fclose($sock);
+        return false;
+    }
+
+    if ($port === 587) {
+        if (!$cmd('STARTTLS', 220)) {
+            fclose($sock);
+            return false;
+        }
+        if (!@stream_socket_enable_crypto($sock, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)) {
+            $err = 'STARTTLS failed';
+            fclose($sock);
+            return false;
+        }
+        if (!$cmd('EHLO ' . ($_SERVER['HTTP_HOST'] ?? 'localhost'), 250)) {
+            fclose($sock);
+            return false;
+        }
+    }
+
+    if (!$cmd('AUTH LOGIN', 334)
+        || !$cmd(base64_encode($user), 334)
+        || !$cmd(base64_encode($pass), 235)
+        || !$cmd("MAIL FROM:<{$fromEmail}>", 250)
+        || !$cmd("RCPT TO:<{$to}>", 250)
+        || !$cmd('DATA', 354)
+    ) {
+        fclose($sock);
+        return false;
+    }
+
+    $headers = [
+        "Date: " . date('r'),
+        "From: {$fromNameEncoded} <{$fromEmail}>",
+        "To: <{$to}>",
+        "Subject: {$subject}",
+        "MIME-Version: 1.0",
+        "Content-Type: text/html; charset=UTF-8",
+        "Content-Transfer-Encoding: base64",
+    ];
+    $payload = implode("\r\n", $headers) . "\r\n\r\n" . chunk_split(base64_encode($htmlBody));
+    $payload = str_replace("\n.", "\n..", $payload);
+    fwrite($sock, $payload . "\r\n.\r\n");
+    [$code, $resp] = smtp_read_response($sock);
+    fwrite($sock, "QUIT\r\n");
+    fclose($sock);
+
+    if ($code !== 250) {
+        $err = "SMTP DATA {$code}: {$resp}";
+        return false;
+    }
+    return true;
+}
+
+$sent = false;
+$mailMethod = 'mail';
+$mailError = '';
+$smtpFile = __DIR__ . '/data/smtp.json';
+if (file_exists($smtpFile)) {
+    $smtpCfg = json_decode((string)@file_get_contents($smtpFile), true);
+    if (is_array($smtpCfg) && !empty($smtpCfg['host']) && !empty($smtpCfg['user']) && !empty($smtpCfg['pass'])) {
+        $mailMethod = 'smtp';
+        $sent = send_via_smtp($smtpCfg, $to, $encodedSubject, $htmlBody, $fromNameEncoded, $mailError);
+    }
+}
+
+if (!$sent && $mailMethod === 'mail') {
+    $headers = [
+        'MIME-Version: 1.0',
+        'Content-Type: text/html; charset=UTF-8',
+        'Content-Transfer-Encoding: base64',
+        "From: {$fromNameEncoded} <{$fromEmail}>",
+        "Reply-To: {$fromEmail}",
+        'X-Mailer: PHP/' . phpversion(),
+    ];
+    $encodedBody = chunk_split(base64_encode($htmlBody));
+    $sent = @mail($to, $encodedSubject, $encodedBody, implode("\r\n", $headers), "-f{$fromEmail}");
+}
 
 $logEntry = json_encode([
     'name' => $name,
@@ -133,7 +250,9 @@ $logEntry = json_encode([
     'totalPrice' => $totalPrice,
     'pageUrl' => $pageUrl,
     'to' => $to,
+    'method' => $mailMethod,
     'mailSent' => $sent,
+    'error' => $mailError,
     'createdAt' => date('c'),
 ], JSON_UNESCAPED_UNICODE) . "\n";
 @file_put_contents(__DIR__ . '/data/leads.jsonl', $logEntry, FILE_APPEND | LOCK_EX);
