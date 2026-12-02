@@ -44,43 +44,57 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-[#E3E8DE] bg-white">
       <div className="border-b border-[#EEF2EA] bg-[#F3F6EF] text-[11px] text-[#435247] sm:text-xs">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-3 py-1.5 sm:px-6 sm:py-1.5">
-          <div className="flex w-full items-center gap-3 sm:w-auto sm:gap-4">
-            <span className="hidden items-center gap-1 font-medium text-[#1F6E3D] sm:inline-flex">
+        <div className="mx-auto flex max-w-7xl flex-col gap-1.5 px-3 py-1.5 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-1.5">
+          <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-start sm:gap-4">
+            <span className="inline-flex items-center gap-1 font-medium text-[#1F6E3D]">
               <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>{headerCfg.topBadgeText}</span>
             </span>
             <span className="hidden text-[#6C7B70] md:inline">
               {headerCfg.topScheduleText}
             </span>
-            <div className="grid w-full grid-cols-2 gap-2 sm:hidden">
-              <button
-                type="button"
-                onClick={() => scrollToSection('catalog')}
-                className="inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#1F6E3D] px-3 py-1.5 text-[13px] font-bold text-white shadow-2xs transition-colors active:scale-[0.98]"
-              >
-                <LayoutGrid className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>Каталог</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollToSection('contacts')}
-                className="inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#CFD9C8] bg-white px-3 py-1.5 text-[13px] font-bold text-[#111813] shadow-2xs transition-colors active:scale-[0.98]"
-              >
-                <Phone className="h-4 w-4 shrink-0 text-[#1F6E3D]" aria-hidden="true" />
-                <span>Контакты</span>
-              </button>
-            </div>
+            <a
+              href="tel:+375298466565"
+              className="font-bold text-[#111813] tabular-nums transition-colors hover:text-[#1F6E3D] sm:hidden"
+            >
+              +375 29 846 65 65
+            </a>
           </div>
-          <div className="flex items-center gap-3">
+
+          <div className="grid w-full grid-cols-2 gap-2 sm:hidden">
+            <button
+              type="button"
+              onClick={() => scrollToSection('catalog')}
+              className="inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#1F6E3D] px-3 py-1.5 text-[13px] font-bold text-white shadow-2xs transition-colors active:scale-[0.98]"
+            >
+              <LayoutGrid className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>Каталог</span>
+            </button>
             <button
               type="button"
               onClick={() => scrollToSection('contacts')}
-              className="hidden cursor-pointer items-center gap-1.5 rounded-lg border border-[#CFD9C8] bg-white px-3 py-1 text-xs font-semibold text-[#111813] transition-colors hover:border-[#1F6E3D] hover:text-[#1F6E3D] sm:inline-flex xl:hidden"
+              className="inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#CFD9C8] bg-white px-3 py-1.5 text-[13px] font-bold text-[#111813] shadow-2xs transition-colors active:scale-[0.98]"
+            >
+              <Phone className="h-4 w-4 shrink-0 text-[#1F6E3D]" aria-hidden="true" />
+              <span>Контакты</span>
+            </button>
+          </div>
+
+          <div className="hidden items-center gap-3 sm:flex">
+            <button
+              type="button"
+              onClick={() => scrollToSection('contacts')}
+              className="cursor-pointer items-center gap-1.5 rounded-lg border border-[#CFD9C8] bg-white px-3 py-1 text-xs font-semibold text-[#111813] transition-colors hover:border-[#1F6E3D] hover:text-[#1F6E3D] sm:inline-flex xl:hidden"
             >
               <Phone className="h-3.5 w-3.5 text-[#1F6E3D]" aria-hidden="true" />
               <span>Контакты</span>
             </button>
+            <a
+              href="tel:+375298466565"
+              className="font-bold text-[#111813] tabular-nums transition-colors hover:text-[#1F6E3D]"
+            >
+              +375 29 846 65 65
+            </a>
           </div>
         </div>
       </div>
