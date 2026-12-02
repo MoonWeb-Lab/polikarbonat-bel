@@ -12,7 +12,7 @@ if (!defined('POLIKARBONAT_PIN_HASH')) {
     define('POLIKARBONAT_PIN_HASH', '187dfe7b6de8faf5f9866e54d50fbce636617330149ce59e069684c57a46577d');
 }
 if (!defined('POLIKARBONAT_DEFAULT_EMAIL')) {
-    define('POLIKARBONAT_DEFAULT_EMAIL', 'vladgaluhin260@gmail.com');
+    define('POLIKARBONAT_DEFAULT_EMAIL', 'nikoliss@mail.ru');
 }
 
 function get_site_config_data(): array

@@ -266,7 +266,7 @@ test.describe('поликарбонат.бел E2E verification', () => {
 
     await page.getByRole('button', { name: 'Контакты и заявки' }).click();
     await expect(page.getByRole('heading', { name: /Прием заявок на почту/i })).toBeVisible();
-    await expect(page.locator('input[type="email"]')).toHaveValue('vladgaluhin260@gmail.com');
+    await expect(page.locator('input[type="email"]')).toHaveValue('nikoliss@mail.ru');
 
     await page.getByRole('button', { name: 'Настройки SEO' }).click();
     await expect(page.getByRole('heading', { name: /Поисковая оптимизация/i })).toBeVisible();

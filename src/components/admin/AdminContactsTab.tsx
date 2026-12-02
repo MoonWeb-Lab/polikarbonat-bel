@@ -33,7 +33,7 @@ export function AdminContactsTab({ draft, setDraft }: AdminContactsTabProps) {
           </label>
           <input
             type="email"
-            value={draft.leadSettings?.email ?? 'vladgaluhin260@gmail.com'}
+            value={draft.leadSettings?.email ?? 'nikoliss@mail.ru'}
             onChange={(e) => {
               const next = structuredClone(draft);
               next.leadSettings = { email: e.target.value };

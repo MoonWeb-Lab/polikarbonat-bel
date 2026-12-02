@@ -182,7 +182,7 @@ export function mergeCatalogWithDefaults(raw: Partial<CatalogData>): CatalogData
   return {
     updatedAt: raw.updatedAt ?? new Date().toISOString().slice(0, 10),
     leadSettings: {
-      email: raw.leadSettings?.email || 'vladgaluhin260@gmail.com',
+      email: raw.leadSettings?.email || 'nikoliss@mail.ru',
     },
     company: {
       brandName: raw.company?.brandName || 'поликарбонат.бел',
