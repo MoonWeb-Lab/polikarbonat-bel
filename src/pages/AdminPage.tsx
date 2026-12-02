@@ -159,9 +159,6 @@ export function AdminPage() {
                 <h1 className="font-display text-lg font-extrabold text-[#111813] sm:text-xl">
                   Управление каталогом и сайтом
                 </h1>
-                <p className="mt-0.5 text-xs text-[#6C7B70]">
-                  Данные сохраняются в единый JSON через `config.php` без MySQL.
-                </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
