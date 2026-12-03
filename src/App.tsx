@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect } from 'react';
-import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig, motion, useReducedMotion } from 'framer-motion';
 import { CatalogProvider } from './context/CatalogContext';
 import { CookieBanner } from './components/CookieBanner';
@@ -26,26 +26,19 @@ const AdminPage = lazy(() =>
   import('./pages/AdminPage').then((m) => ({ default: m.AdminPage }))
 );
 
-function NotFoundPage() {
-  return (
-    <section className="py-20 text-center">
-      <div className="mx-auto max-w-lg px-4">
-        <p className="font-display text-6xl font-extrabold text-[#1F6E3D]">404</p>
-        <h1 className="font-display mt-3 text-2xl font-bold text-[#111813]">
-          Страница не найдена
-        </h1>
-        <p className="mt-2 text-sm text-[#435247]">
-          Проверьте адрес или перейдите в каталог теплиц и поликарбоната.
-        </p>
-        <Link
-          to="/"
-          className="mt-6 inline-block rounded-xl bg-[#1F6E3D] px-6 py-3 text-sm font-semibold text-white hover:bg-[#16532D]"
-        >
-          На главную
-        </Link>
-      </div>
-    </section>
-  );
+function LegacyRedirect() {
+  const { pathname } = useLocation();
+  const path = pathname.toLowerCase();
+
+  if (path.includes('teplic')) return <Navigate to="/teplicy" replace />;
+  if (path.includes('karkas')) return <Navigate to="/karkasy" replace />;
+  if (path.includes('monolit') || path.includes('krovel')) return <Navigate to="/monolit" replace />;
+  if (path.includes('besedk')) return <Navigate to="/besedki" replace />;
+  if (path.includes('komplekt')) return <Navigate to="/komplektuyushchie" replace />;
+  if (path.includes('rassroch')) return <Navigate to="/rassrochka" replace />;
+  if (path.includes('polikarbonat') || path.includes('sotov')) return <Navigate to="/polikarbonat" replace />;
+
+  return <Navigate to="/" replace />;
 }
 
 function AnimatedRoutes() {
@@ -70,7 +63,7 @@ function AnimatedRoutes() {
         <Route path="/komplektuyushchie" element={<AccessoriesPage />} />
         <Route path="/rassrochka" element={<InstallmentPage />} />
         <Route path="/admin" element={<AdminPage />} />
-        <Route path="*" element={<NotFoundPage />} />
+        <Route path="*" element={<LegacyRedirect />} />
       </Routes>
     </motion.div>
   );
